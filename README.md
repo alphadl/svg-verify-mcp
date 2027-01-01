@@ -3,7 +3,7 @@
 
 # SVG Verify MCP
 
-[![PyPI](https://img.shields.io/pypi/v/svg-verify-mcp?logo=pypi&logoColor=white)](https://pypi.org/project/svg-verify-mcp/)
+[![PyPI v0.6.0](https://img.shields.io/badge/PyPI-v0.6.0-2463A1?logo=pypi&logoColor=white)](https://pypi.org/project/svg-verify-mcp/0.6.0/)
 [![CI](https://github.com/alphadl/svg-verify-mcp/actions/workflows/test.yml/badge.svg)](https://github.com/alphadl/svg-verify-mcp/actions/workflows/test.yml)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-latest-166a59)](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.alphadl%2Fsvg-verify-mcp/versions/latest)
 [![License](https://img.shields.io/badge/license-MIT-137466)](LICENSE)
@@ -17,7 +17,7 @@
 |:---:|:---:|
 | [![Disconnected stops, uneven labels and a shifted marker](docs/repair/map.svg)](https://liamding.cc/svg-verify-mcp/repair/#map) | [![A fitted Bézier curve, aligned labels and evenly spaced markers](docs/repair/map-fixed.svg)](https://liamding.cc/svg-verify-mcp/repair/#map) |
 
-*This demo restores the missing route as a Bézier path, aligns two editable labels and moves the green marker 41 px left.*
+*The demo adds a Bézier curve, aligns two editable labels and moves the green marker 41 px left.*
 
 ## Install
 
