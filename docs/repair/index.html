@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#114fcf">
+  <meta name="description" content="Inspect a reversible SVG chart repair and compare measured errors for 60 pairs of reference images and generated SVGs.">
+  <title>SVG Verify MCP · Reference repair</title>
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./explorer.css">
+  <script defer src="./results.js"></script>
+  <script defer src="./explorer.js"></script>
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" data-home href="../"><img width="34" height="34" src="../mark.svg" alt="">SVG Verify <span>MCP</span></a>
+  <nav>
+    <a href="#run" data-zh="本地复现">Run locally</a>
+    <a href="#evidence" data-zh="实测结果">Results</a>
+  </nav>
+  <button id="language" type="button" lang="zh-CN">中文</button>
+</header>
+<main>
+  <section class="wrap hero">
+    <div>
+      <div class="eyebrow" data-zh="v0.3 · 对照原图修复">v0.3 · Reference repair</div>
+      <h1 data-zh="修复错色和错位。">Two details changed.</h1>
+      <p data-zh="对照原图，四月的柱子颜色不对，六月的短横线偏右了。切换视图，检查修复后的两个对象和周围图形。">April’s bar has the wrong color. June’s marker sits too far right. Switch views to inspect both objects and the chart around them.</p>
+      <a class="primary" href="#evidence"><span data-zh="查看 60 组实测">Explore all 60 pairs</span> <span aria-hidden="true">↓</span></a>
+      <p class="small" data-zh="这是单独制作的示例，不计入下方实测。所有操作都在本地执行。">This authored example is separate from the 60 pairs. The checker runs locally.</p>
+    </div>
+    <div class="card">
+      <div class="tabs" role="group" aria-label="Views" id="views">
+        <button type="button" data-view="reference" aria-pressed="false" data-zh="原图">Reference</button>
+        <button type="button" data-view="before" aria-pressed="true" data-zh="修复前">Before</button>
+        <button type="button" data-view="after" aria-pressed="false" data-zh="修复后">After</button>
+      </div>
+      <div class="stage">
+        <img id="sample" width="640" height="320" src="./repair.svg" alt="Original chart with the incorrect April bar and June marker">
+      </div>
+      <div class="inspect" role="group" aria-label="Inspect a detail" id="zooms">
+        <button type="button" data-zoom="all" aria-pressed="true" data-zh="整张图">Full chart</button>
+        <button type="button" data-zoom="april" aria-pressed="false" data-zh="放大四月">Zoom April</button>
+        <button type="button" data-zoom="june" aria-pressed="false" data-zh="放大六月">Zoom June</button>
+      </div>
+      <div id="caption" aria-live="polite"></div>
+    </div>
+  </section>
+  <section class="band" id="run">
+    <div class="wrap run-grid">
+      <div>
+        <h2 data-zh="在本地复现">Try this repair locally</h2>
+        <p data-zh="安装 SVG Verify、Inkscape 和 librsvg。将示例 SVG 与原图下载到同一目录，运行命令后打开 review/report.html。请使用新的输出目录。">Install SVG Verify, Inkscape and librsvg. Download the input SVG and reference into the same folder. Run the command with a fresh output directory and open review/report.html.</p>
+        <div class="files">
+          <a download="repair.svg" href="./repair.svg">repair.svg ↓</a>
+          <a download="reference.png" href="./reference.png">reference.png ↓</a>
+          <a download="candidate.svg" href="./candidate.svg">candidate.svg ↓</a>
+        </div>
+      </div>
+      <div>
+        <div class="command">
+          <div><b data-zh="修改副本并复验">Repair and verify a copy</b><button type="button" id="copy" data-zh="复制">Copy</button></div>
+          <pre><code id="cmd">svg-verify repair repair.svg --reference reference.png --out review</code></pre>
+        </div>
+        <p class="small" data-zh="仅通过验收的修复才会写出 candidate.svg。此页展示已有的实测记录，无需上传文件。">Only an accepted repair writes candidate.svg. This page displays recorded results and takes no uploads.</p>
+      </div>
+    </div>
+  </section>
+  <section id="evidence" class="wrap">
+    <div class="eyebrow" data-zh="Unlimited-SVG · 逐项证据">Unlimited-SVG · Per-file evidence</div>
+    <h2 data-zh="从原图和生成的 SVG 开始">From image to generated SVG</h2>
+    <p data-zh="每组从原图与原始 SVG 开始。按原比例将参考图居中放入 SVG 画布，留白处补白。无法解析和未确认安全改善的样本也保留在结果中。">Each pair starts with the source image and original SVG. The reference is centered on white at its original aspect ratio. Invalid inputs and cases without a verified gain remain in the results.</p>
+    <div id="totals"></div>
+    <div id="aggregate" hidden>
+      <div class="summaries" id="scores"></div>
+      <p class="small" data-zh="全图按所有可比较样本的像素数加权，未发布的修复记为原值。局部只统计通过验收的修改区域。">Page values weight comparable pairs by pixel count. Unreleased changes retain their original scores. Local reductions cover accepted edit regions only.</p>
+    </div>
+    <details>
+      <summary data-zh="如何解读这些数字">How to read these numbers</summary>
+      <p data-zh="在 SVG 画布尺寸和白色背景下，比较参考图与渲染图，RGB 平均绝对误差越低越接近参考图。降幅按各自渲染器的 RGB 绝对误差总和计算。两个渲染器各自与原图比较。">RGB mean absolute error (MAE) compares each channel on a white background at the SVG page size. Lower is closer. Reduction uses the sum of absolute RGB errors within each renderer. Each renderer compares its output to the same reference independently.</p>
+      <p data-zh="未发布修复的项目用横线表示修复后数据缺失。框外变化记录原始 SVG 与修复副本之间发生变化的区域外像素数。数值改善不能证明文字、尺寸、连线或设计意图正确。这批样本来自公开图库，未运行模型推理。">A dash indicates no measurement, including when a repair was withheld. Outside counts pixels changed by the repair beyond its proposed regions. A lower error cannot confirm correct labels, dimensions, connections or design intent. This gallery replay uses existing outputs without new model inference.</p>
+      <a class="link" href="https://github.com/alphadl/svg-verify-mcp/tree/v0.3.0/benchmarks" data-zh="查看复现方法与原始数据 ↗">Reproduction notes and data ↗</a>
+    </details>
+    <div class="filters">
+      <label><span data-zh="搜索文件">Find a file</span><input id="search" type="search" placeholder="usvg-charts-02" autocomplete="off"></label>
+      <label><span data-zh="类别">Category</span><select id="category"></select></label>
+      <label><span data-zh="结果">Outcome</span><select id="outcome"></select></label>
+      <label><span data-zh="排序">Order</span><select id="order"></select></label>
+    </div>
+    <p class="small" data-zh="点击文件名查看两套引擎的记录和上游文件。表格中的箭头从修复前指向修复后。">Select a filename for engine details and source links. Arrows show original → repaired.</p>
+    <div class="table-title"><span id="count" role="status"></span><button id="reset" type="button" data-zh="重置筛选">Reset filters</button></div>
+    <div id="empty" class="notice" hidden></div>
+    <table id="table" hidden>
+      <thead><tr>
+        <th scope="col" data-zh="文件与证据">File and evidence</th>
+        <th scope="col" data-zh="结果">Outcome</th>
+        <th scope="col" data-zh="修改数">Edits</th>
+        <th scope="col">Inkscape · MAE</th>
+        <th scope="col">librsvg · MAE</th>
+        <th scope="col" data-zh="框外变化">Outside</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <noscript>Enable JavaScript to inspect the recorded results. 请启用 JavaScript 查看实测结果。</noscript>
+  </section>
+</main>
+<footer class="wrap">
+  <a class="link" data-home href="../" data-zh="← 返回 SVG Verify MCP">← SVG Verify MCP home</a>
+  <a href="https://github.com/alphadl/svg-verify-mcp">GitHub ↗</a>
+</footer>
+</body></html>

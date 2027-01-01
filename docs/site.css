@@ -141,3 +141,16 @@ pre code { color: #d6eaff }
 #proof-status.ok {color:#006850}
 #proof-readout {font-size:.91rem;margin:4px 0 0;max-width:none;font-variant-numeric:tabular-nums}
 .actions {flex-wrap:wrap}
+
+/* Use the same checked-in input, reference and output as the repair walkthrough. */
+#demo { border-top:1px solid var(--rule) }
+#demo h2 { margin:20px 0 }
+#demo h2 em { color:var(--accent); font-style:normal }
+.repair-card { background:white; border:1px solid var(--rule); border-radius:16px; padding:clamp(12px,1.8vw,24px); box-shadow:0 12px 38px #243b5b0c }
+.repair-card img { width:100%; height:auto; display:block; margin-block:12px }
+.repair-card p { font-size:.91rem }
+.repair-switch { display:flex; padding:4px; background:#ebeff3; border-radius:9px }
+.repair-switch button { flex:1; font-size:clamp(.8rem,1.15vw,.94rem); font-weight:630; padding:9px 0; border-radius:6px }
+.repair-switch [aria-pressed=true] { background:white; color:var(--accent); box-shadow:0 1px 3px #14294520 }
+.repair-score { display:flex; gap:6px 14px; align-items:center; flex-wrap:wrap; margin-top:13px; padding-top:12px; border-top:1px solid var(--rule); font-size:.89rem }
+.repair-score b { font:700 1.27rem var(--mono); color:var(--accent) }

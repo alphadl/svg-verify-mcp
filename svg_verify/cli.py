@@ -7,6 +7,7 @@ import sys
 from . import (__version__, svg_check, svg_targets, svg_test_editability,
                svg_verify_edit, svg_verify_export)
 from .core import run
+from .repair import svg_compare, svg_diagnose, svg_repair, svg_deliver
 from .picker import svg_pick
 from .workflow import svg_edit, load_plan
 from .model import read_svg
@@ -50,6 +51,24 @@ def main(argv=None):
     config.add_argument("--dry-run",action="store_true",help="Preview configuration without writing files")
     config.add_argument("--launcher",choices=("uvx","installed"),default="uvx",
                         help="Pin a uvx command or use svg-verify-mcp already on PATH")
+    reference_commands = {"compare":svg_compare, "diagnose":svg_diagnose,
+                          "repair":svg_repair, "deliver":svg_deliver}
+    for key, function in reference_commands.items():
+        p=commands.add_parser(key,help=function.__doc__,description=function.__doc__)
+        p.add_argument("source",type=Path, help="Original, editable SVG")
+        p.add_argument("--align",choices=("strict","contain"),default="strict",
+                       help="Reject aspect mismatch or center the reference on white without cropping")
+        p.add_argument("--reference",type=Path,required=True,help="Aligned PNG, JPEG or WebP")
+        p.add_argument("--out",type=Path,help="New local evidence folder")
+        if key in ("repair","deliver"):
+            p.add_argument("--box",type=_rect,help="Restrict changes to left,top,right,bottom")
+            p.add_argument("--protect",type=_rect,action="append",help="Protected box, repeat as needed")
+            p.add_argument("--limit",type=int,default=24,help="Maximum number of local changes, 1 to 64")
+            p.add_argument("--cross",action="store_true",help="Both engines are always required")
+        else:
+            p.add_argument("--cross",action="store_true",help="Measure with both renderers")
+        if key=="deliver":
+            p.add_argument("--max-mae",type=float,required=True,help="Maximum mean absolute RGB error, 0..255")
     for name,summary in [
         ("demo","Compare shared and isolated edits on the bundled plate."),
         ("check","Check the static SVG profile without rendering."),
@@ -96,6 +115,10 @@ def main(argv=None):
     try:
         if action=="setup":
             result=setup(**a)
+        elif action in reference_commands:
+            if action in ("repair","deliver"):
+                a.pop("cross")
+            result=reference_commands[action](a.pop("source"),**a)
         elif action=="doctor":
             result=doctor(**a)
         elif action=="demo":

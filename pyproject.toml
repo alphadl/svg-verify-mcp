@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "svg-verify-mcp"
-version = "0.2.0"
-description = "Find SVG objects, verify local edits, catch clipped text and test a second edit after export."
+version = "0.3.0"
+description = "Compare SVGs with source images, locate differences and verify reversible local repairs."
 readme = "PYPI.md"
 license = "MIT"
 requires-python = ">=3.10"
 authors = [{name = "Liang Ding"}]
-dependencies = ["lxml>=5.3", "Pillow>=10.3", "mcp>=1.10,<2"]
+dependencies = ["pydantic>=2.7,<3", "numpy>=1.24", "lxml>=5.3", "Pillow>=10.3", "mcp>=1.10,<2"]
 keywords = ["svg", "mcp", "inkscape", "editability", "verification"]
 
 [project.urls]

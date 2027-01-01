@@ -22,6 +22,10 @@ BOX = [3, 3, 21, 21]
 PROBE = dict(path="in.svg", target="left", op="fill", value="#f02953", box=BOX)
 VERIFY = dict(before="in.svg", after="edited.svg", box=BOX)
 REQUIRED = {
+    "svg_compare": {"path","reference"},
+    "svg_diagnose": {"path","reference"},
+    "svg_repair": {"path","reference"},
+    "svg_deliver": {"path","reference","max_mae"},
     "svg_edit": {"path"},
     "svg_check": {"path"},
     "svg_targets": {"path"},
@@ -78,7 +82,7 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
     async def test_schema_and_check(self):
         async with connected(self.workspace) as client:
             tools = (await client.list_tools()).tools
-            self.assertEqual(len(tools), 6)
+            self.assertEqual(len(tools), 10)
             self.assertEqual({tool.name for tool in tools}, set(REQUIRED))
             for tool in tools:
                 schema = tool.inputSchema
@@ -86,7 +90,9 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(set(schema["required"]), REQUIRED[tool.name])
                 properties = schema["properties"]
                 for arg in REQUIRED[tool.name]:
-                    if arg == "box":
+                    if arg == "max_mae":
+                        self.assertEqual(properties[arg]["type"], "number")
+                    elif arg == "box":
                         self.assertEqual(properties[arg]["type"], "array")
                         self.assertEqual(properties[arg]["items"]["type"], "integer")
                     else:
@@ -151,12 +157,41 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(rejected["status"], "failed")
             self.assertFalse((self.workspace/"bad"/"candidate.svg").exists())
 
+    @unittest.skipUnless(shutil.which("inkscape"), "requires Inkscape")
+    async def test_reference_workflow(self):
+        examples=Path(__file__).resolve().parents[1]/"examples"
+        for item in ("repair.svg","reference.png"):
+            shutil.copyfile(examples/item,self.workspace/item)
+        async with connected(self.workspace) as client:
+            common={"path":"repair.svg","reference":"reference.png"}
+            measure=await self.call(client,"svg_compare",**common)
+            self.assertGreater(measure["engines"]["inkscape"]["before"]["mae"],0)
+            diagnose=await self.call(client,"svg_diagnose",**common)
+            self.assertTrue(diagnose["regions"][0]["targets"])
+            for key, bad in (("max_mae", True), ("max_mae", False), ("limit", True),
+                             ("protected", [[0, 0, 640, 320]]),
+                             ("box", [False, 0, 640, 320]), ("protect", [[True, 1, 2, 2]])):
+                args = {**common, "max_mae": 0, "out": "must-not-exist", key: bad}
+                response = await client.call_tool("svg_deliver", arguments=args)
+                self.assertTrue(response.isError, (key, bad))
+                self.assertFalse((self.workspace / "must-not-exist").exists())
+            repair=await self.call(client,"svg_repair",**common,out="new")
+            if repair["status"]=="needs_review" and "librsvg" in str(repair["reasons"]):
+                self.skipTest("requires librsvg")
+            self.assertEqual(repair["outcome"],"improved",repair)
+            passed=await self.call(client,"svg_deliver",path="new/candidate.svg",
+                                   reference="reference.png",max_mae=0, out="delivery")
+            self.assertTrue(passed["deliverable"])
+            self.assertEqual(passed["candidate_sha256"],repair["candidate_sha256"])
+
     async def test_workspace_and_output_guards(self):
         existing = self.workspace / "old"
         existing.mkdir()
         marker = existing / "report.json"
         marker.write_bytes(b"keep")
         cases = [
+            ("svg_compare", {"path":"in.svg", "reference":"../ref.png"}),
+            ("svg_repair", {"path":"in.svg", "reference":"ref.png", "out":"../escaped"}),
             ("svg_targets", {"path":"in.svg", "out":"../escaped"}),
             ("svg_edit", {"path":"in.svg", "plan":"../plan.json"}),
             ("svg_edit", {"path":"in.svg", "request":"Turn the rectangle blue", "after":"../outside.svg"}),

@@ -88,14 +88,23 @@
     button.addEventListener("click", () => showPrice(button.dataset.case));
   }
 
+  for (const b of all("[data-asset]")) {
+    b.addEventListener("click", () => {
+      for (const c of all("[data-asset]")) c.setAttribute("aria-pressed", String(b === c));
+      one("#repair-art").src = "./repair/" + b.dataset.asset;
+    });
+  }
+
   function translate() {
+    for (const a of all("[data-repair]")) a.search = zh ? "?lang=zh" : "";
+    one("#repair-art").alt = zh ? "六个月的图表，关注四月柱子和六月标记" : "Six-month chart with the April bar and June marker";
     one("#companion").search = zh ? "?lang=zh" : "";
     for (const a of all(".verify-series a")) a.search = zh ? "?lang=zh" : "";
     for (const a of all("[data-picker]")) a.href = zh ? "./pick/?lang=zh" : "./pick/";
     showPrice(priceCase);
     document.documentElement.lang = zh ? "zh-CN" : "en";
-    document.title = zh ? "SVG Verify MCP — 局部编辑与导出复验" :
-      "SVG Verify MCP — Test local edits and reopened exports";
+    document.title = zh ? "SVG Verify MCP — 原图对比、局部修复与编辑验收" :
+      "SVG Verify MCP — Compare, repair and verify editable SVGs";
     link.textContent = zh ? "English" : "中文";
     link.lang = zh ? "en" : "zh-CN";
     one("nav").setAttribute("aria-label", zh ? "导航" : "Main");

@@ -2,8 +2,8 @@
   "manifest_version": "0.4",
   "name": "svg-verify-mcp",
   "display_name": "SVG Verify MCP",
-  "version": "0.2.0",
-  "description": "Find SVG objects, verify local edits, catch clipped text and test a second edit after export.",
+  "version": "0.3.0",
+  "description": "Compare SVGs with source images, locate differences and verify reversible local repairs.",
   "author": {
     "name": "SVG Verify MCP contributors"
   },
@@ -43,6 +43,22 @@
     }
   },
   "tools": [
+    {
+      "name": "svg_compare",
+      "description": "Compare rendered SVGs to a local PNG, JPEG or WebP on white."
+    },
+    {
+      "name": "svg_diagnose",
+      "description": "Locate residual image differences and rank nearby editable objects."
+    },
+    {
+      "name": "svg_repair",
+      "description": "Try bounded paint and position corrections that improve both renderers."
+    },
+    {
+      "name": "svg_deliver",
+      "description": "Require a maximum mean RGB error as well as local repair evidence."
+    },
     {
       "name": "svg_edit",
       "description": "Apply one bounded instruction or check an external SVG, including visibility and a second edit."

@@ -16,7 +16,7 @@ from mcp.client.stdio import stdio_client
 
 BUNDLE = Path(__file__).resolve().parents[1] / "dist/svg-verify-mcp.mcpb"
 PACKAGE = distribution("svg-verify-mcp")
-TOOLS = {"svg_edit", "svg_check", "svg_targets", "svg_test_editability", "svg_verify_edit", "svg_verify_export"}
+TOOLS = {"svg_compare", "svg_diagnose", "svg_repair", "svg_deliver", "svg_edit", "svg_check", "svg_targets", "svg_test_editability", "svg_verify_edit", "svg_verify_export"}
 
 
 async def probe(name, cwd, command, args, env=None):

@@ -1,24 +1,45 @@
-# SVG Verify MCP
+# SVG Verify MCP · Compare & Repair
 
 <!-- mcp-name: io.github.alphadl/svg-verify-mcp -->
 
-Select a real object, edit a copy and verify the saved SVG locally. Version 0.2.0 includes an English and Chinese picker, a CLI, Python, six MCP tools and five optional ComfyUI nodes.
+Compare an editable SVG with its source image. Locate mismatches, correct local colors and positions on a copy, and inspect the remaining differences. Version 0.3.0 runs locally through a CLI, Python and ten MCP tools. Five optional ComfyUI nodes check edits and exports.
 
-[Try the picker](https://liamding.cc/svg-verify-mcp/pick/) · [中文](https://liamding.cc/svg-verify-mcp/?lang=zh) · [Install guide](https://github.com/alphadl/svg-verify-mcp/blob/v0.2.0/integrations/install/README.md) · [Source](https://github.com/alphadl/svg-verify-mcp)
+[Repair demo](https://liamding.cc/svg-verify-mcp/repair/) · [Try the picker](https://liamding.cc/svg-verify-mcp/pick/) · [中文](https://liamding.cc/svg-verify-mcp/?lang=zh) · [Install guide](https://github.com/alphadl/svg-verify-mcp/blob/v0.3.0/integrations/install/README.md) · [Source](https://github.com/alphadl/svg-verify-mcp)
+
+## Repair a chart
+
+Use Python 3.10+ with Inkscape and librsvg on PATH as `inkscape` and `rsvg-convert`. On Ubuntu, run `sudo apt install inkscape librsvg2-bin`.
+
+```sh
+python -m pip install svg-verify-mcp==0.3.0
+svg-verify doctor --cross
+curl -fL https://liamding.cc/svg-verify-mcp/repair/repair.svg -o repair.svg
+curl -fL https://liamding.cc/svg-verify-mcp/repair/reference.png -o reference.png
+svg-verify repair repair.svg --reference reference.png --out repaired
+```
+
+If your package mirror is still updating, install the [release wheel](https://github.com/alphadl/svg-verify-mcp/releases/download/v0.3.0/svg_verify_mcp-0.3.0-py3-none-any.whl).
+
+Open `repaired/report.html`. In this **synthetic example**, an April bar needs a different fill and the June marker needs to move 6 px left. A verified improvement writes `repaired/candidate.svg` after both renderers check the changes, the untouched regions and the export. The original stays intact.
+
+```sh
+svg-verify compare repair.svg --reference reference.png --cross --out comparison
+svg-verify diagnose repair.svg --reference reference.png --out diagnosis
+svg-verify repair repair.svg --reference reference.png --box 380,125,422,270 --protect 555,84,610,108 --out bar-only
+svg-verify deliver repair.svg --reference reference.png --max-mae 0 --out checked
+```
+
+Use a still PNG, JPEG or WebP with the same framing. The default alignment rejects aspect ratios differing by more than 1%. Choose `--align contain` to fit the image on white with padding. Boxes use left, top, right and bottom page pixels with exclusive right and bottom edges. Repeat `--protect` for additional areas.
+
+Delivery can enforce a maximum mean absolute RGB error on a 0–255 scale. Zero requires an exact match at the tested resolution. Inspect residuals for missing or incorrect details, especially text. Automatic repair covers solid paints and small translations.
 
 ## Change the price on a copy
 
-Install Python 3.10+ and put Inkscape on PATH. For two renderers, install librsvg too and add `--cross`. On Ubuntu the packages are `inkscape` and `librsvg2-bin`.
-
 ```sh
-python -m pip install svg-verify-mcp==0.2.0
-svg-verify doctor
 curl -fL https://liamding.cc/svg-verify-mcp/pick/price.svg -o price.svg
 svg-verify edit price.svg 'Replace "$99" with "$1,299"' --out review
 svg-verify edit price.svg '把价格从 $99 改成 $1,299' --out review-zh
 ```
-
-If your package mirror is still updating, install the [release wheel](https://github.com/alphadl/svg-verify-mcp/releases/download/v0.2.0/svg_verify_mcp-0.2.0-py3-none-any.whl).
 
 Open `review/report.html`. A ready edit saves `candidate.svg` after checking the value, the changed region, visible text ink or paint, export and a second edit on the reopened target. Use a new output folder each time. For an external proposal, add `--after supplier.svg` to `edit`.
 
@@ -32,7 +53,7 @@ Open the printed loopback URL, select the price and verify a replacement. Stop w
 
 ## Connect a client
 
-Run `svg-verify setup codex --launcher installed` in a trusted project directory. Substitute `claude`, `cursor` or `vscode` as needed. Existing configurations stay intact. The default server creates `~/svg-verify-workspace` with a sample. Use `--workspace` for an existing dedicated folder. Start with `svg_edit` for a single request or `svg_targets` for discovery.
+Run `svg-verify setup codex --launcher installed` in a trusted project directory. Substitute `claude`, `cursor` or `vscode` as needed. Existing configurations stay intact. The default server creates `~/svg-verify-workspace` with a sample. Use `--workspace` for an existing dedicated folder. Put the chart and reference in the workspace to use `svg_compare`, `svg_diagnose`, `svg_repair` or `svg_deliver`. For a single edit request, use `svg_edit`. Start with `svg_targets` for object discovery.
 
 ## Check generated files
 

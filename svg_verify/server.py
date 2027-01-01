@@ -3,10 +3,23 @@ import argparse
 from pathlib import Path
 from typing import Literal
 from mcp.server.fastmcp import FastMCP
-from . import core, targets
+from pydantic import StrictBool, StrictFloat, StrictInt
+from . import core, targets, repair
 from .installer import workspace_dir
 from .picker import svg_pick
 from .workflow import svg_edit as edit_file, load_plan
+
+
+class VerifyServer(FastMCP):
+    async def call_tool(self, name, arguments):
+        # FastMCP may silently drop misspelled options such as "protected".
+        # Check the advertised schema before any path or write is attempted.
+        if name in {"svg_compare", "svg_diagnose", "svg_repair", "svg_deliver"}:
+            schema = next(t.inputSchema for t in await self.list_tools() if t.name == name)
+            unknown = set(arguments or {}) - set(schema["properties"])
+            if unknown:
+                raise ValueError("Unknown parameter(s) for " + name + ": " + ", ".join(sorted(unknown)))
+        return await super().call_tool(name, arguments)
 
 
 def make_server(workspace):
@@ -22,7 +35,7 @@ def make_server(workspace):
     else:
         if not Settings.__pydantic_complete__:
             Settings.model_rebuild(raise_errors=False)
-    app=FastMCP("SVG Verify MCP")
+    app=VerifyServer("SVG Verify MCP")
 
     def resolve(path: str, output=False):
         raw=Path(path)
@@ -96,6 +109,37 @@ def make_server(workspace):
         """Round-trip through Inkscape and inspect the saved bytes.
         Optional cross requires librsvg. Optional out writes a new review folder."""
         return core.svg_verify_export(resolve(path),cross=cross,out=folder(out))
+
+    @app.tool()
+    def svg_compare(path:str, reference:str, cross:StrictBool=False, align:Literal["strict","contain"]="strict", out:str|None=None) -> dict:
+        """Measure SVG vs a local PNG/JPEG/WebP. Ready means measured, not identical.
+        Use out for a local difference heatmap. Images are compared on white."""
+        return repair.svg_compare(resolve(path),resolve(reference),align=align,cross=cross,out=folder(out))
+
+    @app.tool()
+    def svg_diagnose(path:str, reference:str, cross:StrictBool=False, align:Literal["strict","contain"]="strict", out:str|None=None) -> dict:
+        """Find differing regions and nearby SVG object IDs. These are hypotheses.
+        Use svg_repair with an explicit box or protected areas for a local attempt."""
+        return repair.svg_diagnose(resolve(path),resolve(reference),align=align,cross=cross,out=folder(out))
+
+    @app.tool()
+    def svg_repair(path:str, reference:str, box:list[StrictInt]|None=None,
+                   protect:list[list[StrictInt]]|None=None, limit:StrictInt=24, align:Literal["strict","contain"]="strict", out:str|None=None) -> dict:
+        """Try reversible local paint and position repairs against an aligned image.
+        Page pixel boxes are left,top,right,bottom, exclusive at right and bottom.
+        Protect is a list of regions to leave untouched. Both renderers required.
+        With out, save a candidate only after all checks pass. Inspect residuals."""
+        return repair.svg_repair(resolve(path),resolve(reference),align=align,box=box,protect=protect,
+                                 limit=limit,out=folder(out))
+
+    @app.tool()
+    def svg_deliver(path:str, reference:str, max_mae:StrictFloat, box:list[StrictInt]|None=None,
+                    protect:list[list[StrictInt]]|None=None, limit:StrictInt=24, align:Literal["strict","contain"]="strict", out:str|None=None) -> dict:
+        """Apply the same repair and require a user-specified mean absolute RGB error
+        ceiling (0 to 255) in BOTH engines. Never relax a user's acceptance threshold.
+        This checks visual similarity only, not meaning or correctness of values."""
+        return repair.svg_deliver(resolve(path),resolve(reference),align=align,max_mae=max_mae,
+                                  box=box,protect=protect,limit=limit,out=folder(out))
 
     return app
 

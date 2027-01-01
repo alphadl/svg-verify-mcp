@@ -1,37 +1,47 @@
-### SVG Verify MCP v0.2.0 · 2027-01-02
+### SVG Verify MCP v0.3.0 · Compare & Repair · 2027-01-02
 
-[Try the price picker](https://liamding.cc/svg-verify-mcp/pick/) · [Original price card](https://liamding.cc/svg-verify-mcp/pick/price.svg) · [Guide](https://github.com/alphadl/svg-verify-mcp/tree/v0.2.0)
+[Repair demo](https://liamding.cc/svg-verify-mcp/repair/) · [Input SVG](https://liamding.cc/svg-verify-mcp/repair/repair.svg) · [Reference PNG](https://liamding.cc/svg-verify-mcp/repair/reference.png) · [Guide](https://github.com/alphadl/svg-verify-mcp/tree/v0.3.0)
 
-- Discover objects directly on an original SVG, including objects without IDs. Choose one in the English or Chinese picker.
-- Request one text, fill or stroke change with `edit` or the sixth MCP tool, `svg_edit`. Add `--after supplier.svg` to check an external proposal.
-- Catch clipped text, covered glyphs and overlays that look correct on the first pass. Check the saved target with another real edit and a second export. Only successful `edit` and `apply` results include a candidate.
+Compare an SVG with its source image and find where they differ. Repair a copy while keeping the drawing editable. Inspect what changed and what still needs attention.
 
-### Original-file replay
+- `compare` measures rendered RGB error and draws a heatmap. `diagnose` locates mismatches and suggests objects to inspect.
+- `repair` tries solid color corrections and small translations. Both Inkscape and librsvg must confirm the improvement and the checks on unchanged areas and exported artwork.
+- `deliver` requires an explicit error ceiling. Use `--max-mae 0` for a pixel match at the tested resolution. Review text and fine details even when the average error is low.
 
-The [100-file replay](https://github.com/alphadl/svg-verify-mcp/tree/v0.2.0/benchmarks) uses pinned originals, historical target selections and both renderers.
+The four commands also ship as Python and MCP tools, bringing the server to ten tools. The [price picker](https://liamding.cc/svg-verify-mcp/pick/), [bolt example](https://github.com/alphadl/svg-verify-mcp/blob/v0.3.0/examples/bolts.svg) and five ComfyUI nodes remain available.
 
-| Check | Passed | Failed | Review |
-|---|---:|---:|---:|
-| Original export | 91 / 100 | 9 | 0 |
-| Edit with the original region | 75 / 95 | 13 | 7 |
-| Edit with an inferred region | 73 / 95 | 13 | 9 |
+### Try the synthetic chart
 
-Discovery located **8,173 candidates across 96 originals**, including **95 of 95** frozen targets. The other four inputs failed static checks. Both edit runs used the same targets and instructions. They differ only in how the allowed region is set.
-
-We also replayed all **27 native text tasks** once in English and once in Chinese without an ID or a box. Each language produced **19 ready**, 4 failed and 4 for review. No passing result targeted a different object. These are paired literal replacements on the same 27 tasks.
-
-### Install from this release
-
-Install Inkscape, then run the following with Python 3.10 or newer.
+Use Python 3.10+ with `inkscape` and `rsvg-convert` on PATH. On Ubuntu, run `sudo apt install inkscape librsvg2-bin`.
 
 ```sh
-python -m pip install https://github.com/alphadl/svg-verify-mcp/releases/download/v0.2.0/svg_verify_mcp-0.2.0-py3-none-any.whl
-svg-verify doctor
-curl -fL https://liamding.cc/svg-verify-mcp/pick/price.svg -o price.svg
-svg-verify edit price.svg 'Replace "$99" with "$1,299"' --out review
-svg-verify pick price.svg --out picker --serve
+python -m pip install svg-verify-mcp==0.3.0
+svg-verify doctor --cross
+curl -fL https://liamding.cc/svg-verify-mcp/repair/repair.svg -o repair.svg
+curl -fL https://liamding.cc/svg-verify-mcp/repair/reference.png -o reference.png
+svg-verify repair repair.svg --reference reference.png --out review
+svg-verify deliver repair.svg --reference reference.png --max-mae 0 --out checked
 ```
 
-Open `review/report.html` or visit the printed loopback URL for the picker. Stop the local session with Ctrl+C. Use a fresh folder for each command. For two-renderer checks, install librsvg and add `--cross`. The Claude Desktop bundle needs uv and access to the pinned package on PyPI. Check [installation options](https://github.com/alphadl/svg-verify-mcp/tree/v0.2.0/integrations/install) if a launcher cannot resolve the package.
+Open `review/report.html` and inspect `review/candidate.svg`. On this **synthetic chart**, correcting the April fill and shifting the June marker 6 px left reduced 3,388 differing pixels to zero in both renderers. Use a fresh output folder for each command.
 
-The release includes the wheel, source distribution, desktop bundle, node pack, example drawings and SHA-256 checksums. The integrations are independently maintained. No model weights or third-party sample artwork are bundled.
+Supply a still PNG, JPEG or WebP of the same artwork. Use `--align contain` when the reference needs centering and white padding. Restrict edits with `--box` and repeat `--protect` to exclude sensitive regions. Automatic repair does not rewrite text or infer design intent.
+
+### Unlimited-SVG reference comparison
+
+We started from all **60 original image and SVG pairs** in the pinned Unlimited-SVG gallery. **38 improved** in both renderers. We kept the original for 18 more and blocked four SVGs with invalid IDs or references. Of the 56 comparable pairs, 15 reduced full-page error by at least 1% in both engines.
+
+| Renderer | Full-page RGB MAE before → after | Full-page reduction | Reduction inside accepted boxes | Pixels changed outside |
+|---|---:|---:|---:|---:|
+| Inkscape | 8.4326 → 8.3590 | 0.87% | 9.66% | 0 |
+| librsvg | 8.5669 → 8.4933 | 0.86% | 9.54% | 0 |
+
+The 277 accepted edits changed 142 fills, 85 strokes and 50 positions. All 38 copies passed a separate export and an undo test. The page score weights all comparable pixels equally, counting withheld repairs as unchanged. Local scores cover only the accepted boxes. No corrected copy was pixel-perfect across the whole page.
+
+[Explore all 60 results](https://liamding.cc/svg-verify-mcp/repair/#evidence) · [Method and limitations](https://github.com/alphadl/svg-verify-mcp/tree/v0.3.0/benchmarks) · [Per-file evidence](https://github.com/alphadl/svg-verify-mcp/blob/v0.3.0/benchmarks/repairs.json)
+
+### Installation options
+
+If your index is still updating, install the [release wheel](https://github.com/alphadl/svg-verify-mcp/releases/download/v0.3.0/svg_verify_mcp-0.3.0-py3-none-any.whl). The [client guide](https://github.com/alphadl/svg-verify-mcp/tree/v0.3.0/integrations/install) covers the installed launcher, uv and Claude Desktop. The bundle needs uv and access to the pinned package on PyPI.
+
+The release includes the wheel, source distribution, desktop bundle, node pack, example drawings and SHA-256 checksums. No model weights or third-party sample artwork are bundled.

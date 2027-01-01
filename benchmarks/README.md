@@ -1,3 +1,46 @@
+# SVG Verify MCP v0.3 · Repair against the source image
+
+We started from all **60 original image and SVG pairs** in the pinned Unlimited-SVG gallery. **38 improved** in both renderers. We kept the original for 18 more and blocked four SVGs with invalid IDs or references. Of the 56 comparable pairs, 15 reduced full-page error by at least 1% in both engines.
+
+| Renderer | Full-page RGB MAE before → after | Full-page reduction | Reduction inside accepted boxes | Pixels changed outside |
+|---|---:|---:|---:|---:|
+| Inkscape | 8.4326 → 8.3590 | 0.87% | 9.66% | 0 |
+| librsvg | 8.5669 → 8.4933 | 0.86% | 9.54% | 0 |
+
+The 277 accepted edits changed 142 fills, 85 strokes and 50 positions. All 38 copies passed a separate export and an undo test. The page score weights all comparable pixels equally, counting withheld repairs as unchanged. Local scores cover only the accepted boxes. No corrected copy was pixel-perfect across the whole page.
+
+[Explore all 60 results](https://liamding.cc/svg-verify-mcp/repair/#evidence) · [Method and limitations](https://github.com/alphadl/svg-verify-mcp/tree/v0.3.0/benchmarks) · [Per-file evidence](https://github.com/alphadl/svg-verify-mcp/blob/v0.3.0/benchmarks/repairs.json)
+
+| Gallery category | Original pairs | Improved | Withheld | Blocked | Edits | Page error reduction · Inkscape | Page error reduction · librsvg |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| nature | 4 | 2 | 1 | 1 | 33 | 1.64% | 1.64% |
+| scenes | 3 | 0 | 2 | 1 | 0 | 0.00% | 0.00% |
+| people | 3 | 1 | 0 | 2 | 20 | 1.59% | 1.59% |
+| calligraphy | 4 | 4 | 0 | 0 | 10 | 0.13% | 0.13% |
+| science | 11 | 9 | 2 | 0 | 59 | 1.73% | 1.73% |
+| architecture | 10 | 4 | 6 | 0 | 33 | 0.51% | 0.52% |
+| charts | 12 | 5 | 7 | 0 | 26 | 0.44% | 0.45% |
+| cad | 13 | 13 | 0 | 0 | 96 | 1.31% | 1.21% |
+
+## How to reproduce the run
+
+Use an installed checkout with Inkscape and librsvg on PATH. Run these commands from the repository root. Use fresh destination paths for the output JSON and evidence. Omit `--fetch` for an already populated corpus.
+
+```sh
+python -m pip install .
+python -m benchmarks.repair ../pairs --fetch --jobs 4 --keep ../evidence --output ../rerun.json
+python -m unittest discover -s tests -p test_repairs_benchmark.py
+```
+
+The benchmark run verifies the 60 pairs, saves per-file reports and checks every candidate against its recorded digest. The test checks the evidence committed to this repository and its website projection offline. To rebuild the explorer from `benchmarks/repairs.json`, run `python -m scripts.build_repair_site`. Renderer versions, fonts, resampling and system libraries may affect the results.
+
+- **Sampling.** We paired the 60 Unlimited-SVG files in [the existing manifest](manifest.json) with [source rasters](references.json) from the same gallery revision and stem. We verified all 120 SHA-256 digests. These are original gallery outputs, with no new generation or manually corrected inputs. Development included these cases, so they do not constitute a held-out evaluation. [Source and license notes](SOURCES.md) apply. The repository distributes measurements and links only for these gallery images.
+- **Alignment.** All files use `--align contain` to center the reference on white at the SVG's page size, preserving aspect ratio without cropping. Eight references needed resizing or padding. Two architecture images have aspect ratios outside the default strict tolerance. Framing, JPEG compression and font differences can affect even a correct drawing.
+- **Scoring.** Compare each render with the same reference. Sum absolute differences across all RGB channels on white, divide by three times the number of pixels for MAE, and divide the total decrease by the original error for the relative reduction. Withheld cases contribute their original error twice. Four invalid files have no raster comparison. Local reduction pools only the disjoint, predeclared boxes of accepted changes. The median per-page reduction across comparable pairs was 0.21% in both engines. In the strongest case, `usvg-charts-03`, the page reductions were 8.12% and 8.18%.
+- **Verification.** Both engines must show lower error per box and per page. Raw RGBA changes outside the boxes, altered exact matches, changes in native text regions and large regressions on near matches veto a patch. Each accepted file keeps its original object structure. Additional checks compare a plain SVG export with the candidate and a reversed edit with the source in both engines. The temporary undo checks these specific edits. It cannot establish arbitrary future editability.
+- **Withheld cases.** Thirteen had no confirmed safe gain. Two showed render drift after export or a second edit, two changed native text on export and one changed pixels outside its allowed boxes. Three blocked inputs had duplicate or invalid IDs, and one had a missing reference. No replacement SVG was issued in any of these cases.
+- **Limits.** RGB improvement does not prove labels, shapes, geometry or dimensions are correct. Edge MAE increased on 9 of 38 improved pairs in each engine. Inspect the residuals and the drawing at its intended size before delivery.
+
 # SVG Verify MCP v0.2 · Original files
 
 [100 originals](manifest.json) · [Per-file evidence](originals.json) · [Paired text evidence](labels.json) · [Selection and licensing](SOURCES.md)

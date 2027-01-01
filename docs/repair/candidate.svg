@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320">
+  <title>Orders from January to June in two sample years</title>
+  <desc>Mint bars show 2025. Blue bars with dark caps show 2026.</desc>
+  <rect id="page" x="0" y="0" width="640" height="320" fill="#ffffff"/>
+  <rect id="header" x="0" y="0" width="640" height="58" fill="#102739"/>
+  <rect id="icon-0" x="26" y="32" width="6" height="10" fill="#77dccc"/>
+  <rect id="icon-1" x="35" y="24" width="6" height="18" fill="#77dccc"/>
+  <rect id="icon-2" x="44" y="16" width="6" height="26" fill="#77dccc"/>
+  <g transform="translate(68 18) scale(3)" fill="#ffffff" fill-rule="evenodd">
+    <path transform="translate(0 0)" d="M0 0H5V7H0ZM1 1V6H4V1Z"/>
+    <path transform="translate(7 0)" d="M0 0H5V4H4V5H5V7H4V5H3V4H1V7H0ZM1 1V3H4V1Z"/>
+    <path transform="translate(14 0)" d="M0 0H4V1H5V6H4V7H0ZM1 1V6H4V1Z"/>
+    <path transform="translate(21 0)" d="M0 0H5V1H1V3H4V4H1V6H5V7H0Z"/>
+    <path transform="translate(28 0)" d="M0 0H5V4H4V5H5V7H4V5H3V4H1V7H0ZM1 1V3H4V1Z"/>
+    <path transform="translate(35 0)" d="M0 0H5V1H1V3H5V7H0V6H4V4H0Z"/>
+  </g>
+  <rect id="key-2025" x="413" y="21" width="16" height="16" fill="#29ad98"/>
+  <g transform="translate(439 22) scale(2)" fill="#ffffff" fill-rule="evenodd">
+    <path transform="translate(0 0)" d="M0 0H5V4H1V6H5V7H0V3H4V1H0Z"/>
+    <path transform="translate(7 0)" d="M0 0H5V7H0ZM1 1V6H4V1Z"/>
+    <path transform="translate(14 0)" d="M0 0H5V4H1V6H5V7H0V3H4V1H0Z"/>
+    <path transform="translate(21 0)" d="M0 0H5V1H1V3H5V7H0V6H4V4H0Z"/>
+  </g>
+  <rect id="key-2026" x="525" y="21" width="16" height="16" fill="#114fcf"/>
+  <g transform="translate(551 22) scale(2)" fill="#ffffff" fill-rule="evenodd">
+    <path transform="translate(0 0)" d="M0 0H5V4H1V6H5V7H0V3H4V1H0Z"/>
+    <path transform="translate(7 0)" d="M0 0H5V7H0ZM1 1V6H4V1Z"/>
+    <path transform="translate(14 0)" d="M0 0H5V4H1V6H5V7H0V3H4V1H0Z"/>
+    <path transform="translate(21 0)" d="M0 0H5V1H1V3H5V7H0ZM1 4V6H4V4Z"/>
+  </g>
+  <g transform="translate(20 78) scale(2)" fill="#617589" fill-rule="evenodd">
+    <path transform="translate(0 0)" d="M1 0H3V6H5V7H0V6H2V1H1Z"/>
+    <path transform="translate(7 0)" d="M0 0H5V1H1V3H5V7H0V6H4V4H0Z"/>
+    <path transform="translate(14 0)" d="M0 0H5V7H0ZM1 1V6H4V1Z"/>
+  </g>
+  <rect id="guide-0" x="72" y="84" width="538" height="2" fill="#c9d8e4"/>
+  <g transform="translate(20 138) scale(2)" fill="#617589" fill-rule="evenodd">
+    <path transform="translate(0 0)" d="M1 0H3V6H5V7H0V6H2V1H1Z"/>
+    <path transform="translate(7 0)" d="M0 0H5V7H0ZM1 1V6H4V1Z"/>
+    <path transform="translate(14 0)" d="M0 0H5V7H0ZM1 1V6H4V1Z"/>
+  </g>
+  <rect id="guide-1" x="72" y="144" width="538" height="2" fill="#c9d8e4"/>
+  <g transform="translate(34 198) scale(2)" fill="#617589" fill-rule="evenodd">
+    <path transform="translate(0 0)" d="M0 0H5V1H1V3H5V7H0V6H4V4H0Z"/>
+    <path transform="translate(7 0)" d="M0 0H5V7H0ZM1 1V6H4V1Z"/>
+  </g>
+  <rect id="guide-2" x="72" y="204" width="538" height="2" fill="#c9d8e4"/>
+  <g transform="translate(48 258) scale(2)" fill="#617589" fill-rule="evenodd">
+    <path transform="translate(0 0)" d="M0 0H5V7H0ZM1 1V6H4V1Z"/>
+  </g>
+  <rect id="guide-3" x="72" y="264" width="538" height="2" fill="#102739"/>
+  <rect id="previous-01" x="87" y="220" width="26" height="44" fill="#29ad98"/>
+  <rect id="current-01" x="119" y="196" width="26" height="68" fill="#114fcf"/>
+  <rect id="cap-01" x="119" y="184" width="26" height="5" fill="#102739"/>
+  <g transform="translate(104 283) scale(2)" fill="#102739" fill-rule="evenodd">
+    <path transform="translate(0 0)" d="M0 0H5V7H0ZM1 1V6H4V1Z"/>
+    <path transform="translate(7 0)" d="M1 0H3V6H5V7H0V6H2V1H1Z"/>
+  </g>
+  <rect id="previous-02" x="177" y="200" width="26" height="64" fill="#29ad98"/>
+  <rect id="current-02" x="209" y="158" width="26" height="106" fill="#114fcf"/>
+  <rect id="cap-02" x="209" y="146" width="26" height="5" fill="#102739"/>
+  <g transform="translate(194 283) scale(2)" fill="#102739" fill-rule="evenodd">
+    <path transform="translate(0 0)" d="M0 0H5V7H0ZM1 1V6H4V1Z"/>
+    <path transform="translate(7 0)" d="M0 0H5V4H1V6H5V7H0V3H4V1H0Z"/>
+  </g>
+  <rect id="previous-03" x="267" y="181" width="26" height="83" fill="#29ad98"/>
+  <rect id="current-03" x="299" y="185" width="26" height="79" fill="#114fcf"/>
+  <rect id="cap-03" x="299" y="173" width="26" height="5" fill="#102739"/>
+  <g transform="translate(284 283) scale(2)" fill="#102739" fill-rule="evenodd">
+    <path transform="translate(0 0)" d="M0 0H5V7H0ZM1 1V6H4V1Z"/>
+    <path transform="translate(7 0)" d="M0 0H5V7H0V6H4V4H1V3H4V1H0Z"/>
+  </g>
+  <rect id="previous-04" x="357" y="188" width="26" height="76" fill="#29ad98"/>
+  <rect id="current-04" x="389" y="136" width="26" height="128" fill="#114fcf"/>
+  <rect id="cap-04" x="389" y="124" width="26" height="5" fill="#102739"/>
+  <g transform="translate(374 283) scale(2)" fill="#102739" fill-rule="evenodd">
+    <path transform="translate(0 0)" d="M0 0H5V7H0ZM1 1V6H4V1Z"/>
+    <path transform="translate(7 0)" d="M0 0H1V3H4V0H5V7H4V4H0Z"/>
+  </g>
+  <rect id="previous-05" x="447" y="166" width="26" height="98" fill="#29ad98"/>
+  <rect id="current-05" x="479" y="149" width="26" height="115" fill="#114fcf"/>
+  <rect id="cap-05" x="479" y="137" width="26" height="5" fill="#102739"/>
+  <g transform="translate(464 283) scale(2)" fill="#102739" fill-rule="evenodd">
+    <path transform="translate(0 0)" d="M0 0H5V7H0ZM1 1V6H4V1Z"/>
+    <path transform="translate(7 0)" d="M0 0H5V1H1V3H5V7H0V6H4V4H0Z"/>
+  </g>
+  <rect id="previous-06" x="537" y="142" width="26" height="122" fill="#29ad98"/>
+  <rect id="current-06" x="569" y="105" width="26" height="159" fill="#114fcf"/>
+  <rect id="cap-06" x="575" y="93" width="26" height="5" fill="#102739" transform="translate(-6 0)"/>
+  <g transform="translate(554 283) scale(2)" fill="#102739" fill-rule="evenodd">
+    <path transform="translate(0 0)" d="M0 0H5V7H0ZM1 1V6H4V1Z"/>
+    <path transform="translate(7 0)" d="M0 0H5V1H1V3H5V7H0ZM1 4V6H4V4Z"/>
+  </g>
+</svg>
