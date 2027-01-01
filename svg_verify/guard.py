@@ -13,6 +13,7 @@ from .core import _box, _retention, _start, _structural, difference
 from .model import HEX, NUMBER, SHAPES, SVG, SVGError, name, parse, reference, sha
 from .reference import metrics, rgb
 from .render import export_plain, render
+from .targets import _hidden
 
 _STEP = re.compile(rf"translate\(\s*({NUMBER})[\s,]+({NUMBER})\s*\)")
 
@@ -42,6 +43,11 @@ def text_boxes(doc, targets):
                 seen[node]=name(node) in ("text","tspan","textPath") or any(has_text(c) for c in node)
         return seen[node]
 
+    measured = {t["index"] for t in targets}
+    for i, n in enumerate(nodes):
+        if (i not in measured and name(n) in ("text", "use") and not _hidden(n)
+                and has_text(n)):
+            raise SVGError("Cannot establish bounds for all text instances. No file released.")
     return [t["box"] for t in targets if has_text(nodes[t["index"]])]
 
 

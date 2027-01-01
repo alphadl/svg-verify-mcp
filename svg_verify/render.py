@@ -107,10 +107,61 @@ def version(engine: str = "inkscape") -> str:
     return out.splitlines()[0]
 
 
+@lru_cache(maxsize=1)
+def _svg2_instances() -> bool:
+    """Probe the actual Inkscape binary. Some builds ignore SVG 2 href on use."""
+    from PIL import Image
+    probe = (b'<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8">'
+             b'<defs><rect id="unit" width="4" height="4"/></defs>'
+             b'<use href="#unit" x="2" y="2"/></svg>')
+    png = _run("inkscape", ["input.svg", "--export-area-page", "--export-background-opacity=0",
+                            "--export-filename=output.png"], probe, "output.png")
+    try:
+        with Image.open(BytesIO(png), formats=["PNG"]) as frame:
+            return frame.size == (8, 8) and frame.convert("RGBA").getpixel((3, 3))[3] == 255
+    except (OSError, ValueError, Image.DecompressionBombError) as exc:
+        raise RenderError("Inkscape could not verify SVG instance support.") from exc
+
+
+def _inkscape_input(data: bytes) -> bytes:
+    """Adapt local SVG 2 use links only in Inkscape's disposable input file.
+
+    Query, render and export must see the same objects. Never mutate user bytes,
+    the native candidate, or the independent librsvg input.
+    """
+    if (not isinstance(data, bytes) or len(data) > _MAX_BYTES or b"href" not in data
+            or _svg2_instances()):
+        return data
+    from lxml import etree as ET
+    from .model import SVG, XLINK
+    parser = ET.XMLParser(resolve_entities=False, load_dtd=False, no_network=True,
+                          strip_cdata=False, encoding="UTF-8")
+    try:
+        root = ET.fromstring(data, parser)
+    except ET.XMLSyntaxError as exc:
+        raise RenderError("Cannot inspect Inkscape instance links.") from exc
+    instances = [n for n in root.iter(SVG+"use") if "href" in n.attrib]
+    if not instances:
+        return data
+    if any("[" in (s.text or "") for s in root.iter(SVG+"style")):
+        raise RenderError("SVG attribute selectors require native SVG 2 instance support.")
+    if any(n.get(XLINK) is not None or not n.get("href").startswith("#") for n in instances):
+        raise RenderError("Expected unambiguous local instance links.")
+    # Ensure a named xlink prefix even in documents with no namespace declaration.
+    ns = "http://www.w3.org/1999/xlink"
+    if root.nsmap.get("xlink", ns) != ns:
+        raise RenderError("Unexpected xlink namespace.")
+    prefixes = {k for n in root.iter() for k in n.nsmap if k}
+    ET.cleanup_namespaces(root, top_nsmap={"xlink": ns}, keep_ns_prefixes=sorted(prefixes | {"xlink"}))
+    for n in instances:
+        n.set(XLINK, n.attrib.pop("href"))
+    return ET.tostring(root.getroottree(), encoding="UTF-8")
+
+
 def export_plain(data: bytes) -> bytes:
     """Save via Inkscape's plain SVG writer. Caller must revalidate the result."""
     return _run("inkscape", ["input.svg", "--export-plain-svg", "--export-filename=output.svg"],
-                data, "output.svg")
+                _inkscape_input(data), "output.svg")
 
 
 def render(data: bytes, width: int, height: int, engine: str = "inkscape") -> Image.Image:
@@ -121,6 +172,7 @@ def render(data: bytes, width: int, height: int, engine: str = "inkscape") -> Im
             or width * height > _MAX_PIXELS):
         raise RenderError("Use positive integer dimensions up to 8192 per side and 16 MP total.")
     if engine == "inkscape":
+        data = _inkscape_input(data)
         args = ["input.svg", "--export-area-page", "--export-background-opacity=0",
                 f"--export-width={width}", f"--export-height={height}",
                 "--export-filename=output.png"]
@@ -147,7 +199,7 @@ def query_boxes(data: bytes) -> dict[str, tuple[float, float, float, float]]:
     The root viewBox transforms are already applied. Inkscape assigns temporary
     IDs to unlabeled elements. Match only IDs actually present in the input.
     """
-    rows = _run("inkscape", ["input.svg", "--query-all"], data)
+    rows = _run("inkscape", ["input.svg", "--query-all"], _inkscape_input(data))
     boxes = {}
     for row in rows.decode("utf-8", "replace").splitlines():
         try:

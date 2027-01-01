@@ -5,6 +5,7 @@
 Compare an SVG with its source image and find where they differ. Repair a copy while keeping the drawing editable. Inspect what changed and what still needs attention.
 
 - `compare` measures rendered RGB error and draws a heatmap. `diagnose` locates mismatches and suggests objects to inspect.
+- Older Inkscape builds use a temporary SVG 2 instance compatibility copy. Unmeasured text instances prevent automatic repair.
 - `repair` tries solid color corrections and small translations. Both Inkscape and librsvg must confirm the improvement and the checks on unchanged areas and exported artwork.
 - `deliver` requires an explicit error ceiling. Use `--max-mae 0` for a pixel match at the tested resolution. Review text and fine details even when the average error is low.
 

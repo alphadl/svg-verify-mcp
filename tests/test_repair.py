@@ -48,6 +48,11 @@ def available():
 
 
 class GuardTests(unittest.TestCase):
+    def test_missing_text_instance_bounds_block_repair(self):
+        src = BASE.replace(b"</svg>", b'<defs><text id="s">ABC</text></defs><use href="#s"/></svg>')
+        with self.assertRaisesRegex(SVGError, "bounds for all text"):
+            guard.text_boxes(parse(src), [])
+
     def test_explicit_alignment(self):
         ref=png(Image.new("RGB",(80,40),"red"))
         with self.assertRaises(SVGError):

@@ -3,6 +3,7 @@
 ## v0.3.0 · 2027-01-02
 
 - Compare a static SVG with a PNG, JPEG or WebP. Measure RGB error, inspect a heatmap and locate nearby editable objects.
+- Detect Inkscape builds that ignore local SVG 2 instances. Adapt only temporary Inkscape inputs and hold back edits if text bounds are missing.
 - Try local solid fill, stroke and position corrections on a copy. Restrict changes to a box and protect selected regions. Verify improvement in Inkscape and librsvg, check unchanged areas and reopen the export.
 - Add `compare`, `diagnose`, `repair` and `deliver` to the CLI and their Python and MCP counterparts. The server now exposes ten tools. The optional ComfyUI pack still has five nodes.
 - Set the required delivery threshold with `--max-mae`. Inspect the before and after images, remaining differences and per-renderer evidence in the local report.

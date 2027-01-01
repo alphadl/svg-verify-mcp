@@ -57,6 +57,25 @@ class ProcessTests(unittest.TestCase):
 
 @unittest.skipUnless(shutil.which("inkscape"), "requires Inkscape")
 class InkscapeTests(unittest.TestCase):
+    @patch("svg_verify.render._svg2_instances", return_value=False)
+    def test_legacy_inkscape_adapts_only_private_use_links(self, _):
+        from svg_verify.render import _inkscape_input
+        data = (b'<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50">'
+                b'<defs><rect width="15" height="9" id="mark"/>'
+                b'<g id="wrapped"><use href="#mark"/></g></defs>'
+                b'<use id="copy" href="#wrapped" x="10" y="20"/></svg>')
+        adapted = _inkscape_input(data)
+        self.assertEqual(adapted.count(b'xlink:href='), 2)
+        self.assertEqual(_inkscape_input(adapted), adapted)
+        self.assertNotIn(b'xlink', data)
+        with patch("svg_verify.render._svg2_instances", return_value=True):
+            self.assertEqual(_inkscape_input(data), data)
+        self.assertEqual(query_boxes(data)["copy"], (10., 20., 15., 9.))
+        self.assertEqual(render(data, 50, 50).getbbox(), (10, 20, 25, 29))
+        self.assertEqual(render(export_plain(data), 50, 50).getbbox(), (10, 20, 25, 29))
+        with self.assertRaises(RenderError):
+            _inkscape_input(data.replace(b"<defs>", b'<style>[href]{fill:red}</style><defs>'))
+
     def test_visual_coordinates_include_viewbox_transform(self):
         self.assertEqual(query_boxes(SAMPLE)["field"], (4.0, 2.0, 12.0, 8.0))
 
