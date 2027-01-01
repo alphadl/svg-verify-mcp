@@ -1,0 +1,517 @@
+{
+  "version": "0.4.0",
+  "engines": {
+    "inkscape": "Inkscape 1.4 (e7c3feb100, 2024-10-09)",
+    "librsvg": "librsvg 2.60.0"
+  },
+  "metric": "Full-page absolute RGB error before and after, unchanged when withheld.",
+  "outcomes": {
+    "withheld": 28
+  },
+  "rows": [
+    {
+      "id": "usvg-architecture-10",
+      "kind": "match",
+      "input_sha256": "fabc8f7565b90ff76b999abef0f75a7eaf8c58acbc169085e884155624587285",
+      "reference_sha256": "cc88e30a1650e2f0b6a73d5ac92d25f3b1418a4ec941e07f086cf6e835f1d13e",
+      "outcome": "withheld",
+      "edits": 0,
+      "engines": {
+        "inkscape": [
+          54048,
+          54048
+        ],
+        "librsvg": [
+          71949,
+          71949
+        ]
+      }
+    },
+    {
+      "id": "usvg-cad-02",
+      "kind": "match",
+      "input_sha256": "94a1404d4c8b085f7393bff8dab37ca586ae81b4351f706fa6d65eb2116ba26c",
+      "reference_sha256": "b2abcf29c3593c0aafe8599dbd6e205698ab1fd3034efa4be7315a3071a9324c",
+      "outcome": "withheld",
+      "edits": 0,
+      "engines": {
+        "inkscape": [
+          5532,
+          5532
+        ],
+        "librsvg": [
+          27770554,
+          27770554
+        ]
+      }
+    },
+    {
+      "id": "usvg-cad-05",
+      "kind": "match",
+      "input_sha256": "4b7c88e6c7d0c8dedfaac7a8caf94dcc6f8df1c1b705fc509c96617b43f70971",
+      "reference_sha256": "38d14760123147cf242ac16e30f43c4fead41b465871df8ed887e556e4cab794",
+      "outcome": "withheld",
+      "edits": 0,
+      "engines": {
+        "inkscape": [
+          1396,
+          1396
+        ],
+        "librsvg": [
+          2002837,
+          2002837
+        ]
+      }
+    },
+    {
+      "id": "usvg-cad-09",
+      "kind": "match",
+      "input_sha256": "11c57edee5450ecab279404f499198b8a8799f4ed2ab15c9f7a850fee763343c",
+      "reference_sha256": "e968074522919064205b405873db86a82125fc64a990882f944445dde48b5232",
+      "outcome": "withheld",
+      "edits": 0,
+      "engines": {
+        "inkscape": [
+          91752,
+          91752
+        ],
+        "librsvg": [
+          2907746,
+          2907746
+        ]
+      }
+    },
+    {
+      "id": "usvg-scenes-01",
+      "kind": "match",
+      "input_sha256": "6a613d701b06c296a6a7d54a15696f758b112fcfe4c26912a017c7808d2662ba",
+      "reference_sha256": "5fa2d85e700a2d0e56f7105dfca37c240aa6e5fa34cf4647f7099168833f0526",
+      "outcome": "withheld",
+      "edits": 0,
+      "engines": {
+        "inkscape": [
+          56133,
+          56133
+        ],
+        "librsvg": [
+          4234570,
+          4234570
+        ]
+      }
+    },
+    {
+      "id": "usvg-science-04",
+      "kind": "match",
+      "input_sha256": "07f93445d12321fcf939ad78fee3cb2cf70aaaee91ebef849589df38ee8e8809",
+      "reference_sha256": "d7ce85891f7c0fc8ff76399d8b4e70b520f2d9a2e0e634ea6cbba7d25c948f56",
+      "outcome": "withheld",
+      "edits": 0,
+      "engines": {
+        "inkscape": [
+          3010,
+          3010
+        ],
+        "librsvg": [
+          11878,
+          11878
+        ]
+      }
+    },
+    {
+      "id": "usvg-science-05",
+      "kind": "curve",
+      "input_sha256": "a541b358cad690b0253d32fae607716ad7567437f066e71a9d3ec4f452184af9",
+      "reference_sha256": "afbd3204a96bac81e9ac27429be069ae5537b71f725534295a33425fd2d4867c",
+      "outcome": "withheld",
+      "edits": 0,
+      "engines": {
+        "inkscape": [
+          420333,
+          420333
+        ],
+        "librsvg": [
+          421383,
+          421383
+        ]
+      }
+    },
+    {
+      "id": "usvg-cad-07",
+      "kind": "curve",
+      "input_sha256": "ef64327e47d73acbae083835ee56407cf97dcd7e39537fb8baf8f3b5d57f3907",
+      "reference_sha256": "e70b89390f4207d8f479594ec9f1dbec4beeab072130cc2f949f0e915c490b4f",
+      "outcome": "withheld",
+      "edits": 0,
+      "engines": {
+        "inkscape": [
+          39003,
+          39003
+        ],
+        "librsvg": [
+          3562794,
+          3562794
+        ]
+      }
+    },
+    {
+      "id": "usvg-cad-12",
+      "kind": "curve",
+      "input_sha256": "5855f3aeb65efb6d50b20d87bc8bd03cb22b0f197bd9f70b24c699f16be86163",
+      "reference_sha256": "499551912160c512d22ef2702413c2eac8e5a203b5c2afc9b71462a801c7e042",
+      "outcome": "withheld",
+      "edits": 0,
+      "engines": {
+        "inkscape": [
+          182649,
+          182649
+        ],
+        "librsvg": [
+          198624,
+          198624
+        ]
+      }
+    },
+    {
+      "id": "usvg-architecture-06",
+      "kind": "curve",
+      "input_sha256": "9a3056f47295a6992b6c07d7e538fd409a49a7aec966b09b231db8e07cc3e74a",
+      "reference_sha256": "733dbe51b24b634ab50bd975c065f129f492bceffe41f1743e77aacc79cd393d",
+      "outcome": "withheld",
+      "edits": 0,
+      "engines": {
+        "inkscape": [
+          138867,
+          138867
+        ],
+        "librsvg": [
+          174496,
+          174496
+        ]
+      }
+    },
+    {
+      "id": "usvg-science-09",
+      "kind": "curve",
+      "input_sha256": "f3375d5b6e4a1419228b63d740d326a489bf15a4009adae6771fe64634da43c1",
+      "reference_sha256": "d4a28db02506f27c0e3afa916dc758f922317ebe1ee2d5b347e6d0740aed69da",
+      "outcome": "withheld",
+      "edits": 0,
+      "engines": {
+        "inkscape": [
+          120661,
+          120661
+        ],
+        "librsvg": [
+          122227,
+          122227
+        ]
+      }
+    },
+    {
+      "id": "usvg-science-04",
+      "kind": "curve",
+      "input_sha256": "7ecf88b58801a33923ffa345a0c11328ff6ea42642ab5fac59d2de6e969d9ec7",
+      "reference_sha256": "d7ce85891f7c0fc8ff76399d8b4e70b520f2d9a2e0e634ea6cbba7d25c948f56",
+      "outcome": "withheld",
+      "edits": 0,
+      "engines": {
+        "inkscape": [
+          51487,
+          51487
+        ],
+        "librsvg": [
+          60355,
+          60355
+        ]
+      }
+    },
+    {
+      "id": "usvg-architecture-02",
+      "kind": "curve",
+      "input_sha256": "e0b036d7c777aa51a09cb12a53fa0beeb0f96ed67129da2ce40c4b48674465d4",
+      "reference_sha256": "2a266434baa2e5e2a165ece27b4e86d99c35764ff47e5ceb075d193e6ff4b26b",
+      "outcome": "withheld",
+      "edits": 0,
+      "engines": {
+        "inkscape": [
+          20604,
+          20604
+        ],
+        "librsvg": [
+          42850,
+          42850
+        ]
+      }
+    },
+    {
+      "id": "usvg-cad-11",
+      "kind": "curve",
+      "input_sha256": "2eb2ed4abd2a9e098fa148380ef770d0ab67a43075786f314c7210260623ac21",
+      "reference_sha256": "ba2cc36ccedc0d8c440b154d9ed986f40c6e3d2465bf13ad5f87886c6c170e12",
+      "outcome": "withheld",
+      "edits": 0,
+      "engines": {
+        "inkscape": [
+          411042,
+          411042
+        ],
+        "librsvg": [
+          1115139,
+          1115139
+        ]
+      }
+    },
+    {
+      "id": "usvg-charts-11",
+      "kind": "curve",
+      "input_sha256": "3339bace0e36dbc8956737830b0b0b5472820927bc466aab6964e812638eb89e",
+      "reference_sha256": "8120b668cec12374d2360a3a2140bb1079d238e018874fa730a0786e2a44f0da",
+      "outcome": "withheld",
+      "edits": 0,
+      "engines": {
+        "inkscape": [
+          4889031,
+          4889031
+        ],
+        "librsvg": [
+          4916685,
+          4916685
+        ]
+      }
+    },
+    {
+      "id": "usvg-science-06",
+      "kind": "curve",
+      "input_sha256": "aafe90d8d24c6a5ebf57216efbc1a125519db1964912ad2da197a1db2ea58343",
+      "reference_sha256": "3eccc8a171fa46902317f18933c5da6cd9e24d64c9afe1a3cee215eaf0619562",
+      "outcome": "withheld",
+      "edits": 0,
+      "engines": {
+        "inkscape": [
+          22042,
+          22042
+        ],
+        "librsvg": [
+          186658,
+          186658
+        ]
+      }
+    },
+    {
+      "id": "usvg-architecture-01-x",
+      "kind": "reflow",
+      "input_sha256": "6e5a9274a0af388ef6a153389fd29dab29d0cbdc1166aff25d2adc5fcb5c302e",
+      "reference_sha256": "34b5b81e9659b916205ba89f23ce6ff02b908f0733aa080cd527a7e3a05205e8",
+      "outcome": "withheld",
+      "edits": 0,
+      "engines": {
+        "inkscape": [
+          1473962,
+          1473962
+        ],
+        "librsvg": [
+          2921393,
+          2921393
+        ]
+      }
+    },
+    {
+      "id": "usvg-architecture-01-vertical",
+      "kind": "reflow",
+      "input_sha256": "a4ab2cdee9b41a7381f6a18ab0b9c5ef0ce460e2b19f82a35d9ce3c97fcf626b",
+      "reference_sha256": "34b5b81e9659b916205ba89f23ce6ff02b908f0733aa080cd527a7e3a05205e8",
+      "outcome": "withheld",
+      "edits": 0,
+      "engines": {
+        "inkscape": [
+          1643846,
+          1643846
+        ],
+        "librsvg": [
+          3090623,
+          3090623
+        ]
+      }
+    },
+    {
+      "id": "usvg-architecture-02-x",
+      "kind": "reflow",
+      "input_sha256": "7c47ebb1b7ad5e336b1aa189a5ade64586773fbafec3f2e34793f0f526b0c15b",
+      "reference_sha256": "2a266434baa2e5e2a165ece27b4e86d99c35764ff47e5ceb075d193e6ff4b26b",
+      "outcome": "withheld",
+      "edits": 0,
+      "engines": {
+        "inkscape": [
+          688088,
+          688088
+        ],
+        "librsvg": [
+          706054,
+          706054
+        ]
+      }
+    },
+    {
+      "id": "usvg-architecture-02-vertical",
+      "kind": "reflow",
+      "input_sha256": "b56ba2ba6ff54d23da9b9d498c18e4f7949f73c81133bc95cb26a6805c1c2b4e",
+      "reference_sha256": "2a266434baa2e5e2a165ece27b4e86d99c35764ff47e5ceb075d193e6ff4b26b",
+      "outcome": "withheld",
+      "edits": 0,
+      "engines": {
+        "inkscape": [
+          782346,
+          782346
+        ],
+        "librsvg": [
+          800497,
+          800497
+        ]
+      }
+    },
+    {
+      "id": "usvg-architecture-03-x",
+      "kind": "reflow",
+      "input_sha256": "2048225c13f78dbed6f4c0e703cb2d1e536513f8e35fd522cc4ee43e3985b601",
+      "reference_sha256": "11f14f7a37deeda7621255e5842deae110a27885d4c9cc4e67116cde02a09671",
+      "outcome": "withheld",
+      "edits": 0,
+      "engines": {
+        "inkscape": [
+          77410,
+          77410
+        ],
+        "librsvg": [
+          4186492,
+          4186492
+        ]
+      }
+    },
+    {
+      "id": "usvg-architecture-03-vertical",
+      "kind": "reflow",
+      "input_sha256": "5a4267f6a44357c756b87b1983a6a2b7532af97525621b4e6fb8e057b1b9d754",
+      "reference_sha256": "11f14f7a37deeda7621255e5842deae110a27885d4c9cc4e67116cde02a09671",
+      "outcome": "withheld",
+      "edits": 0,
+      "engines": {
+        "inkscape": [
+          96032,
+          96032
+        ],
+        "librsvg": [
+          4205279,
+          4205279
+        ]
+      }
+    },
+    {
+      "id": "usvg-architecture-05-x",
+      "kind": "reflow",
+      "input_sha256": "dbe80c070520d3e9cee0ea9924f4733b6fb151b633697465fd63f980e91209a6",
+      "reference_sha256": "4098eb98cbac05771b0877f2381fd5bc06e8612cdc9fd81719f6913cad7f984f",
+      "outcome": "withheld",
+      "edits": 0,
+      "engines": {
+        "inkscape": [
+          633706,
+          633706
+        ],
+        "librsvg": [
+          648917,
+          648917
+        ]
+      }
+    },
+    {
+      "id": "usvg-architecture-05-vertical",
+      "kind": "reflow",
+      "input_sha256": "ec8b4c2625b8050ed84d206cc608a2e3c226620a0856a99f5c61a34a286e975f",
+      "reference_sha256": "4098eb98cbac05771b0877f2381fd5bc06e8612cdc9fd81719f6913cad7f984f",
+      "outcome": "withheld",
+      "edits": 0,
+      "engines": {
+        "inkscape": [
+          546300,
+          546300
+        ],
+        "librsvg": [
+          561863,
+          561863
+        ]
+      }
+    },
+    {
+      "id": "usvg-architecture-07-x",
+      "kind": "reflow",
+      "input_sha256": "8f84eb653f0adef0e27f8e2b75a499ae3f95a06a4fc9841518342036955b18b6",
+      "reference_sha256": "e13703142fa17f73cc97b84e14c2cf12b62c0a97c175d0d244bcefc8ff4fc0f2",
+      "outcome": "withheld",
+      "edits": 0,
+      "engines": {
+        "inkscape": [
+          753427,
+          753427
+        ],
+        "librsvg": [
+          769905,
+          769905
+        ]
+      }
+    },
+    {
+      "id": "usvg-architecture-07-vertical",
+      "kind": "reflow",
+      "input_sha256": "97bf3dde69c3078bd138b5f5c3363b5ac4671feee8e3204704279b6313e0d9b6",
+      "reference_sha256": "e13703142fa17f73cc97b84e14c2cf12b62c0a97c175d0d244bcefc8ff4fc0f2",
+      "outcome": "withheld",
+      "edits": 0,
+      "engines": {
+        "inkscape": [
+          808443,
+          808443
+        ],
+        "librsvg": [
+          825258,
+          825258
+        ]
+      }
+    },
+    {
+      "id": "usvg-architecture-10-x",
+      "kind": "reflow",
+      "input_sha256": "234cb83bcf7a401d4b0ad4c70b88d5e7edd55bf63feeb82a3e6e23e54a922651",
+      "reference_sha256": "cc88e30a1650e2f0b6a73d5ac92d25f3b1418a4ec941e07f086cf6e835f1d13e",
+      "outcome": "withheld",
+      "edits": 0,
+      "engines": {
+        "inkscape": [
+          282128,
+          282128
+        ],
+        "librsvg": [
+          298383,
+          298383
+        ]
+      }
+    },
+    {
+      "id": "usvg-architecture-10-vertical",
+      "kind": "reflow",
+      "input_sha256": "271fa8322aea17e3d435869b5e196c5508425c51af820ee6ddcc17d54a27bf17",
+      "reference_sha256": "cc88e30a1650e2f0b6a73d5ac92d25f3b1418a4ec941e07f086cf6e835f1d13e",
+      "outcome": "withheld",
+      "edits": 0,
+      "engines": {
+        "inkscape": [
+          290498,
+          290498
+        ],
+        "librsvg": [
+          306731,
+          306731
+        ]
+      }
+    }
+  ]
+}

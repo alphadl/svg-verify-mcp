@@ -180,12 +180,17 @@ def _proposals(r):
     fields += "".join(_field(f"{engine} proposed MAE", value)
                       for engine, value in (r.get("proposed_mae") or {}).items())
     fields += "".join(_field(label, counts[key]) for key, label in (
-        ("geometry", "Missing strokes"), ("layout", "Label moves"),
-        ("data_moves_held", "Data moves held")) if key in counts)
+        ("geometry", "Missing rules"), ("layout", "Label moves"),
+        ("contours","Bézier or diagonal paths"), ("multiline","Rows in text blocks"),
+        ("matched","Visual matches"), ("appearance","Measured paints"),
+        ("ambiguous_moves_held", "Ambiguous or conflicting positions held"),
+        ("order_moves_held", "Sibling crossings held"), ("data_moves_held", "Data moves held")) if key in counts)
     if fields:
         out += f"<dl>{fields}</dl>"
     if counts.get("data_moves_held"):
         out += '<p class="note">Moving a chart mark could change its encoded value. These moves were excluded.</p>'
+    if r.get("expansion_held"):
+        out += f'<p><b>Additional changes withheld</b> · {_t(r["expansion_held"])}</p>'
     if r.get("fallback_reason"):
         out += f'<p><b>Reason for retry</b> · {_t(r["fallback_reason"])}</p>'
     if suggestions:
@@ -200,7 +205,7 @@ def _proposals(r):
 def _object(e, frames, *, proposed=False):
     attr = e.get("attr")
     kind = ("New path" if attr == "insert" else
-            "Native label position" if attr == "transform" and e.get("kind") == "text" else
+            "Native label position" if e.get("kind") in ("text","tspan") else
             "Object position" if attr == "transform" else "Paint")
     fields = "".join(_field(label, e[key]) for key, label in (
         ("id","Object"), ("attr","Attribute"), ("old","Original value"), ("box","Local region"))
@@ -211,6 +216,17 @@ def _object(e, frames, *, proposed=False):
             ("d","Path"), ("stroke","Stroke"), ("stroke-width","Stroke width")))
     elif "value" in e:
         fields += _field("Proposed value" if proposed else "New value", value)
+    if e.get("curve"):
+        fields += _field("Contour model", e["curve"])
+    if e.get("layout"):
+        row = e["layout"]
+        fields += _field("Text block", f'Row {row["line"]} of {row["lines"]}, shift {row["shift"]} px')
+    if e.get("match"):
+        match = e["match"]
+        fields += _field("Object role",match["role"]) + _field("Appearance",match["appearance"])
+        fields += _field("Boundary agreement",match["boundary"]) + _field("Sibling count",match["peers"])
+    if e.get("appearance"):
+        fields += _field("Pixels supporting the paint fit",e["appearance"]["pixels"])
     out = f'<article><h3>{kind} · {_t(e.get("reason", "Proposed change"))}</h3><dl>{fields}</dl>'
     if proposed and e.get("advisory"):
         out += '<p class="note">Manual review only. This move risks disturbing matching pixels.</p>'

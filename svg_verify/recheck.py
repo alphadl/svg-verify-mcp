@@ -15,7 +15,11 @@ def _trial(edit):
     if edit["attr"] == "insert":
         # The geometry already exists in the repaired copy. Exercise its stroke.
         return _trial(dict(edit, attr="stroke", old=None, value=value["stroke"]))
-    if edit["attr"] == "transform":
+    if edit.get("kind") == "tspan":
+        trial = f'{(float(edit["old"])+float(value))/2:.12g}'
+        if float(trial) in (float(value), float(edit["old"])):
+            raise SVGError("The row shift is too small for an independent trial.")
+    elif edit["attr"] == "transform":
         # Change the leading displacement only. Preserve any existing
         # transform list and stay between the original and repaired positions.
         step = guard._STEP.match(value)

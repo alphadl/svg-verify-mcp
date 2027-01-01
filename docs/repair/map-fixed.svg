@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320">
+  <title>Coast route · Service map</title>
+  <rect width="640" height="320" fill="#ffffff"/>
+  <rect width="640" height="64" fill="#102739"/>
+  <g font-family="DejaVu Sans" fill="#ffffff">
+    <text x="30" y="42" font-weight="bold" font-size="25">Coast route</text>
+    <text x="603" y="39" font-size="15" text-anchor="end" fill="#89e5cf">SERVICE MAP</text>
+  </g>
+  <g fill="#102739" font-family="DejaVu Sans">
+    <text x="40" y="121" font-size="18" font-weight="bold">North pier</text>
+    <text x="40" y="154" font-size="16"><tspan id="bay" x="40">Bay</tspan><tspan id="gate" x="40" dy="29">Gate B</tspan></text>
+    <text x="604" y="271" font-size="18" text-anchor="end" font-weight="bold">West quay</text>
+    <text x="604" y="296" font-size="16" text-anchor="end">Zone 02</text>
+  </g>
+  <circle cx="194" cy="225" r="10" fill="#114fcf"/>
+  <circle cx="540" cy="126" r="10" fill="#114fcf"/>
+  <path d="M38 242H133" stroke="#102739" stroke-width="2"/>
+  <rect x="40" y="260" width="36" height="15" rx="2" fill="#d7e8fa"/>
+  <rect x="92" y="260" width="36" height="15" rx="2" fill="#d7e8fa"/>
+  <rect id="ticket" x="185" y="260" width="36" height="15" rx="2" fill="#14a18c" transform="translate(-41 0)"/>
+<path id="sv-contour-085bb489ed01-0" d="M209.5 224.919077345C314.5 223.583890669 419.5 127.460629321 524.5 126.06890741" fill="none" stroke="#114fcf" stroke-width="3.28123833222" stroke-linecap="butt"/></svg>

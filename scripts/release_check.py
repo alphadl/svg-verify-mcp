@@ -30,7 +30,7 @@ def check(dist=False):
     base = f"svg_verify_mcp-{version}"
     with ZipFile(folder / f"{base}-py3-none-any.whl") as wheel:
         assert b"mcp-name: io.github.alphadl/svg-verify-mcp" in wheel.read(f"{base}.dist-info/METADATA")
-        for file in ["bolts.svg", "repair.py", "reference.py", "moves.py", "recheck.py", "layout.py", "geometry.py", "charts.py", "solver.py", "paints.py", "repair_report.py", "guard.py",
+        for file in ["bolts.svg", "repair.py", "reference.py", "moves.py", "recheck.py", "layout.py", "geometry.py", "charts.py", "solver.py", "curves.py", "multiline.py", "matching.py", "appearance.py", "paints.py", "repair_report.py", "guard.py",
                      "picker.html", "workflow.py", "proof.py", "picker.py", "intent.py", "installer.py", "generators.py", "comfyui/__init__.py",
                      "comfyui/install.py", "comfyui/probe-demo.json", "comfyui/baidu-api.json"]:
             assert wheel.read("svg_verify/" + file)
@@ -44,7 +44,7 @@ def check(dist=False):
         assert archive.read("ComfyUI-SVG-Verify/probe-demo.json") == Path(
             "integrations/comfyui/probe-demo.json").read_bytes()
     with ZipFile(folder / "svg-verify-examples.zip") as archive:
-        for sample in ["daily.svg","daily.png","daily.json","daily-fixed.svg"]:
+        for sample in ["map.svg","map.png","map-fixed.svg","daily.svg","daily.png","daily.json","daily-fixed.svg"]:
             assert archive.read(sample) == (Path("docs/repair") / sample).read_bytes()
         assert archive.read("orders.json") == Path("examples/orders.json").read_bytes()
         assert archive.read("bolts.svg") == Path("svg_verify/bolts.svg").read_bytes()

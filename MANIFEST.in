@@ -10,3 +10,4 @@ recursive-include scripts *.py *.sh
 include svg_verify/picker.html
 include docs/repair/results.js
 include docs/repair/daily.svg docs/repair/daily-fixed.svg docs/repair/daily.png docs/repair/daily.json
+include docs/repair/map.svg docs/repair/map.png docs/repair/map-fixed.svg

@@ -1,0 +1,330 @@
+{
+  "method": "One native curved path removed from each selected SVG. Full-page absolute RGB error against the intact SVG rendered in Inkscape. Unchanged files retain the damaged score. Separate from original gallery pairs.",
+  "files": 10,
+  "outcomes": {
+    "withheld": 7,
+    "improved": 3
+  },
+  "rows": [
+    {
+      "id": "usvg-science-05",
+      "removed_path_index": 59,
+      "original_sha256": "9e1be3b8841883095997ae095e7656a6caf076188027f1c949dd25d53a64b8a3",
+      "damaged_sha256": "a541b358cad690b0253d32fae607716ad7567437f066e71a9d3ec4f452184af9",
+      "reference_sha256": "afbd3204a96bac81e9ac27429be069ae5537b71f725534295a33425fd2d4867c",
+      "candidate_sha256": null,
+      "outcome": "withheld",
+      "reasons": [
+        "No safe gain confirmed. Inspect the difference map and protected regions."
+      ],
+      "operations": {},
+      "cubic_segments": 0,
+      "engines": {
+        "inkscape": {
+          "version": "Inkscape 1.4 (e7c3feb100, 2024-10-09)",
+          "intact": 0,
+          "damaged": 420333,
+          "result": 420333,
+          "reduction": 0.0,
+          "outside": null
+        },
+        "librsvg": {
+          "version": "librsvg 2.60.0",
+          "intact": 1050,
+          "damaged": 421383,
+          "result": 421383,
+          "reduction": 0.0,
+          "outside": null
+        }
+      }
+    },
+    {
+      "id": "usvg-cad-07",
+      "removed_path_index": 38,
+      "original_sha256": "1421e41e2435e1be8eca351ed07065bd4ac3c6730ce5db95caeaee1f09785de5",
+      "damaged_sha256": "ef64327e47d73acbae083835ee56407cf97dcd7e39537fb8baf8f3b5d57f3907",
+      "reference_sha256": "e70b89390f4207d8f479594ec9f1dbec4beeab072130cc2f949f0e915c490b4f",
+      "candidate_sha256": null,
+      "outcome": "withheld",
+      "reasons": [
+        "No safe gain confirmed. Inspect the difference map and protected regions."
+      ],
+      "operations": {},
+      "cubic_segments": 0,
+      "engines": {
+        "inkscape": {
+          "version": "Inkscape 1.4 (e7c3feb100, 2024-10-09)",
+          "intact": 0,
+          "damaged": 39003,
+          "result": 39003,
+          "reduction": 0.0,
+          "outside": null
+        },
+        "librsvg": {
+          "version": "librsvg 2.60.0",
+          "intact": 3523791,
+          "damaged": 3562794,
+          "result": 3562794,
+          "reduction": 0.0,
+          "outside": null
+        }
+      }
+    },
+    {
+      "id": "usvg-cad-12",
+      "removed_path_index": 18,
+      "original_sha256": "7bb0dfc8f0c11157a5126b7a37d14d5552b8a4d5f822e7712cad48b1ae2c377b",
+      "damaged_sha256": "5855f3aeb65efb6d50b20d87bc8bd03cb22b0f197bd9f70b24c699f16be86163",
+      "reference_sha256": "499551912160c512d22ef2702413c2eac8e5a203b5c2afc9b71462a801c7e042",
+      "candidate_sha256": "3655988073c9e4a9ecd41c2b85e330fb2d6c456881de9b7a5eef01eae19f13e3",
+      "outcome": "improved",
+      "reasons": [],
+      "operations": {
+        "cubic": 1
+      },
+      "cubic_segments": 2,
+      "engines": {
+        "inkscape": {
+          "version": "Inkscape 1.4 (e7c3feb100, 2024-10-09)",
+          "intact": 0,
+          "damaged": 182649,
+          "result": 128085,
+          "reduction": 0.29873692163658166,
+          "outside": 0
+        },
+        "librsvg": {
+          "version": "librsvg 2.60.0",
+          "intact": 15975,
+          "damaged": 198624,
+          "result": 144060,
+          "reduction": 0.27471000483325275,
+          "outside": 0
+        }
+      }
+    },
+    {
+      "id": "usvg-architecture-06",
+      "removed_path_index": 58,
+      "original_sha256": "0f2692063936fe55e7911b67a01a54d6bfa29fa92da07a3a88d593349c534886",
+      "damaged_sha256": "9a3056f47295a6992b6c07d7e538fd409a49a7aec966b09b231db8e07cc3e74a",
+      "reference_sha256": "733dbe51b24b634ab50bd975c065f129f492bceffe41f1743e77aacc79cd393d",
+      "candidate_sha256": null,
+      "outcome": "withheld",
+      "reasons": [
+        "No safe gain confirmed. Inspect the difference map and protected regions."
+      ],
+      "operations": {},
+      "cubic_segments": 0,
+      "engines": {
+        "inkscape": {
+          "version": "Inkscape 1.4 (e7c3feb100, 2024-10-09)",
+          "intact": 0,
+          "damaged": 138867,
+          "result": 138867,
+          "reduction": 0.0,
+          "outside": null
+        },
+        "librsvg": {
+          "version": "librsvg 2.60.0",
+          "intact": 35631,
+          "damaged": 174496,
+          "result": 174496,
+          "reduction": 0.0,
+          "outside": null
+        }
+      }
+    },
+    {
+      "id": "usvg-science-09",
+      "removed_path_index": 32,
+      "original_sha256": "c84a0c07751d3da2316828ae4680e252751dfbc89482cdbfa82c8eb2cf958098",
+      "damaged_sha256": "f3375d5b6e4a1419228b63d740d326a489bf15a4009adae6771fe64634da43c1",
+      "reference_sha256": "d4a28db02506f27c0e3afa916dc758f922317ebe1ee2d5b347e6d0740aed69da",
+      "candidate_sha256": null,
+      "outcome": "withheld",
+      "reasons": [
+        "No safe gain confirmed. Inspect the difference map and protected regions."
+      ],
+      "operations": {},
+      "cubic_segments": 0,
+      "engines": {
+        "inkscape": {
+          "version": "Inkscape 1.4 (e7c3feb100, 2024-10-09)",
+          "intact": 0,
+          "damaged": 120661,
+          "result": 120661,
+          "reduction": 0.0,
+          "outside": null
+        },
+        "librsvg": {
+          "version": "librsvg 2.60.0",
+          "intact": 1566,
+          "damaged": 122227,
+          "result": 122227,
+          "reduction": 0.0,
+          "outside": null
+        }
+      }
+    },
+    {
+      "id": "usvg-science-04",
+      "removed_path_index": 88,
+      "original_sha256": "9c1c5113b3789a8767830f09d85272ec68c021483e15b0b0a2a2e0f234dc26b2",
+      "damaged_sha256": "7ecf88b58801a33923ffa345a0c11328ff6ea42642ab5fac59d2de6e969d9ec7",
+      "reference_sha256": "d7ce85891f7c0fc8ff76399d8b4e70b520f2d9a2e0e634ea6cbba7d25c948f56",
+      "candidate_sha256": "a3dac82085e660dded1263c84ea064bb15d1391a649602bbbc8bbc7d986d29ed",
+      "outcome": "improved",
+      "reasons": [],
+      "operations": {
+        "oblique": 1
+      },
+      "cubic_segments": 0,
+      "engines": {
+        "inkscape": {
+          "version": "Inkscape 1.4 (e7c3feb100, 2024-10-09)",
+          "intact": 0,
+          "damaged": 51487,
+          "result": 30661,
+          "reduction": 0.4044904539009847,
+          "outside": 0
+        },
+        "librsvg": {
+          "version": "librsvg 2.60.0",
+          "intact": 8868,
+          "damaged": 60355,
+          "result": 39529,
+          "reduction": 0.3450584044403943,
+          "outside": 0
+        }
+      }
+    },
+    {
+      "id": "usvg-architecture-02",
+      "removed_path_index": 138,
+      "original_sha256": "de59b330c1d93486811db5dd29546b27fe702e8ad583e74dfbcb27bb9aa9da2d",
+      "damaged_sha256": "e0b036d7c777aa51a09cb12a53fa0beeb0f96ed67129da2ce40c4b48674465d4",
+      "reference_sha256": "2a266434baa2e5e2a165ece27b4e86d99c35764ff47e5ceb075d193e6ff4b26b",
+      "candidate_sha256": null,
+      "outcome": "withheld",
+      "reasons": [
+        "No safe gain confirmed. Inspect the difference map and protected regions."
+      ],
+      "operations": {},
+      "cubic_segments": 0,
+      "engines": {
+        "inkscape": {
+          "version": "Inkscape 1.4 (e7c3feb100, 2024-10-09)",
+          "intact": 0,
+          "damaged": 20604,
+          "result": 20604,
+          "reduction": 0.0,
+          "outside": null
+        },
+        "librsvg": {
+          "version": "librsvg 2.60.0",
+          "intact": 22246,
+          "damaged": 42850,
+          "result": 42850,
+          "reduction": 0.0,
+          "outside": null
+        }
+      }
+    },
+    {
+      "id": "usvg-cad-11",
+      "removed_path_index": 16,
+      "original_sha256": "2f18ea70ab7f60748cccde271fcc478dfb32102150a66aefd5d7429e458e3095",
+      "damaged_sha256": "2eb2ed4abd2a9e098fa148380ef770d0ab67a43075786f314c7210260623ac21",
+      "reference_sha256": "ba2cc36ccedc0d8c440b154d9ed986f40c6e3d2465bf13ad5f87886c6c170e12",
+      "candidate_sha256": "499265c0b937920b103c39bfdc09fd7a1cfada2a46fefb34df6c54500f809d67",
+      "outcome": "improved",
+      "reasons": [],
+      "operations": {
+        "cubic": 2
+      },
+      "cubic_segments": 2,
+      "engines": {
+        "inkscape": {
+          "version": "Inkscape 1.4 (e7c3feb100, 2024-10-09)",
+          "intact": 0,
+          "damaged": 411042,
+          "result": 346119,
+          "reduction": 0.15794736304319268,
+          "outside": 0
+        },
+        "librsvg": {
+          "version": "librsvg 2.60.0",
+          "intact": 705174,
+          "damaged": 1115139,
+          "result": 1050216,
+          "reduction": 0.058219647954201224,
+          "outside": 0
+        }
+      }
+    },
+    {
+      "id": "usvg-charts-11",
+      "removed_path_index": 37,
+      "original_sha256": "9efd5d5ffff8ae927ce3ab03e9d38c5121ce30e0fc6acffb3bcdf77fc5acfc9e",
+      "damaged_sha256": "3339bace0e36dbc8956737830b0b0b5472820927bc466aab6964e812638eb89e",
+      "reference_sha256": "8120b668cec12374d2360a3a2140bb1079d238e018874fa730a0786e2a44f0da",
+      "candidate_sha256": null,
+      "outcome": "withheld",
+      "reasons": [
+        "No safe gain confirmed. Inspect the difference map and protected regions."
+      ],
+      "operations": {},
+      "cubic_segments": 0,
+      "engines": {
+        "inkscape": {
+          "version": "Inkscape 1.4 (e7c3feb100, 2024-10-09)",
+          "intact": 0,
+          "damaged": 4889031,
+          "result": 4889031,
+          "reduction": 0.0,
+          "outside": null
+        },
+        "librsvg": {
+          "version": "librsvg 2.60.0",
+          "intact": 27654,
+          "damaged": 4916685,
+          "result": 4916685,
+          "reduction": 0.0,
+          "outside": null
+        }
+      }
+    },
+    {
+      "id": "usvg-science-06",
+      "removed_path_index": 67,
+      "original_sha256": "f6f0b3b04ab8dddc4e067a54277799236753ea2bda82f97793038301c709aff1",
+      "damaged_sha256": "aafe90d8d24c6a5ebf57216efbc1a125519db1964912ad2da197a1db2ea58343",
+      "reference_sha256": "3eccc8a171fa46902317f18933c5da6cd9e24d64c9afe1a3cee215eaf0619562",
+      "candidate_sha256": null,
+      "outcome": "withheld",
+      "reasons": [
+        "No safe gain confirmed. Inspect the difference map and protected regions."
+      ],
+      "operations": {},
+      "cubic_segments": 0,
+      "engines": {
+        "inkscape": {
+          "version": "Inkscape 1.4 (e7c3feb100, 2024-10-09)",
+          "intact": 0,
+          "damaged": 22042,
+          "result": 22042,
+          "reduction": 0.0,
+          "outside": null
+        },
+        "librsvg": {
+          "version": "librsvg 2.60.0",
+          "intact": 173037,
+          "damaged": 186658,
+          "result": 186658,
+          "reduction": 0.0,
+          "outside": null
+        }
+      }
+    }
+  ]
+}

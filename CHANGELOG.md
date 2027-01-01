@@ -1,5 +1,13 @@
 # SVG Verify MCP
 
+## v0.5.0 · 2027-01-02
+
+- Recover isolated open strokes as cubic Bézier chains or oblique lines. Keep each new path editable under its own ID.
+- Align sibling labels and independently positioned tspan rows while preserving content, font, reading order and visibility.
+- Match displaced marks with ink, contours, SVG roles and sibling order. Reject competing placements in the local fallback. Probe visible paint contributions for native colors and unshared gradient stops.
+- Keep the existing ten MCP tools and CLI. Add a [route map example](https://liamding.cc/svg-verify-mcp/repair/#map), patch evidence and a [v0.4.0 comparison](benchmarks/versus-040.json). Both engines recorded 33 wins, 20 ties and 3 losses. All 473 accepted edits passed isolated follow-up tests.
+- Report the [controlled faults](benchmarks/README.md#controlled-faults) separately from the 60 original gallery pairs.
+
 ## v0.4.0 · 2027-01-02
 
 - Recover high-confidence missing straight rules on light backgrounds and realign isolated native labels with dual-engine visibility checks. Try smaller solid-paint adjustments when the first estimate fails.

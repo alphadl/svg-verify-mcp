@@ -1,0 +1,724 @@
+{
+  "version": "0.5.0",
+  "engines": {
+    "inkscape": "Inkscape 1.4 (e7c3feb100, 2024-10-09)",
+    "librsvg": "librsvg 2.60.0"
+  },
+  "protocol": "Controlled perturbations only. Each last-row x increases by 6 or y/dy by 4 in SVG user units. Compare to the unmodified SVG rendered by Inkscape.",
+  "summary": {
+    "sources": 10,
+    "eligible_sources": 6,
+    "by_axis": {
+      "x": {
+        "variants": 6,
+        "improved_variants": 2,
+        "fully_restored_variants": 1,
+        "withheld_variants": 4,
+        "injected": 30,
+        "exact": 6,
+        "withheld": 24,
+        "off_target": 0
+      },
+      "vertical": {
+        "variants": 6,
+        "improved_variants": 1,
+        "fully_restored_variants": 0,
+        "withheld_variants": 5,
+        "injected": 30,
+        "exact": 2,
+        "withheld": 28,
+        "off_target": 0
+      }
+    },
+    "variants": 12,
+    "improved_variants": 3,
+    "fully_restored_variants": 1,
+    "withheld_variants": 9,
+    "injected": 60,
+    "exact": 8,
+    "withheld": 52,
+    "off_target": 0
+  },
+  "rows": [
+    {
+      "id": "usvg-architecture-01",
+      "original_sha256": "b14d917880052dacf44e3cadb2107c2607a885c5ae9bada6f856df77ebe6a9c3",
+      "variants": [
+        {
+          "id": "usvg-architecture-01-x",
+          "axis": "x",
+          "outcome": "withheld",
+          "injected": 7,
+          "exact": 0,
+          "withheld": 7,
+          "off_target": 0,
+          "off_target_edits": [],
+          "source_sha256": "6e5a9274a0af388ef6a153389fd29dab29d0cbdc1166aff25d2adc5fcb5c302e",
+          "candidate_sha256": null,
+          "reasons": [
+            "No safe gain confirmed. Inspect the difference map and protected regions."
+          ],
+          "changes": [
+            {
+              "index": 37,
+              "attr": "x",
+              "original": "401",
+              "perturbed": "407",
+              "result": "withheld"
+            },
+            {
+              "index": 45,
+              "attr": "x",
+              "original": "741",
+              "perturbed": "747",
+              "result": "withheld"
+            },
+            {
+              "index": 51,
+              "attr": "x",
+              "original": "1030",
+              "perturbed": "1036",
+              "result": "withheld"
+            },
+            {
+              "index": 61,
+              "attr": "x",
+              "original": "401.5",
+              "perturbed": "407.5",
+              "result": "withheld"
+            },
+            {
+              "index": 70,
+              "attr": "x",
+              "original": "747",
+              "perturbed": "753",
+              "result": "withheld"
+            },
+            {
+              "index": 89,
+              "attr": "x",
+              "original": "740.5",
+              "perturbed": "746.5",
+              "result": "withheld"
+            },
+            {
+              "index": 94,
+              "attr": "x",
+              "original": "984.5",
+              "perturbed": "990.5",
+              "result": "withheld"
+            }
+          ]
+        },
+        {
+          "id": "usvg-architecture-01-vertical",
+          "axis": "vertical",
+          "outcome": "withheld",
+          "injected": 7,
+          "exact": 0,
+          "withheld": 7,
+          "off_target": 0,
+          "off_target_edits": [],
+          "source_sha256": "a4ab2cdee9b41a7381f6a18ab0b9c5ef0ce460e2b19f82a35d9ce3c97fcf626b",
+          "candidate_sha256": null,
+          "reasons": [
+            "No safe gain confirmed. Inspect the difference map and protected regions."
+          ],
+          "changes": [
+            {
+              "index": 37,
+              "attr": "dy",
+              "original": "20",
+              "perturbed": "24",
+              "result": "withheld"
+            },
+            {
+              "index": 45,
+              "attr": "dy",
+              "original": "20",
+              "perturbed": "24",
+              "result": "withheld"
+            },
+            {
+              "index": 51,
+              "attr": "dy",
+              "original": "21",
+              "perturbed": "25",
+              "result": "withheld"
+            },
+            {
+              "index": 61,
+              "attr": "dy",
+              "original": "20",
+              "perturbed": "24",
+              "result": "withheld"
+            },
+            {
+              "index": 70,
+              "attr": "dy",
+              "original": "20",
+              "perturbed": "24",
+              "result": "withheld"
+            },
+            {
+              "index": 89,
+              "attr": "dy",
+              "original": "20",
+              "perturbed": "24",
+              "result": "withheld"
+            },
+            {
+              "index": 94,
+              "attr": "dy",
+              "original": "20",
+              "perturbed": "24",
+              "result": "withheld"
+            }
+          ]
+        }
+      ],
+      "reference_sha256": "34b5b81e9659b916205ba89f23ce6ff02b908f0733aa080cd527a7e3a05205e8"
+    },
+    {
+      "id": "usvg-architecture-02",
+      "original_sha256": "de59b330c1d93486811db5dd29546b27fe702e8ad583e74dfbcb27bb9aa9da2d",
+      "variants": [
+        {
+          "id": "usvg-architecture-02-x",
+          "axis": "x",
+          "outcome": "improved",
+          "injected": 11,
+          "exact": 3,
+          "withheld": 8,
+          "off_target": 0,
+          "off_target_edits": [],
+          "source_sha256": "7c47ebb1b7ad5e336b1aa189a5ade64586773fbafec3f2e34793f0f526b0c15b",
+          "candidate_sha256": "f0c289cbcf61cebdf7e5c8392901e7c561a5a4ffbca3eadf9e58d126167ee7eb",
+          "reasons": [],
+          "changes": [
+            {
+              "index": 179,
+              "attr": "x",
+              "original": "266",
+              "perturbed": "272",
+              "result": "withheld"
+            },
+            {
+              "index": 182,
+              "attr": "x",
+              "original": "631.5",
+              "perturbed": "637.5",
+              "result": "exact"
+            },
+            {
+              "index": 185,
+              "attr": "x",
+              "original": "632",
+              "perturbed": "638",
+              "result": "withheld"
+            },
+            {
+              "index": 188,
+              "attr": "x",
+              "original": "749",
+              "perturbed": "755",
+              "result": "withheld"
+            },
+            {
+              "index": 191,
+              "attr": "x",
+              "original": "749",
+              "perturbed": "755",
+              "result": "withheld"
+            },
+            {
+              "index": 208,
+              "attr": "x",
+              "original": "311",
+              "perturbed": "317",
+              "result": "withheld"
+            },
+            {
+              "index": 214,
+              "attr": "x",
+              "original": "323",
+              "perturbed": "329",
+              "result": "withheld"
+            },
+            {
+              "index": 218,
+              "attr": "x",
+              "original": "362",
+              "perturbed": "368",
+              "result": "exact"
+            },
+            {
+              "index": 221,
+              "attr": "x",
+              "original": "573",
+              "perturbed": "579",
+              "result": "withheld"
+            },
+            {
+              "index": 225,
+              "attr": "x",
+              "original": "715",
+              "perturbed": "721",
+              "result": "withheld"
+            },
+            {
+              "index": 229,
+              "attr": "x",
+              "original": "940",
+              "perturbed": "946",
+              "result": "exact"
+            }
+          ]
+        },
+        {
+          "id": "usvg-architecture-02-vertical",
+          "axis": "vertical",
+          "outcome": "improved",
+          "injected": 11,
+          "exact": 2,
+          "withheld": 9,
+          "off_target": 0,
+          "off_target_edits": [],
+          "source_sha256": "b56ba2ba6ff54d23da9b9d498c18e4f7949f73c81133bc95cb26a6805c1c2b4e",
+          "candidate_sha256": "26e9aaa486d7c4d0df3942dc24dd03eaf03299797a547ed4f82b0ed1a3e83627",
+          "reasons": [],
+          "changes": [
+            {
+              "index": 179,
+              "attr": "dy",
+              "original": "18",
+              "perturbed": "22",
+              "result": "withheld"
+            },
+            {
+              "index": 182,
+              "attr": "dy",
+              "original": "17",
+              "perturbed": "21",
+              "result": "exact"
+            },
+            {
+              "index": 185,
+              "attr": "dy",
+              "original": "18",
+              "perturbed": "22",
+              "result": "withheld"
+            },
+            {
+              "index": 188,
+              "attr": "dy",
+              "original": "17",
+              "perturbed": "21",
+              "result": "withheld"
+            },
+            {
+              "index": 191,
+              "attr": "dy",
+              "original": "17",
+              "perturbed": "21",
+              "result": "withheld"
+            },
+            {
+              "index": 208,
+              "attr": "dy",
+              "original": "15",
+              "perturbed": "19",
+              "result": "withheld"
+            },
+            {
+              "index": 214,
+              "attr": "y",
+              "original": "433",
+              "perturbed": "437",
+              "result": "withheld"
+            },
+            {
+              "index": 218,
+              "attr": "dy",
+              "original": "15",
+              "perturbed": "19",
+              "result": "exact"
+            },
+            {
+              "index": 221,
+              "attr": "dy",
+              "original": "16",
+              "perturbed": "20",
+              "result": "withheld"
+            },
+            {
+              "index": 225,
+              "attr": "dy",
+              "original": "15",
+              "perturbed": "19",
+              "result": "withheld"
+            },
+            {
+              "index": 229,
+              "attr": "dy",
+              "original": "15",
+              "perturbed": "19",
+              "result": "withheld"
+            }
+          ]
+        }
+      ],
+      "reference_sha256": "2a266434baa2e5e2a165ece27b4e86d99c35764ff47e5ceb075d193e6ff4b26b"
+    },
+    {
+      "id": "usvg-architecture-03",
+      "original_sha256": "c22d95f515131abdb31580c93ea18341d7fcf8c749eb4b345b6699c40a9be2c1",
+      "variants": [
+        {
+          "id": "usvg-architecture-03-x",
+          "axis": "x",
+          "outcome": "withheld",
+          "injected": 1,
+          "exact": 0,
+          "withheld": 1,
+          "off_target": 0,
+          "off_target_edits": [],
+          "source_sha256": "2048225c13f78dbed6f4c0e703cb2d1e536513f8e35fd522cc4ee43e3985b601",
+          "candidate_sha256": null,
+          "reasons": [
+            "No safe gain confirmed. Inspect the difference map and protected regions."
+          ],
+          "changes": [
+            {
+              "index": 265,
+              "attr": "x",
+              "original": "217",
+              "perturbed": "223",
+              "result": "withheld"
+            }
+          ]
+        },
+        {
+          "id": "usvg-architecture-03-vertical",
+          "axis": "vertical",
+          "outcome": "withheld",
+          "injected": 1,
+          "exact": 0,
+          "withheld": 1,
+          "off_target": 0,
+          "off_target_edits": [],
+          "source_sha256": "5a4267f6a44357c756b87b1983a6a2b7532af97525621b4e6fb8e057b1b9d754",
+          "candidate_sha256": null,
+          "reasons": [
+            "No safe gain confirmed. Inspect the difference map and protected regions."
+          ],
+          "changes": [
+            {
+              "index": 265,
+              "attr": "dy",
+              "original": "14",
+              "perturbed": "18",
+              "result": "withheld"
+            }
+          ]
+        }
+      ],
+      "reference_sha256": "11f14f7a37deeda7621255e5842deae110a27885d4c9cc4e67116cde02a09671"
+    },
+    {
+      "id": "usvg-architecture-04",
+      "original_sha256": "9ac636ca937a09381f552f94b288b3ef75b10e40dae9592a99a65d6a4d378054",
+      "variants": []
+    },
+    {
+      "id": "usvg-architecture-05",
+      "original_sha256": "5d7885c2505b71cc5a568d9e4b8413d68f465dd0cf21f0116d99a27b90370b33",
+      "variants": [
+        {
+          "id": "usvg-architecture-05-x",
+          "axis": "x",
+          "outcome": "improved",
+          "injected": 3,
+          "exact": 3,
+          "withheld": 0,
+          "off_target": 0,
+          "off_target_edits": [],
+          "source_sha256": "dbe80c070520d3e9cee0ea9924f4733b6fb151b633697465fd63f980e91209a6",
+          "candidate_sha256": "5d7885c2505b71cc5a568d9e4b8413d68f465dd0cf21f0116d99a27b90370b33",
+          "reasons": [],
+          "changes": [
+            {
+              "index": 29,
+              "attr": "x",
+              "original": "107",
+              "perturbed": "113",
+              "result": "exact"
+            },
+            {
+              "index": 32,
+              "attr": "x",
+              "original": "280",
+              "perturbed": "286",
+              "result": "exact"
+            },
+            {
+              "index": 35,
+              "attr": "x",
+              "original": "458",
+              "perturbed": "464",
+              "result": "exact"
+            }
+          ]
+        },
+        {
+          "id": "usvg-architecture-05-vertical",
+          "axis": "vertical",
+          "outcome": "withheld",
+          "injected": 3,
+          "exact": 0,
+          "withheld": 3,
+          "off_target": 0,
+          "off_target_edits": [],
+          "source_sha256": "ec8b4c2625b8050ed84d206cc608a2e3c226620a0856a99f5c61a34a286e975f",
+          "candidate_sha256": null,
+          "reasons": [
+            "No safe gain confirmed. Inspect the difference map and protected regions."
+          ],
+          "changes": [
+            {
+              "index": 29,
+              "attr": "y",
+              "original": "197",
+              "perturbed": "201",
+              "result": "withheld"
+            },
+            {
+              "index": 32,
+              "attr": "y",
+              "original": "197",
+              "perturbed": "201",
+              "result": "withheld"
+            },
+            {
+              "index": 35,
+              "attr": "y",
+              "original": "197",
+              "perturbed": "201",
+              "result": "withheld"
+            }
+          ]
+        }
+      ],
+      "reference_sha256": "4098eb98cbac05771b0877f2381fd5bc06e8612cdc9fd81719f6913cad7f984f"
+    },
+    {
+      "id": "usvg-architecture-06",
+      "original_sha256": "0f2692063936fe55e7911b67a01a54d6bfa29fa92da07a3a88d593349c534886",
+      "variants": []
+    },
+    {
+      "id": "usvg-architecture-07",
+      "original_sha256": "b83bcdd76203a14489bacdeea4a628d61c7f43e24a819f21ed4423ae7c6de433",
+      "variants": [
+        {
+          "id": "usvg-architecture-07-x",
+          "axis": "x",
+          "outcome": "withheld",
+          "injected": 6,
+          "exact": 0,
+          "withheld": 6,
+          "off_target": 0,
+          "off_target_edits": [],
+          "source_sha256": "8f84eb653f0adef0e27f8e2b75a499ae3f95a06a4fc9841518342036955b18b6",
+          "candidate_sha256": null,
+          "reasons": [
+            "No safe gain confirmed. Inspect the difference map and protected regions."
+          ],
+          "changes": [
+            {
+              "index": 61,
+              "attr": "x",
+              "original": "60",
+              "perturbed": "66",
+              "result": "withheld"
+            },
+            {
+              "index": 84,
+              "attr": "x",
+              "original": "190",
+              "perturbed": "196",
+              "result": "withheld"
+            },
+            {
+              "index": 88,
+              "attr": "x",
+              "original": "357",
+              "perturbed": "363",
+              "result": "withheld"
+            },
+            {
+              "index": 92,
+              "attr": "x",
+              "original": "526",
+              "perturbed": "532",
+              "result": "withheld"
+            },
+            {
+              "index": 138,
+              "attr": "x",
+              "original": "902",
+              "perturbed": "908",
+              "result": "withheld"
+            },
+            {
+              "index": 141,
+              "attr": "x",
+              "original": "964",
+              "perturbed": "970",
+              "result": "withheld"
+            }
+          ]
+        },
+        {
+          "id": "usvg-architecture-07-vertical",
+          "axis": "vertical",
+          "outcome": "withheld",
+          "injected": 6,
+          "exact": 0,
+          "withheld": 6,
+          "off_target": 0,
+          "off_target_edits": [],
+          "source_sha256": "97bf3dde69c3078bd138b5f5c3363b5ac4671feee8e3204704279b6313e0d9b6",
+          "candidate_sha256": null,
+          "reasons": [
+            "No safe gain confirmed. Inspect the difference map and protected regions."
+          ],
+          "changes": [
+            {
+              "index": 61,
+              "attr": "dy",
+              "original": "12",
+              "perturbed": "16",
+              "result": "withheld"
+            },
+            {
+              "index": 84,
+              "attr": "dy",
+              "original": "17",
+              "perturbed": "21",
+              "result": "withheld"
+            },
+            {
+              "index": 88,
+              "attr": "dy",
+              "original": "17",
+              "perturbed": "21",
+              "result": "withheld"
+            },
+            {
+              "index": 92,
+              "attr": "dy",
+              "original": "17",
+              "perturbed": "21",
+              "result": "withheld"
+            },
+            {
+              "index": 138,
+              "attr": "dy",
+              "original": "15",
+              "perturbed": "19",
+              "result": "withheld"
+            },
+            {
+              "index": 141,
+              "attr": "dy",
+              "original": "15",
+              "perturbed": "19",
+              "result": "withheld"
+            }
+          ]
+        }
+      ],
+      "reference_sha256": "e13703142fa17f73cc97b84e14c2cf12b62c0a97c175d0d244bcefc8ff4fc0f2"
+    },
+    {
+      "id": "usvg-architecture-08",
+      "original_sha256": "a214e002f079efebdcbcb3de1bac44ac136e8a0b82047cedf23518f8e6752fda",
+      "variants": []
+    },
+    {
+      "id": "usvg-architecture-09",
+      "original_sha256": "abd07d88d52c0ff61369bb1f55d017391b6524c7e0c8f7e8496ad3f8233d7db4",
+      "variants": []
+    },
+    {
+      "id": "usvg-architecture-10",
+      "original_sha256": "a0c5e646ce2b321afc0cb5b2cf2a7d6468230d06118b2c709de8bba532359ff2",
+      "variants": [
+        {
+          "id": "usvg-architecture-10-x",
+          "axis": "x",
+          "outcome": "withheld",
+          "injected": 2,
+          "exact": 0,
+          "withheld": 2,
+          "off_target": 0,
+          "off_target_edits": [],
+          "source_sha256": "234cb83bcf7a401d4b0ad4c70b88d5e7edd55bf63feeb82a3e6e23e54a922651",
+          "candidate_sha256": null,
+          "reasons": [
+            "No safe gain confirmed. Inspect the difference map and protected regions."
+          ],
+          "changes": [
+            {
+              "index": 22,
+              "attr": "x",
+              "original": "0",
+              "perturbed": "6",
+              "result": "withheld"
+            },
+            {
+              "index": 25,
+              "attr": "x",
+              "original": "0",
+              "perturbed": "6",
+              "result": "withheld"
+            }
+          ]
+        },
+        {
+          "id": "usvg-architecture-10-vertical",
+          "axis": "vertical",
+          "outcome": "withheld",
+          "injected": 2,
+          "exact": 0,
+          "withheld": 2,
+          "off_target": 0,
+          "off_target_edits": [],
+          "source_sha256": "271fa8322aea17e3d435869b5e196c5508425c51af820ee6ddcc17d54a27bf17",
+          "candidate_sha256": null,
+          "reasons": [
+            "No safe gain confirmed. Inspect the difference map and protected regions."
+          ],
+          "changes": [
+            {
+              "index": 22,
+              "attr": "y",
+              "original": "15",
+              "perturbed": "19",
+              "result": "withheld"
+            },
+            {
+              "index": 25,
+              "attr": "y",
+              "original": "15",
+              "perturbed": "19",
+              "result": "withheld"
+            }
+          ]
+        }
+      ],
+      "reference_sha256": "cc88e30a1650e2f0b6a73d5ac92d25f3b1418a4ec941e07f086cf6e835f1d13e"
+    }
+  ]
+}

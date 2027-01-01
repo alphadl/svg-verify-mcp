@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "svg-verify-mcp"
-version = "0.4.0"
-description = "Repair missing SVG lines, align live text and check chart values against reference data."
+version = "0.5.0"
+description = "Recover SVG curves, reflow native text and match objects with verified local repairs."
 readme = "PYPI.md"
 license = "MIT"
 requires-python = ">=3.10"

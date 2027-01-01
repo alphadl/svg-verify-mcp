@@ -1,4 +1,4 @@
-"""Paired full-page RGB comparison with the published v0.3.1 Unlimited-SVG run.
+"""Paired full-page RGB comparison with the published v0.4.0 Unlimited-SVG run.
 
 Withheld repairs use the unmodified page. Blocked pairs stay in the inventory
 but carry no score. Reductions use the sum of absolute RGB errors on entire
@@ -11,13 +11,13 @@ import json
 from math import isfinite
 from pathlib import Path
 
-BASELINE_SHA256 = "bdb105da6104c88b1d0d37d455772ae45e51750d4340b7e5348e67e5f1e49e1e"
+BASELINE_SHA256 = "640bbc652406598da86d8346c243a8a40868bc2bce1d432850b715e9c21a7db0"
 ENGINES = ("inkscape", "librsvg")
 VERSIONS = ("baseline", "candidate")
 
 
 def _operations(row):
-    changes = Counter("layout" if p.get("kind") == "text" else p["attr"] for p in row["patches"])
+    changes = Counter("layout" if p.get("kind") in ("text","tspan") else p["attr"] for p in row["patches"])
     if (row["edits"] != changes.total() or bool(changes) != (row["outcome"] == "improved")
             or row["outcome"] not in ("blocked", "withheld", "improved")):
         raise ValueError(f"{row['id']}: inconsistent patches or outcome")
@@ -102,14 +102,14 @@ def summary(rows):
 def compare(baseline: bytes, candidate: bytes):
     """Pin the exact artifact and compare by ID in baseline order, ignoring stored totals."""
     if sha256(baseline).hexdigest() != BASELINE_SHA256:
-        raise ValueError("Expected the exact v0.3.1 benchmarks/repairs.json SHA-256")
+        raise ValueError("Expected the exact v0.4.0 benchmarks/repairs.json SHA-256")
     original = json.loads(baseline)["rows"]
     current = json.loads(candidate)["rows"]
     by_id = {r["id"]: r for r in current}
     if len(current) != len(by_id) or set(by_id) != {r["id"] for r in original}:
         raise ValueError("Missing, duplicate or unexpected benchmark IDs")
     rows = [_pair(r, by_id[r["id"]]) for r in original]
-    return dict(baseline="0.3.1", candidate="0.4.0", baseline_sha256=BASELINE_SHA256,
+    return dict(baseline="0.4.0", candidate="0.5.0", baseline_sha256=BASELINE_SHA256,
                 candidate_sha256=sha256(candidate).hexdigest(), summary=summary(rows), rows=rows)
 
 

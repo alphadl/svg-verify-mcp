@@ -1,0 +1,2499 @@
+{
+  "baseline": "0.4.0",
+  "candidate": "0.5.0",
+  "baseline_sha256": "640bbc652406598da86d8346c243a8a40868bc2bce1d432850b715e9c21a7db0",
+  "candidate_sha256": "4f0a0036ab213faf406427ca5513a9675321dfebf315c3b8710f1990c9a8cdb6",
+  "summary": {
+    "total": 60,
+    "compared": 56,
+    "engines": {
+      "inkscape": {
+        "before": 1642086425,
+        "baseline": 1626018143,
+        "candidate": 1619087037,
+        "baseline_reduction": 0.009785283987108047,
+        "candidate_reduction": 0.01400619824258032,
+        "saved": 6931106,
+        "wins": 33,
+        "ties": 20,
+        "losses": 3,
+        "baseline_edge_regressions": 6,
+        "baseline_significant_regressions": 3,
+        "candidate_edge_regressions": 5,
+        "candidate_significant_regressions": 2
+      },
+      "librsvg": {
+        "before": 1668234157,
+        "baseline": 1652166234,
+        "candidate": 1645249481,
+        "baseline_reduction": 0.009631695246484514,
+        "candidate_reduction": 0.013777847614230333,
+        "saved": 6916753,
+        "wins": 33,
+        "ties": 20,
+        "losses": 3,
+        "baseline_edge_regressions": 6,
+        "baseline_significant_regressions": 3,
+        "candidate_edge_regressions": 5,
+        "candidate_significant_regressions": 2
+      }
+    },
+    "baseline_operations": {
+      "fill": 165,
+      "insert": 9,
+      "layout": 17,
+      "stroke": 95,
+      "transform": 50
+    },
+    "baseline_edits": 336,
+    "baseline_improved": 38,
+    "candidate_operations": {
+      "fill": 229,
+      "insert": 9,
+      "layout": 17,
+      "stop-color": 11,
+      "stroke": 152,
+      "transform": 55
+    },
+    "candidate_edits": 473,
+    "candidate_improved": 43
+  },
+  "rows": [
+    {
+      "id": "usvg-nature-01",
+      "category": "nature",
+      "engines": {
+        "inkscape": {
+          "before": 37588218,
+          "baseline": 35719135,
+          "baseline_edge_delta": -0.05718415293274859,
+          "baseline_significant_delta": -5792,
+          "candidate": 35682636,
+          "candidate_edge_delta": -0.04644239399095618,
+          "candidate_significant_delta": -6147,
+          "baseline_reduction": 0.049725235710828326,
+          "candidate_reduction": 0.05069625806682296,
+          "saved": 36499,
+          "result": "win"
+        },
+        "librsvg": {
+          "before": 37626179,
+          "baseline": 35757801,
+          "baseline_edge_delta": -0.05478891622617077,
+          "baseline_significant_delta": -5776,
+          "candidate": 35721005,
+          "candidate_edge_delta": -0.04392399795017532,
+          "candidate_significant_delta": -6131,
+          "baseline_reduction": 0.049656331034836146,
+          "candidate_reduction": 0.05063426716807997,
+          "saved": 36796,
+          "result": "win"
+        }
+      },
+      "baseline": "improved",
+      "baseline_edits": 21,
+      "baseline_operations": {
+        "fill": 17,
+        "stroke": 4
+      },
+      "candidate": "improved",
+      "candidate_edits": 24,
+      "candidate_operations": {
+        "fill": 20,
+        "stroke": 4
+      }
+    },
+    {
+      "id": "usvg-nature-02",
+      "category": "nature",
+      "engines": {
+        "inkscape": {
+          "before": 106032189,
+          "baseline": 106032189,
+          "baseline_edge_delta": 0.0,
+          "baseline_significant_delta": 0,
+          "candidate": 106032189,
+          "candidate_edge_delta": 0.0,
+          "candidate_significant_delta": 0,
+          "baseline_reduction": 0.0,
+          "candidate_reduction": 0.0,
+          "saved": 0,
+          "result": "tie"
+        },
+        "librsvg": {
+          "before": 106078592,
+          "baseline": 106078592,
+          "baseline_edge_delta": 0.0,
+          "baseline_significant_delta": 0,
+          "candidate": 106078592,
+          "candidate_edge_delta": 0.0,
+          "candidate_significant_delta": 0,
+          "baseline_reduction": 0.0,
+          "candidate_reduction": 0.0,
+          "saved": 0,
+          "result": "tie"
+        }
+      },
+      "baseline": "withheld",
+      "baseline_edits": 0,
+      "baseline_operations": {},
+      "candidate": "withheld",
+      "candidate_edits": 0,
+      "candidate_operations": {}
+    },
+    {
+      "id": "usvg-nature-03",
+      "category": "nature",
+      "engines": {
+        "inkscape": {
+          "before": 91220571,
+          "baseline": 89168745,
+          "baseline_edge_delta": -0.05497799166738915,
+          "baseline_significant_delta": -3376,
+          "candidate": 89096559,
+          "candidate_edge_delta": -0.05709211292380445,
+          "candidate_significant_delta": -3454,
+          "baseline_reduction": 0.022493018597745898,
+          "candidate_reduction": 0.023284353262818316,
+          "saved": 72186,
+          "result": "win"
+        },
+        "librsvg": {
+          "before": 91306030,
+          "baseline": 89254148,
+          "baseline_edge_delta": -0.054782373514024485,
+          "baseline_significant_delta": -3393,
+          "candidate": 89181895,
+          "candidate_edge_delta": -0.05691301134275584,
+          "candidate_significant_delta": -3470,
+          "baseline_reduction": 0.02247257930281275,
+          "candidate_reduction": 0.023263907104492443,
+          "saved": 72253,
+          "result": "win"
+        }
+      },
+      "baseline": "improved",
+      "baseline_edits": 16,
+      "baseline_operations": {
+        "fill": 14,
+        "stroke": 2
+      },
+      "candidate": "improved",
+      "candidate_edits": 22,
+      "candidate_operations": {
+        "fill": 20,
+        "stroke": 2
+      }
+    },
+    {
+      "id": "usvg-nature-04",
+      "category": "nature",
+      "engines": {},
+      "baseline": "blocked",
+      "baseline_edits": 0,
+      "baseline_operations": {},
+      "candidate": "blocked",
+      "candidate_edits": 0,
+      "candidate_operations": {}
+    },
+    {
+      "id": "usvg-scenes-01",
+      "category": "scenes",
+      "engines": {
+        "inkscape": {
+          "before": 86828066,
+          "baseline": 86828066,
+          "baseline_edge_delta": 0.0,
+          "baseline_significant_delta": 0,
+          "candidate": 84057788,
+          "candidate_edge_delta": -0.0034074127696539502,
+          "candidate_significant_delta": -33041,
+          "baseline_reduction": 0.0,
+          "candidate_reduction": 0.03190532885991034,
+          "saved": 2770278,
+          "result": "win"
+        },
+        "librsvg": {
+          "before": 87102929,
+          "baseline": 87102929,
+          "baseline_edge_delta": 0.0,
+          "baseline_significant_delta": 0,
+          "candidate": 84347297,
+          "candidate_edge_delta": -0.004126731335360234,
+          "candidate_significant_delta": -32950,
+          "baseline_reduction": 0.0,
+          "candidate_reduction": 0.031636502143343535,
+          "saved": 2755632,
+          "result": "win"
+        }
+      },
+      "baseline": "withheld",
+      "baseline_edits": 0,
+      "baseline_operations": {},
+      "candidate": "improved",
+      "candidate_edits": 7,
+      "candidate_operations": {
+        "fill": 5,
+        "stop-color": 1,
+        "transform": 1
+      }
+    },
+    {
+      "id": "usvg-scenes-02",
+      "category": "scenes",
+      "engines": {},
+      "baseline": "blocked",
+      "baseline_edits": 0,
+      "baseline_operations": {},
+      "candidate": "blocked",
+      "candidate_edits": 0,
+      "candidate_operations": {}
+    },
+    {
+      "id": "usvg-scenes-03",
+      "category": "scenes",
+      "engines": {
+        "inkscape": {
+          "before": 100618920,
+          "baseline": 100618920,
+          "baseline_edge_delta": 0.0,
+          "baseline_significant_delta": 0,
+          "candidate": 99633381,
+          "candidate_edge_delta": -0.0031752811157761407,
+          "candidate_significant_delta": -4958,
+          "baseline_reduction": 0.0,
+          "candidate_reduction": 0.009794768220529498,
+          "saved": 985539,
+          "result": "win"
+        },
+        "librsvg": {
+          "before": 100605777,
+          "baseline": 100605777,
+          "baseline_edge_delta": 0.0,
+          "baseline_significant_delta": 0,
+          "candidate": 99620527,
+          "candidate_edge_delta": -0.00317552241687169,
+          "candidate_significant_delta": -4963,
+          "baseline_reduction": 0.0,
+          "candidate_reduction": 0.009793175197086347,
+          "saved": 985250,
+          "result": "win"
+        }
+      },
+      "baseline": "withheld",
+      "baseline_edits": 0,
+      "baseline_operations": {},
+      "candidate": "improved",
+      "candidate_edits": 7,
+      "candidate_operations": {
+        "fill": 2,
+        "stop-color": 3,
+        "stroke": 2
+      }
+    },
+    {
+      "id": "usvg-people-01",
+      "category": "people",
+      "engines": {
+        "inkscape": {
+          "before": 103154031,
+          "baseline": 101388217,
+          "baseline_edge_delta": -0.023000459730570633,
+          "baseline_significant_delta": -4062,
+          "candidate": 101387774,
+          "candidate_edge_delta": -0.028763143054949758,
+          "candidate_significant_delta": -4617,
+          "baseline_reduction": 0.017118225850039734,
+          "candidate_reduction": 0.0171225203986454,
+          "saved": 443,
+          "result": "win"
+        },
+        "librsvg": {
+          "before": 103157726,
+          "baseline": 101392715,
+          "baseline_edge_delta": -0.022948369046746464,
+          "baseline_significant_delta": -4066,
+          "candidate": 101392268,
+          "candidate_edge_delta": -0.02872437789489446,
+          "candidate_significant_delta": -4620,
+          "baseline_reduction": 0.01710982849699498,
+          "candidate_reduction": 0.017114161667348114,
+          "saved": 447,
+          "result": "win"
+        }
+      },
+      "baseline": "improved",
+      "baseline_edits": 24,
+      "baseline_operations": {
+        "fill": 19,
+        "stroke": 4,
+        "transform": 1
+      },
+      "candidate": "improved",
+      "candidate_edits": 24,
+      "candidate_operations": {
+        "fill": 19,
+        "stroke": 5
+      }
+    },
+    {
+      "id": "usvg-people-02",
+      "category": "people",
+      "engines": {},
+      "baseline": "blocked",
+      "baseline_edits": 0,
+      "baseline_operations": {},
+      "candidate": "blocked",
+      "candidate_edits": 0,
+      "candidate_operations": {}
+    },
+    {
+      "id": "usvg-people-03",
+      "category": "people",
+      "engines": {},
+      "baseline": "blocked",
+      "baseline_edits": 0,
+      "baseline_operations": {},
+      "candidate": "blocked",
+      "candidate_edits": 0,
+      "candidate_operations": {}
+    },
+    {
+      "id": "usvg-calligraphy-01",
+      "category": "calligraphy",
+      "engines": {
+        "inkscape": {
+          "before": 43325353,
+          "baseline": 42750331,
+          "baseline_edge_delta": -0.02184787631356322,
+          "baseline_significant_delta": -5110,
+          "candidate": 42590180,
+          "candidate_edge_delta": -0.02848726579430405,
+          "candidate_significant_delta": -6490,
+          "baseline_reduction": 0.013272182687120864,
+          "candidate_reduction": 0.016968655742978022,
+          "saved": 160151,
+          "result": "win"
+        },
+        "librsvg": {
+          "before": 43325353,
+          "baseline": 42750331,
+          "baseline_edge_delta": -0.02184787631356322,
+          "baseline_significant_delta": -5110,
+          "candidate": 42590180,
+          "candidate_edge_delta": -0.02848726579430405,
+          "candidate_significant_delta": -6490,
+          "baseline_reduction": 0.013272182687120864,
+          "candidate_reduction": 0.016968655742978022,
+          "saved": 160151,
+          "result": "win"
+        }
+      },
+      "baseline": "improved",
+      "baseline_edits": 8,
+      "baseline_operations": {
+        "fill": 8
+      },
+      "candidate": "improved",
+      "candidate_edits": 13,
+      "candidate_operations": {
+        "fill": 13
+      }
+    },
+    {
+      "id": "usvg-calligraphy-02",
+      "category": "calligraphy",
+      "engines": {
+        "inkscape": {
+          "before": 74817744,
+          "baseline": 74807322,
+          "baseline_edge_delta": -0.0005146440374801386,
+          "baseline_significant_delta": -56,
+          "candidate": 74756939,
+          "candidate_edge_delta": 0.0020088635244022157,
+          "candidate_significant_delta": -484,
+          "baseline_reduction": 0.00013929850651471127,
+          "candidate_reduction": 0.0008127082794691056,
+          "saved": 50383,
+          "result": "win"
+        },
+        "librsvg": {
+          "before": 74828986,
+          "baseline": 74818563,
+          "baseline_edge_delta": -0.0005146440374801386,
+          "baseline_significant_delta": -56,
+          "candidate": 74768243,
+          "candidate_edge_delta": 0.002003655535062876,
+          "candidate_significant_delta": -481,
+          "baseline_reduction": 0.00013929094268362797,
+          "candidate_reduction": 0.0008117576255810816,
+          "saved": 50320,
+          "result": "win"
+        }
+      },
+      "baseline": "improved",
+      "baseline_edits": 3,
+      "baseline_operations": {
+        "transform": 3
+      },
+      "candidate": "improved",
+      "candidate_edits": 13,
+      "candidate_operations": {
+        "fill": 12,
+        "transform": 1
+      }
+    },
+    {
+      "id": "usvg-calligraphy-03",
+      "category": "calligraphy",
+      "engines": {
+        "inkscape": {
+          "before": 126886008,
+          "baseline": 126822006,
+          "baseline_edge_delta": -0.0004845626389853308,
+          "baseline_significant_delta": -353,
+          "candidate": 125394922,
+          "candidate_edge_delta": -0.011125529957300095,
+          "candidate_significant_delta": -26498,
+          "baseline_reduction": 0.0005044054975707014,
+          "candidate_reduction": 0.011751382390405095,
+          "saved": 1427084,
+          "result": "win"
+        },
+        "librsvg": {
+          "before": 126908886,
+          "baseline": 126844884,
+          "baseline_edge_delta": -0.0004849155615191947,
+          "baseline_significant_delta": -353,
+          "candidate": 125415961,
+          "candidate_edge_delta": -0.011298814921423705,
+          "candidate_significant_delta": -26550,
+          "baseline_reduction": 0.0005043145678546103,
+          "candidate_reduction": 0.011763754667265773,
+          "saved": 1428923,
+          "result": "win"
+        }
+      },
+      "baseline": "improved",
+      "baseline_edits": 5,
+      "baseline_operations": {
+        "fill": 3,
+        "stroke": 1,
+        "transform": 1
+      },
+      "candidate": "improved",
+      "candidate_edits": 12,
+      "candidate_operations": {
+        "fill": 8,
+        "stop-color": 1,
+        "stroke": 2,
+        "transform": 1
+      }
+    },
+    {
+      "id": "usvg-calligraphy-04",
+      "category": "calligraphy",
+      "engines": {
+        "inkscape": {
+          "before": 46820212,
+          "baseline": 46819978,
+          "baseline_edge_delta": -3.1617351752721845e-05,
+          "baseline_significant_delta": -8,
+          "candidate": 46500244,
+          "candidate_edge_delta": -0.025478692351498466,
+          "candidate_significant_delta": -1822,
+          "baseline_reduction": 4.997841530491147e-06,
+          "candidate_reduction": 0.006833971618923895,
+          "saved": 319734,
+          "result": "win"
+        },
+        "librsvg": {
+          "before": 46817194,
+          "baseline": 46816960,
+          "baseline_edge_delta": -3.1617351753610023e-05,
+          "baseline_significant_delta": -8,
+          "candidate": 46497720,
+          "candidate_edge_delta": -0.025843797484840003,
+          "candidate_significant_delta": -1808,
+          "baseline_reduction": 4.998163708828855e-06,
+          "candidate_reduction": 0.006823860481685425,
+          "saved": 319240,
+          "result": "win"
+        }
+      },
+      "baseline": "improved",
+      "baseline_edits": 1,
+      "baseline_operations": {
+        "transform": 1
+      },
+      "candidate": "improved",
+      "candidate_edits": 8,
+      "candidate_operations": {
+        "fill": 7,
+        "transform": 1
+      }
+    },
+    {
+      "id": "usvg-science-01",
+      "category": "science",
+      "engines": {
+        "inkscape": {
+          "before": 5062621,
+          "baseline": 5039557,
+          "baseline_edge_delta": 0.008520088716742258,
+          "baseline_significant_delta": -134,
+          "candidate": 5037209,
+          "candidate_edge_delta": 0.011444108159420097,
+          "candidate_significant_delta": -133,
+          "baseline_reduction": 0.004555742963970639,
+          "candidate_reduction": 0.005019534347919783,
+          "saved": 2348,
+          "result": "win"
+        },
+        "librsvg": {
+          "before": 5058782,
+          "baseline": 5035705,
+          "baseline_edge_delta": 0.0085435277503505,
+          "baseline_significant_delta": -135,
+          "candidate": 5033353,
+          "candidate_edge_delta": 0.011461687434627166,
+          "candidate_significant_delta": -134,
+          "baseline_reduction": 0.004561770007088663,
+          "candidate_reduction": 0.005026704056430975,
+          "saved": 2352,
+          "result": "win"
+        }
+      },
+      "baseline": "improved",
+      "baseline_edits": 5,
+      "baseline_operations": {
+        "fill": 5
+      },
+      "candidate": "improved",
+      "candidate_edits": 6,
+      "candidate_operations": {
+        "fill": 6
+      }
+    },
+    {
+      "id": "usvg-science-02",
+      "category": "science",
+      "engines": {
+        "inkscape": {
+          "before": 2704551,
+          "baseline": 2686485,
+          "baseline_edge_delta": -0.00455711639945644,
+          "baseline_significant_delta": 77,
+          "candidate": 2683614,
+          "candidate_edge_delta": -0.004589551391623203,
+          "candidate_significant_delta": 145,
+          "baseline_reduction": 0.0066798518497155355,
+          "candidate_reduction": 0.007741395891591617,
+          "saved": 2871,
+          "result": "win"
+        },
+        "librsvg": {
+          "before": 2705613,
+          "baseline": 2687547,
+          "baseline_edge_delta": -0.00455711639945644,
+          "baseline_significant_delta": 77,
+          "candidate": 2684676,
+          "candidate_edge_delta": -0.0045895513916236474,
+          "candidate_significant_delta": 145,
+          "baseline_reduction": 0.00667722989207991,
+          "candidate_reduction": 0.007738357259519377,
+          "saved": 2871,
+          "result": "win"
+        }
+      },
+      "baseline": "improved",
+      "baseline_edits": 4,
+      "baseline_operations": {
+        "fill": 4
+      },
+      "candidate": "improved",
+      "candidate_edits": 5,
+      "candidate_operations": {
+        "fill": 5
+      }
+    },
+    {
+      "id": "usvg-science-03",
+      "category": "science",
+      "engines": {
+        "inkscape": {
+          "before": 4965128,
+          "baseline": 4956631,
+          "baseline_edge_delta": -0.00831456508277073,
+          "baseline_significant_delta": -23,
+          "candidate": 4942539,
+          "candidate_edge_delta": -0.007549372660542453,
+          "candidate_significant_delta": -42,
+          "baseline_reduction": 0.0017113355385802744,
+          "candidate_reduction": 0.004549530243731884,
+          "saved": 14092,
+          "result": "win"
+        },
+        "librsvg": {
+          "before": 4967077,
+          "baseline": 4958581,
+          "baseline_edge_delta": -0.00831456508277073,
+          "baseline_significant_delta": -23,
+          "candidate": 4944641,
+          "candidate_edge_delta": -0.007498096879671401,
+          "candidate_significant_delta": -43,
+          "baseline_reduction": 0.0017104627127785617,
+          "candidate_reduction": 0.004516942257991974,
+          "saved": 13940,
+          "result": "win"
+        }
+      },
+      "baseline": "improved",
+      "baseline_edits": 7,
+      "baseline_operations": {
+        "fill": 3,
+        "stroke": 4
+      },
+      "candidate": "improved",
+      "candidate_edits": 10,
+      "candidate_operations": {
+        "fill": 4,
+        "stop-color": 1,
+        "stroke": 5
+      }
+    },
+    {
+      "id": "usvg-science-04",
+      "category": "science",
+      "engines": {
+        "inkscape": {
+          "before": 7952395,
+          "baseline": 7606097,
+          "baseline_edge_delta": -0.05750753762825944,
+          "baseline_significant_delta": -495,
+          "candidate": 7928432,
+          "candidate_edge_delta": -0.008163393624379234,
+          "candidate_significant_delta": -63,
+          "baseline_reduction": 0.04354637816657749,
+          "candidate_reduction": 0.0030133060543396047,
+          "saved": -322335,
+          "result": "loss"
+        },
+        "librsvg": {
+          "before": 7950817,
+          "baseline": 7604543,
+          "baseline_edge_delta": -0.05750903467458701,
+          "baseline_significant_delta": -495,
+          "candidate": 7926876,
+          "candidate_edge_delta": -0.008145429068447951,
+          "candidate_significant_delta": -63,
+          "baseline_reduction": 0.04355200226593066,
+          "candidate_reduction": 0.0030111370944646315,
+          "saved": -322333,
+          "result": "loss"
+        }
+      },
+      "baseline": "improved",
+      "baseline_edits": 22,
+      "baseline_operations": {
+        "transform": 22
+      },
+      "candidate": "improved",
+      "candidate_edits": 11,
+      "candidate_operations": {
+        "transform": 11
+      }
+    },
+    {
+      "id": "usvg-science-05",
+      "category": "science",
+      "engines": {
+        "inkscape": {
+          "before": 7038855,
+          "baseline": 7038855,
+          "baseline_edge_delta": 0.0,
+          "baseline_significant_delta": 0,
+          "candidate": 7038855,
+          "candidate_edge_delta": 0.0,
+          "candidate_significant_delta": 0,
+          "baseline_reduction": 0.0,
+          "candidate_reduction": 0.0,
+          "saved": 0,
+          "result": "tie"
+        },
+        "librsvg": {
+          "before": 7038867,
+          "baseline": 7038867,
+          "baseline_edge_delta": 0.0,
+          "baseline_significant_delta": 0,
+          "candidate": 7038867,
+          "candidate_edge_delta": 0.0,
+          "candidate_significant_delta": 0,
+          "baseline_reduction": 0.0,
+          "candidate_reduction": 0.0,
+          "saved": 0,
+          "result": "tie"
+        }
+      },
+      "baseline": "withheld",
+      "baseline_edits": 0,
+      "baseline_operations": {},
+      "candidate": "withheld",
+      "candidate_edits": 0,
+      "candidate_operations": {}
+    },
+    {
+      "id": "usvg-science-06",
+      "category": "science",
+      "engines": {
+        "inkscape": {
+          "before": 7532648,
+          "baseline": 7269320,
+          "baseline_edge_delta": -0.40987513641907825,
+          "baseline_significant_delta": -345,
+          "candidate": 7246672,
+          "candidate_edge_delta": -0.4265262887590673,
+          "candidate_significant_delta": -486,
+          "baseline_reduction": 0.0349582245181243,
+          "candidate_reduction": 0.03796486972443157,
+          "saved": 22648,
+          "result": "win"
+        },
+        "librsvg": {
+          "before": 7558475,
+          "baseline": 7295218,
+          "baseline_edge_delta": -0.40984303781215914,
+          "baseline_significant_delta": -348,
+          "candidate": 7272569,
+          "candidate_edge_delta": -0.42644604224176774,
+          "candidate_significant_delta": -489,
+          "baseline_reduction": 0.034829380265199,
+          "candidate_reduction": 0.03782588418960174,
+          "saved": 22649,
+          "result": "win"
+        }
+      },
+      "baseline": "improved",
+      "baseline_edits": 7,
+      "baseline_operations": {
+        "fill": 1,
+        "stroke": 1,
+        "transform": 5
+      },
+      "candidate": "improved",
+      "candidate_edits": 12,
+      "candidate_operations": {
+        "fill": 4,
+        "transform": 8
+      }
+    },
+    {
+      "id": "usvg-science-07",
+      "category": "science",
+      "engines": {
+        "inkscape": {
+          "before": 19322589,
+          "baseline": 19201932,
+          "baseline_edge_delta": -0.006842062344786681,
+          "baseline_significant_delta": -430,
+          "candidate": 19201932,
+          "candidate_edge_delta": -0.006842062344786681,
+          "candidate_significant_delta": -430,
+          "baseline_reduction": 0.0062443495537787405,
+          "candidate_reduction": 0.0062443495537787405,
+          "saved": 0,
+          "result": "tie"
+        },
+        "librsvg": {
+          "before": 19323636,
+          "baseline": 19203032,
+          "baseline_edge_delta": -0.006849178991066962,
+          "baseline_significant_delta": -429,
+          "candidate": 19203032,
+          "candidate_edge_delta": -0.006849178991066962,
+          "candidate_significant_delta": -429,
+          "baseline_reduction": 0.00624126846521017,
+          "candidate_reduction": 0.00624126846521017,
+          "saved": 0,
+          "result": "tie"
+        }
+      },
+      "baseline": "improved",
+      "baseline_edits": 9,
+      "baseline_operations": {
+        "fill": 3,
+        "stroke": 6
+      },
+      "candidate": "improved",
+      "candidate_edits": 9,
+      "candidate_operations": {
+        "fill": 3,
+        "stroke": 6
+      }
+    },
+    {
+      "id": "usvg-science-08",
+      "category": "science",
+      "engines": {
+        "inkscape": {
+          "before": 1975893,
+          "baseline": 1975893,
+          "baseline_edge_delta": 0.0,
+          "baseline_significant_delta": 0,
+          "candidate": 1975893,
+          "candidate_edge_delta": 0.0,
+          "candidate_significant_delta": 0,
+          "baseline_reduction": 0.0,
+          "candidate_reduction": 0.0,
+          "saved": 0,
+          "result": "tie"
+        },
+        "librsvg": {
+          "before": 1975894,
+          "baseline": 1975894,
+          "baseline_edge_delta": 0.0,
+          "baseline_significant_delta": 0,
+          "candidate": 1975894,
+          "candidate_edge_delta": 0.0,
+          "candidate_significant_delta": 0,
+          "baseline_reduction": 0.0,
+          "candidate_reduction": 0.0,
+          "saved": 0,
+          "result": "tie"
+        }
+      },
+      "baseline": "withheld",
+      "baseline_edits": 0,
+      "baseline_operations": {},
+      "candidate": "withheld",
+      "candidate_edits": 0,
+      "candidate_operations": {}
+    },
+    {
+      "id": "usvg-science-09",
+      "category": "science",
+      "engines": {
+        "inkscape": {
+          "before": 1361936,
+          "baseline": 1342043,
+          "baseline_edge_delta": 0.0032109538631930334,
+          "baseline_significant_delta": 9,
+          "candidate": 1340254,
+          "candidate_edge_delta": 0.0033404638242950924,
+          "candidate_significant_delta": 11,
+          "baseline_reduction": 0.014606413223528859,
+          "candidate_reduction": 0.015919984492663384,
+          "saved": 1789,
+          "result": "win"
+        },
+        "librsvg": {
+          "before": 1361874,
+          "baseline": 1341981,
+          "baseline_edge_delta": 0.0032109538631930334,
+          "baseline_significant_delta": 9,
+          "candidate": 1340192,
+          "candidate_edge_delta": 0.0033404638242955365,
+          "candidate_significant_delta": 11,
+          "baseline_reduction": 0.014607078187849978,
+          "candidate_reduction": 0.015920709257978345,
+          "saved": 1789,
+          "result": "win"
+        }
+      },
+      "baseline": "improved",
+      "baseline_edits": 2,
+      "baseline_operations": {
+        "stroke": 2
+      },
+      "candidate": "improved",
+      "candidate_edits": 3,
+      "candidate_operations": {
+        "stroke": 3
+      }
+    },
+    {
+      "id": "usvg-science-10",
+      "category": "science",
+      "engines": {
+        "inkscape": {
+          "before": 8769539,
+          "baseline": 8353583,
+          "baseline_edge_delta": -0.3866682103129486,
+          "baseline_significant_delta": -1325,
+          "candidate": 8409989,
+          "candidate_edge_delta": -0.2730166201358539,
+          "candidate_significant_delta": -860,
+          "baseline_reduction": 0.047431911757277095,
+          "candidate_reduction": 0.04099987467984349,
+          "saved": -56406,
+          "result": "loss"
+        },
+        "librsvg": {
+          "before": 8772865,
+          "baseline": 8356617,
+          "baseline_edge_delta": -0.38691114480983657,
+          "baseline_significant_delta": -1325,
+          "candidate": 8412642,
+          "candidate_edge_delta": -0.27374162777500466,
+          "candidate_significant_delta": -870,
+          "baseline_reduction": 0.0474472136525525,
+          "candidate_reduction": 0.04106104448204777,
+          "saved": -56025,
+          "result": "loss"
+        }
+      },
+      "baseline": "improved",
+      "baseline_edits": 12,
+      "baseline_operations": {
+        "layout": 1,
+        "stroke": 8,
+        "transform": 3
+      },
+      "candidate": "improved",
+      "candidate_edits": 16,
+      "candidate_operations": {
+        "fill": 2,
+        "layout": 1,
+        "stop-color": 1,
+        "stroke": 9,
+        "transform": 3
+      }
+    },
+    {
+      "id": "usvg-science-11",
+      "category": "science",
+      "engines": {
+        "inkscape": {
+          "before": 2451539,
+          "baseline": 2430853,
+          "baseline_edge_delta": -0.015735458184183315,
+          "baseline_significant_delta": -36,
+          "candidate": 2430853,
+          "candidate_edge_delta": -0.015735458184183315,
+          "candidate_significant_delta": -36,
+          "baseline_reduction": 0.008437964886546778,
+          "candidate_reduction": 0.008437964886546778,
+          "saved": 0,
+          "result": "tie"
+        },
+        "librsvg": {
+          "before": 2451613,
+          "baseline": 2430927,
+          "baseline_edge_delta": -0.015735458184183315,
+          "baseline_significant_delta": -36,
+          "candidate": 2430927,
+          "candidate_edge_delta": -0.015735458184183315,
+          "candidate_significant_delta": -36,
+          "baseline_reduction": 0.008437710193248281,
+          "candidate_reduction": 0.008437710193248281,
+          "saved": 0,
+          "result": "tie"
+        }
+      },
+      "baseline": "improved",
+      "baseline_edits": 1,
+      "baseline_operations": {
+        "transform": 1
+      },
+      "candidate": "improved",
+      "candidate_edits": 1,
+      "candidate_operations": {
+        "transform": 1
+      }
+    },
+    {
+      "id": "usvg-architecture-01",
+      "category": "architecture",
+      "engines": {
+        "inkscape": {
+          "before": 4980563,
+          "baseline": 4980563,
+          "baseline_edge_delta": 0.0,
+          "baseline_significant_delta": 0,
+          "candidate": 4980563,
+          "candidate_edge_delta": 0.0,
+          "candidate_significant_delta": 0,
+          "baseline_reduction": 0.0,
+          "candidate_reduction": 0.0,
+          "saved": 0,
+          "result": "tie"
+        },
+        "librsvg": {
+          "before": 5368472,
+          "baseline": 5368472,
+          "baseline_edge_delta": 0.0,
+          "baseline_significant_delta": 0,
+          "candidate": 5368472,
+          "candidate_edge_delta": 0.0,
+          "candidate_significant_delta": 0,
+          "baseline_reduction": 0.0,
+          "candidate_reduction": 0.0,
+          "saved": 0,
+          "result": "tie"
+        }
+      },
+      "baseline": "withheld",
+      "baseline_edits": 0,
+      "baseline_operations": {},
+      "candidate": "withheld",
+      "candidate_edits": 0,
+      "candidate_operations": {}
+    },
+    {
+      "id": "usvg-architecture-02",
+      "category": "architecture",
+      "engines": {
+        "inkscape": {
+          "before": 7891292,
+          "baseline": 7788067,
+          "baseline_edge_delta": -0.0025022646307331087,
+          "baseline_significant_delta": -796,
+          "candidate": 7719890,
+          "candidate_edge_delta": -0.006359245583462236,
+          "candidate_significant_delta": -924,
+          "baseline_reduction": 0.013080874462635523,
+          "candidate_reduction": 0.021720397623101514,
+          "saved": 68177,
+          "result": "win"
+        },
+        "librsvg": {
+          "before": 7889088,
+          "baseline": 7785862,
+          "baseline_edge_delta": -0.0025022646307335528,
+          "baseline_significant_delta": -796,
+          "candidate": 7717687,
+          "candidate_edge_delta": -0.00635924558346268,
+          "candidate_significant_delta": -924,
+          "baseline_reduction": 0.013084655666155581,
+          "candidate_reduction": 0.021726338963388415,
+          "saved": 68175,
+          "result": "win"
+        }
+      },
+      "baseline": "improved",
+      "baseline_edits": 17,
+      "baseline_operations": {
+        "fill": 16,
+        "stroke": 1
+      },
+      "candidate": "improved",
+      "candidate_edits": 22,
+      "candidate_operations": {
+        "fill": 20,
+        "stroke": 1,
+        "transform": 1
+      }
+    },
+    {
+      "id": "usvg-architecture-03",
+      "category": "architecture",
+      "engines": {
+        "inkscape": {
+          "before": 14094923,
+          "baseline": 14094923,
+          "baseline_edge_delta": 0.0,
+          "baseline_significant_delta": 0,
+          "candidate": 14094923,
+          "candidate_edge_delta": 0.0,
+          "candidate_significant_delta": 0,
+          "baseline_reduction": 0.0,
+          "candidate_reduction": 0.0,
+          "saved": 0,
+          "result": "tie"
+        },
+        "librsvg": {
+          "before": 11270059,
+          "baseline": 11270059,
+          "baseline_edge_delta": 0.0,
+          "baseline_significant_delta": 0,
+          "candidate": 11270059,
+          "candidate_edge_delta": 0.0,
+          "candidate_significant_delta": 0,
+          "baseline_reduction": 0.0,
+          "candidate_reduction": 0.0,
+          "saved": 0,
+          "result": "tie"
+        }
+      },
+      "baseline": "withheld",
+      "baseline_edits": 0,
+      "baseline_operations": {},
+      "candidate": "withheld",
+      "candidate_edits": 0,
+      "candidate_operations": {}
+    },
+    {
+      "id": "usvg-architecture-04",
+      "category": "architecture",
+      "engines": {
+        "inkscape": {
+          "before": 8005115,
+          "baseline": 7983413,
+          "baseline_edge_delta": -0.02463611755129058,
+          "baseline_significant_delta": -46,
+          "candidate": 7979960,
+          "candidate_edge_delta": -0.02685393317947593,
+          "candidate_significant_delta": -78,
+          "baseline_reduction": 0.002711016643733413,
+          "candidate_reduction": 0.003142365849834762,
+          "saved": 3453,
+          "result": "win"
+        },
+        "librsvg": {
+          "before": 8006179,
+          "baseline": 7984459,
+          "baseline_edge_delta": -0.02472793794354189,
+          "baseline_significant_delta": -48,
+          "candidate": 7981006,
+          "candidate_edge_delta": -0.02694575357172546,
+          "candidate_significant_delta": -80,
+          "baseline_reduction": 0.0027129046202939004,
+          "candidate_reduction": 0.0031441965012273644,
+          "saved": 3453,
+          "result": "win"
+        }
+      },
+      "baseline": "improved",
+      "baseline_edits": 3,
+      "baseline_operations": {
+        "layout": 3
+      },
+      "candidate": "improved",
+      "candidate_edits": 4,
+      "candidate_operations": {
+        "layout": 3,
+        "transform": 1
+      }
+    },
+    {
+      "id": "usvg-architecture-05",
+      "category": "architecture",
+      "engines": {
+        "inkscape": {
+          "before": 4805046,
+          "baseline": 4805046,
+          "baseline_edge_delta": 0.0,
+          "baseline_significant_delta": 0,
+          "candidate": 4791984,
+          "candidate_edge_delta": -0.008561082598157022,
+          "candidate_significant_delta": -124,
+          "baseline_reduction": 0.0,
+          "candidate_reduction": 0.0027183922901050273,
+          "saved": 13062,
+          "result": "win"
+        },
+        "librsvg": {
+          "before": 4807157,
+          "baseline": 4807157,
+          "baseline_edge_delta": 0.0,
+          "baseline_significant_delta": 0,
+          "candidate": 4794095,
+          "candidate_edge_delta": -0.008561082598157022,
+          "candidate_significant_delta": -124,
+          "baseline_reduction": 0.0,
+          "candidate_reduction": 0.002717198543754656,
+          "saved": 13062,
+          "result": "win"
+        }
+      },
+      "baseline": "withheld",
+      "baseline_edits": 0,
+      "baseline_operations": {},
+      "candidate": "improved",
+      "candidate_edits": 2,
+      "candidate_operations": {
+        "stroke": 2
+      }
+    },
+    {
+      "id": "usvg-architecture-06",
+      "category": "architecture",
+      "engines": {
+        "inkscape": {
+          "before": 14177544,
+          "baseline": 14101845,
+          "baseline_edge_delta": -0.010217153897849496,
+          "baseline_significant_delta": -325,
+          "candidate": 14037340,
+          "candidate_edge_delta": -0.011984130620723565,
+          "candidate_significant_delta": -707,
+          "baseline_reduction": 0.005339359200719109,
+          "candidate_reduction": 0.009889159927840816,
+          "saved": 64505,
+          "result": "win"
+        },
+        "librsvg": {
+          "before": 14179525,
+          "baseline": 14103728,
+          "baseline_edge_delta": -0.010237200635386134,
+          "baseline_significant_delta": -325,
+          "candidate": 14039226,
+          "candidate_edge_delta": -0.011998449718964022,
+          "candidate_significant_delta": -707,
+          "baseline_reduction": 0.0053455246208882175,
+          "candidate_reduction": 0.009894478129556525,
+          "saved": 64502,
+          "result": "win"
+        }
+      },
+      "baseline": "improved",
+      "baseline_edits": 7,
+      "baseline_operations": {
+        "fill": 3,
+        "layout": 2,
+        "stroke": 1,
+        "transform": 1
+      },
+      "candidate": "improved",
+      "candidate_edits": 11,
+      "candidate_operations": {
+        "fill": 3,
+        "layout": 2,
+        "stop-color": 1,
+        "stroke": 4,
+        "transform": 1
+      }
+    },
+    {
+      "id": "usvg-architecture-07",
+      "category": "architecture",
+      "engines": {
+        "inkscape": {
+          "before": 5886726,
+          "baseline": 5886726,
+          "baseline_edge_delta": 0.0,
+          "baseline_significant_delta": 0,
+          "candidate": 5886726,
+          "candidate_edge_delta": 0.0,
+          "candidate_significant_delta": 0,
+          "baseline_reduction": 0.0,
+          "candidate_reduction": 0.0,
+          "saved": 0,
+          "result": "tie"
+        },
+        "librsvg": {
+          "before": 5888479,
+          "baseline": 5888479,
+          "baseline_edge_delta": 0.0,
+          "baseline_significant_delta": 0,
+          "candidate": 5888479,
+          "candidate_edge_delta": 0.0,
+          "candidate_significant_delta": 0,
+          "baseline_reduction": 0.0,
+          "candidate_reduction": 0.0,
+          "saved": 0,
+          "result": "tie"
+        }
+      },
+      "baseline": "withheld",
+      "baseline_edits": 0,
+      "baseline_operations": {},
+      "candidate": "withheld",
+      "candidate_edits": 0,
+      "candidate_operations": {}
+    },
+    {
+      "id": "usvg-architecture-08",
+      "category": "architecture",
+      "engines": {
+        "inkscape": {
+          "before": 12583109,
+          "baseline": 12507897,
+          "baseline_edge_delta": -0.035325797386724034,
+          "baseline_significant_delta": -146,
+          "candidate": 12507897,
+          "candidate_edge_delta": -0.035325797386724034,
+          "candidate_significant_delta": -146,
+          "baseline_reduction": 0.005977219143535989,
+          "candidate_reduction": 0.005977219143535989,
+          "saved": 0,
+          "result": "tie"
+        },
+        "librsvg": {
+          "before": 12601903,
+          "baseline": 12525749,
+          "baseline_edge_delta": -0.03444217352313306,
+          "baseline_significant_delta": -102,
+          "candidate": 12525749,
+          "candidate_edge_delta": -0.03444217352313306,
+          "candidate_significant_delta": -102,
+          "baseline_reduction": 0.0060430555607355494,
+          "candidate_reduction": 0.0060430555607355494,
+          "saved": 0,
+          "result": "tie"
+        }
+      },
+      "baseline": "improved",
+      "baseline_edits": 14,
+      "baseline_operations": {
+        "fill": 5,
+        "layout": 6,
+        "stroke": 1,
+        "transform": 2
+      },
+      "candidate": "improved",
+      "candidate_edits": 14,
+      "candidate_operations": {
+        "fill": 5,
+        "layout": 6,
+        "stroke": 1,
+        "transform": 2
+      }
+    },
+    {
+      "id": "usvg-architecture-09",
+      "category": "architecture",
+      "engines": {
+        "inkscape": {
+          "before": 27426155,
+          "baseline": 27056428,
+          "baseline_edge_delta": 0.00037706958699912363,
+          "baseline_significant_delta": -4762,
+          "candidate": 27056428,
+          "candidate_edge_delta": 0.00037706958699912363,
+          "candidate_significant_delta": -4762,
+          "baseline_reduction": 0.013480817854343782,
+          "candidate_reduction": 0.013480817854343782,
+          "saved": 0,
+          "result": "tie"
+        },
+        "librsvg": {
+          "before": 27423199,
+          "baseline": 27053472,
+          "baseline_edge_delta": 0.0003770695869989016,
+          "baseline_significant_delta": -4762,
+          "candidate": 27053472,
+          "candidate_edge_delta": 0.0003770695869989016,
+          "candidate_significant_delta": -4762,
+          "baseline_reduction": 0.013482270977940976,
+          "candidate_reduction": 0.013482270977940976,
+          "saved": 0,
+          "result": "tie"
+        }
+      },
+      "baseline": "improved",
+      "baseline_edits": 4,
+      "baseline_operations": {
+        "fill": 4
+      },
+      "candidate": "improved",
+      "candidate_edits": 4,
+      "candidate_operations": {
+        "fill": 4
+      }
+    },
+    {
+      "id": "usvg-architecture-10",
+      "category": "architecture",
+      "engines": {
+        "inkscape": {
+          "before": 9063117,
+          "baseline": 9063117,
+          "baseline_edge_delta": 0.0,
+          "baseline_significant_delta": 0,
+          "candidate": 9063117,
+          "candidate_edge_delta": 0.0,
+          "candidate_significant_delta": 0,
+          "baseline_reduction": 0.0,
+          "candidate_reduction": 0.0,
+          "saved": 0,
+          "result": "tie"
+        },
+        "librsvg": {
+          "before": 9062210,
+          "baseline": 9062210,
+          "baseline_edge_delta": 0.0,
+          "baseline_significant_delta": 0,
+          "candidate": 9062210,
+          "candidate_edge_delta": 0.0,
+          "candidate_significant_delta": 0,
+          "baseline_reduction": 0.0,
+          "candidate_reduction": 0.0,
+          "saved": 0,
+          "result": "tie"
+        }
+      },
+      "baseline": "withheld",
+      "baseline_edits": 0,
+      "baseline_operations": {},
+      "candidate": "withheld",
+      "candidate_edits": 0,
+      "candidate_operations": {}
+    },
+    {
+      "id": "usvg-charts-01",
+      "category": "charts",
+      "engines": {
+        "inkscape": {
+          "before": 12190724,
+          "baseline": 12190724,
+          "baseline_edge_delta": 0.0,
+          "baseline_significant_delta": 0,
+          "candidate": 12190724,
+          "candidate_edge_delta": 0.0,
+          "candidate_significant_delta": 0,
+          "baseline_reduction": 0.0,
+          "candidate_reduction": 0.0,
+          "saved": 0,
+          "result": "tie"
+        },
+        "librsvg": {
+          "before": 4270658,
+          "baseline": 4270658,
+          "baseline_edge_delta": 0.0,
+          "baseline_significant_delta": 0,
+          "candidate": 4270658,
+          "candidate_edge_delta": 0.0,
+          "candidate_significant_delta": 0,
+          "baseline_reduction": 0.0,
+          "candidate_reduction": 0.0,
+          "saved": 0,
+          "result": "tie"
+        }
+      },
+      "baseline": "withheld",
+      "baseline_edits": 0,
+      "baseline_operations": {},
+      "candidate": "withheld",
+      "candidate_edits": 0,
+      "candidate_operations": {}
+    },
+    {
+      "id": "usvg-charts-02",
+      "category": "charts",
+      "engines": {
+        "inkscape": {
+          "before": 13989033,
+          "baseline": 13989033,
+          "baseline_edge_delta": 0.0,
+          "baseline_significant_delta": 0,
+          "candidate": 13989033,
+          "candidate_edge_delta": 0.0,
+          "candidate_significant_delta": 0,
+          "baseline_reduction": 0.0,
+          "candidate_reduction": 0.0,
+          "saved": 0,
+          "result": "tie"
+        },
+        "librsvg": {
+          "before": 13947715,
+          "baseline": 13947715,
+          "baseline_edge_delta": 0.0,
+          "baseline_significant_delta": 0,
+          "candidate": 13947715,
+          "candidate_edge_delta": 0.0,
+          "candidate_significant_delta": 0,
+          "baseline_reduction": 0.0,
+          "candidate_reduction": 0.0,
+          "saved": 0,
+          "result": "tie"
+        }
+      },
+      "baseline": "withheld",
+      "baseline_edits": 0,
+      "baseline_operations": {},
+      "candidate": "withheld",
+      "candidate_edits": 0,
+      "candidate_operations": {}
+    },
+    {
+      "id": "usvg-charts-03",
+      "category": "charts",
+      "engines": {
+        "inkscape": {
+          "before": 9450032,
+          "baseline": 8368349,
+          "baseline_edge_delta": -0.12496264367042453,
+          "baseline_significant_delta": -33254,
+          "candidate": 8239821,
+          "candidate_edge_delta": -0.11901524676716324,
+          "candidate_significant_delta": -35960,
+          "baseline_reduction": 0.11446342192280407,
+          "candidate_reduction": 0.12806422242802987,
+          "saved": 128528,
+          "result": "win"
+        },
+        "librsvg": {
+          "before": 9380297,
+          "baseline": 8298614,
+          "baseline_edge_delta": -0.12496264367042453,
+          "baseline_significant_delta": -33254,
+          "candidate": 8170086,
+          "candidate_edge_delta": -0.11901524676716324,
+          "candidate_significant_delta": -35960,
+          "baseline_reduction": 0.11531436584577226,
+          "candidate_reduction": 0.12901627741637606,
+          "saved": 128528,
+          "result": "win"
+        }
+      },
+      "baseline": "improved",
+      "baseline_edits": 19,
+      "baseline_operations": {
+        "fill": 12,
+        "insert": 2,
+        "transform": 5
+      },
+      "candidate": "improved",
+      "candidate_edits": 20,
+      "candidate_operations": {
+        "fill": 12,
+        "insert": 2,
+        "stroke": 2,
+        "transform": 4
+      }
+    },
+    {
+      "id": "usvg-charts-04",
+      "category": "charts",
+      "engines": {
+        "inkscape": {
+          "before": 2858466,
+          "baseline": 2858466,
+          "baseline_edge_delta": 0.0,
+          "baseline_significant_delta": 0,
+          "candidate": 2854947,
+          "candidate_edge_delta": -0.003445199315594838,
+          "candidate_significant_delta": -5,
+          "baseline_reduction": 0.0,
+          "candidate_reduction": 0.0012310798869043745,
+          "saved": 3519,
+          "result": "win"
+        },
+        "librsvg": {
+          "before": 3233622,
+          "baseline": 3233622,
+          "baseline_edge_delta": 0.0,
+          "baseline_significant_delta": 0,
+          "candidate": 3230103,
+          "candidate_edge_delta": -0.003445199315595282,
+          "candidate_significant_delta": -5,
+          "baseline_reduction": 0.0,
+          "candidate_reduction": 0.0010882533579991724,
+          "saved": 3519,
+          "result": "win"
+        }
+      },
+      "baseline": "withheld",
+      "baseline_edits": 0,
+      "baseline_operations": {},
+      "candidate": "improved",
+      "candidate_edits": 2,
+      "candidate_operations": {
+        "stroke": 1,
+        "transform": 1
+      }
+    },
+    {
+      "id": "usvg-charts-05",
+      "category": "charts",
+      "engines": {
+        "inkscape": {
+          "before": 1978901,
+          "baseline": 1978901,
+          "baseline_edge_delta": 0.0,
+          "baseline_significant_delta": 0,
+          "candidate": 1978901,
+          "candidate_edge_delta": 0.0,
+          "candidate_significant_delta": 0,
+          "baseline_reduction": 0.0,
+          "candidate_reduction": 0.0,
+          "saved": 0,
+          "result": "tie"
+        },
+        "librsvg": {
+          "before": 1978901,
+          "baseline": 1978901,
+          "baseline_edge_delta": 0.0,
+          "baseline_significant_delta": 0,
+          "candidate": 1978901,
+          "candidate_edge_delta": 0.0,
+          "candidate_significant_delta": 0,
+          "baseline_reduction": 0.0,
+          "candidate_reduction": 0.0,
+          "saved": 0,
+          "result": "tie"
+        }
+      },
+      "baseline": "withheld",
+      "baseline_edits": 0,
+      "baseline_operations": {},
+      "candidate": "withheld",
+      "candidate_edits": 0,
+      "candidate_operations": {}
+    },
+    {
+      "id": "usvg-charts-06",
+      "category": "charts",
+      "engines": {
+        "inkscape": {
+          "before": 5977210,
+          "baseline": 5977210,
+          "baseline_edge_delta": 0.0,
+          "baseline_significant_delta": 0,
+          "candidate": 5977210,
+          "candidate_edge_delta": 0.0,
+          "candidate_significant_delta": 0,
+          "baseline_reduction": 0.0,
+          "candidate_reduction": 0.0,
+          "saved": 0,
+          "result": "tie"
+        },
+        "librsvg": {
+          "before": 5977210,
+          "baseline": 5977210,
+          "baseline_edge_delta": 0.0,
+          "baseline_significant_delta": 0,
+          "candidate": 5977210,
+          "candidate_edge_delta": 0.0,
+          "candidate_significant_delta": 0,
+          "baseline_reduction": 0.0,
+          "candidate_reduction": 0.0,
+          "saved": 0,
+          "result": "tie"
+        }
+      },
+      "baseline": "withheld",
+      "baseline_edits": 0,
+      "baseline_operations": {},
+      "candidate": "withheld",
+      "candidate_edits": 0,
+      "candidate_operations": {}
+    },
+    {
+      "id": "usvg-charts-07",
+      "category": "charts",
+      "engines": {
+        "inkscape": {
+          "before": 1977426,
+          "baseline": 1977426,
+          "baseline_edge_delta": 0.0,
+          "baseline_significant_delta": 0,
+          "candidate": 1966437,
+          "candidate_edge_delta": -0.00468622875964575,
+          "candidate_significant_delta": -142,
+          "baseline_reduction": 0.0,
+          "candidate_reduction": 0.005557224391709222,
+          "saved": 10989,
+          "result": "win"
+        },
+        "librsvg": {
+          "before": 1975761,
+          "baseline": 1975761,
+          "baseline_edge_delta": 0.0,
+          "baseline_significant_delta": 0,
+          "candidate": 1964772,
+          "candidate_edge_delta": -0.00468622875964575,
+          "candidate_significant_delta": -142,
+          "baseline_reduction": 0.0,
+          "candidate_reduction": 0.005561907538411782,
+          "saved": 10989,
+          "result": "win"
+        }
+      },
+      "baseline": "withheld",
+      "baseline_edits": 0,
+      "baseline_operations": {},
+      "candidate": "improved",
+      "candidate_edits": 2,
+      "candidate_operations": {
+        "transform": 2
+      }
+    },
+    {
+      "id": "usvg-charts-08",
+      "category": "charts",
+      "engines": {
+        "inkscape": {
+          "before": 2635495,
+          "baseline": 2619037,
+          "baseline_edge_delta": -0.011467139734917087,
+          "baseline_significant_delta": -47,
+          "candidate": 2500960,
+          "candidate_edge_delta": -0.013078690917912361,
+          "candidate_significant_delta": -1184,
+          "baseline_reduction": 0.006244747191704025,
+          "candidate_reduction": 0.051047336458615936,
+          "saved": 118077,
+          "result": "win"
+        },
+        "librsvg": {
+          "before": 2635495,
+          "baseline": 2619037,
+          "baseline_edge_delta": -0.011467139734917087,
+          "baseline_significant_delta": -47,
+          "candidate": 2500960,
+          "candidate_edge_delta": -0.013078690917912361,
+          "candidate_significant_delta": -1184,
+          "baseline_reduction": 0.006244747191704025,
+          "candidate_reduction": 0.051047336458615936,
+          "saved": 118077,
+          "result": "win"
+        }
+      },
+      "baseline": "improved",
+      "baseline_edits": 2,
+      "baseline_operations": {
+        "stroke": 1,
+        "transform": 1
+      },
+      "candidate": "improved",
+      "candidate_edits": 3,
+      "candidate_operations": {
+        "stop-color": 1,
+        "stroke": 1,
+        "transform": 1
+      }
+    },
+    {
+      "id": "usvg-charts-09",
+      "category": "charts",
+      "engines": {
+        "inkscape": {
+          "before": 12086499,
+          "baseline": 12086499,
+          "baseline_edge_delta": 0.0,
+          "baseline_significant_delta": 0,
+          "candidate": 12086499,
+          "candidate_edge_delta": 0.0,
+          "candidate_significant_delta": 0,
+          "baseline_reduction": 0.0,
+          "candidate_reduction": 0.0,
+          "saved": 0,
+          "result": "tie"
+        },
+        "librsvg": {
+          "before": 12086502,
+          "baseline": 12086502,
+          "baseline_edge_delta": 0.0,
+          "baseline_significant_delta": 0,
+          "candidate": 12086502,
+          "candidate_edge_delta": 0.0,
+          "candidate_significant_delta": 0,
+          "baseline_reduction": 0.0,
+          "candidate_reduction": 0.0,
+          "saved": 0,
+          "result": "tie"
+        }
+      },
+      "baseline": "withheld",
+      "baseline_edits": 0,
+      "baseline_operations": {},
+      "candidate": "withheld",
+      "candidate_edits": 0,
+      "candidate_operations": {}
+    },
+    {
+      "id": "usvg-charts-10",
+      "category": "charts",
+      "engines": {
+        "inkscape": {
+          "before": 7404702,
+          "baseline": 7332608,
+          "baseline_edge_delta": 0.0028609384088342793,
+          "baseline_significant_delta": 1,
+          "candidate": 7246905,
+          "candidate_edge_delta": -0.04252280073248382,
+          "candidate_significant_delta": -307,
+          "baseline_reduction": 0.0097362459691153,
+          "candidate_reduction": 0.021310378189426125,
+          "saved": 85703,
+          "result": "win"
+        },
+        "librsvg": {
+          "before": 7217356,
+          "baseline": 7145262,
+          "baseline_edge_delta": 0.0028609384088342793,
+          "baseline_significant_delta": 1,
+          "candidate": 7060333,
+          "candidate_edge_delta": -0.04198006388727915,
+          "candidate_significant_delta": -307,
+          "baseline_reduction": 0.009988976572584199,
+          "candidate_reduction": 0.021756305217589377,
+          "saved": 84929,
+          "result": "win"
+        }
+      },
+      "baseline": "improved",
+      "baseline_edits": 4,
+      "baseline_operations": {
+        "fill": 3,
+        "stroke": 1
+      },
+      "candidate": "improved",
+      "candidate_edits": 8,
+      "candidate_operations": {
+        "fill": 3,
+        "stroke": 2,
+        "transform": 3
+      }
+    },
+    {
+      "id": "usvg-charts-11",
+      "category": "charts",
+      "engines": {
+        "inkscape": {
+          "before": 102076404,
+          "baseline": 102076404,
+          "baseline_edge_delta": 0.0,
+          "baseline_significant_delta": 0,
+          "candidate": 102076404,
+          "candidate_edge_delta": 0.0,
+          "candidate_significant_delta": 0,
+          "baseline_reduction": 0.0,
+          "candidate_reduction": 0.0,
+          "saved": 0,
+          "result": "tie"
+        },
+        "librsvg": {
+          "before": 102071538,
+          "baseline": 102071538,
+          "baseline_edge_delta": 0.0,
+          "baseline_significant_delta": 0,
+          "candidate": 102071538,
+          "candidate_edge_delta": 0.0,
+          "candidate_significant_delta": 0,
+          "baseline_reduction": 0.0,
+          "candidate_reduction": 0.0,
+          "saved": 0,
+          "result": "tie"
+        }
+      },
+      "baseline": "withheld",
+      "baseline_edits": 0,
+      "baseline_operations": {},
+      "candidate": "withheld",
+      "candidate_edits": 0,
+      "candidate_operations": {}
+    },
+    {
+      "id": "usvg-charts-12",
+      "category": "charts",
+      "engines": {
+        "inkscape": {
+          "before": 27623940,
+          "baseline": 27609219,
+          "baseline_edge_delta": 0.000597155051149656,
+          "baseline_significant_delta": -415,
+          "candidate": 27350151,
+          "candidate_edge_delta": -0.002264079846336031,
+          "candidate_significant_delta": -444,
+          "baseline_reduction": 0.0005329073260367638,
+          "candidate_reduction": 0.009911294333827833,
+          "saved": 259068,
+          "result": "win"
+        },
+        "librsvg": {
+          "before": 27624945,
+          "baseline": 27610224,
+          "baseline_edge_delta": 0.000597155051149656,
+          "baseline_significant_delta": -415,
+          "candidate": 27351156,
+          "candidate_edge_delta": -0.002264079846336031,
+          "candidate_significant_delta": -444,
+          "baseline_reduction": 0.0005328879387814165,
+          "candidate_reduction": 0.009910933759325133,
+          "saved": 259068,
+          "result": "win"
+        }
+      },
+      "baseline": "improved",
+      "baseline_edits": 1,
+      "baseline_operations": {
+        "stroke": 1
+      },
+      "candidate": "improved",
+      "candidate_edits": 3,
+      "candidate_operations": {
+        "fill": 1,
+        "stroke": 1,
+        "transform": 1
+      }
+    },
+    {
+      "id": "usvg-cad-01",
+      "category": "cad",
+      "engines": {
+        "inkscape": {
+          "before": 31480199,
+          "baseline": 31172555,
+          "baseline_edge_delta": -0.017858271457976915,
+          "baseline_significant_delta": -1210,
+          "candidate": 30885374,
+          "candidate_edge_delta": -0.016774814657187553,
+          "candidate_significant_delta": -2123,
+          "baseline_reduction": 0.009772619289986064,
+          "candidate_reduction": 0.018895210922904266,
+          "saved": 287181,
+          "result": "win"
+        },
+        "librsvg": {
+          "before": 31504059,
+          "baseline": 31196431,
+          "baseline_edge_delta": -0.01785720924542722,
+          "baseline_significant_delta": -1211,
+          "candidate": 30909252,
+          "candidate_edge_delta": -0.016774460586337803,
+          "candidate_significant_delta": -2124,
+          "baseline_reduction": 0.009764710001336652,
+          "candidate_reduction": 0.01888032903950567,
+          "saved": 287179,
+          "result": "win"
+        }
+      },
+      "baseline": "improved",
+      "baseline_edits": 15,
+      "baseline_operations": {
+        "fill": 6,
+        "layout": 2,
+        "stroke": 7
+      },
+      "candidate": "improved",
+      "candidate_edits": 23,
+      "candidate_operations": {
+        "fill": 10,
+        "layout": 2,
+        "stop-color": 2,
+        "stroke": 9
+      }
+    },
+    {
+      "id": "usvg-cad-02",
+      "category": "cad",
+      "engines": {
+        "inkscape": {
+          "before": 33669999,
+          "baseline": 33658393,
+          "baseline_edge_delta": -0.0006880476471229358,
+          "baseline_significant_delta": -31,
+          "candidate": 33657195,
+          "candidate_edge_delta": -0.0008602363440135541,
+          "candidate_significant_delta": -33,
+          "baseline_reduction": 0.000344698554936102,
+          "candidate_reduction": 0.00038027919157348355,
+          "saved": 1198,
+          "result": "win"
+        },
+        "librsvg": {
+          "before": 45989355,
+          "baseline": 45977749,
+          "baseline_edge_delta": -0.0006880476471229358,
+          "baseline_significant_delta": -31,
+          "candidate": 45976551,
+          "candidate_edge_delta": -0.00086023634401311,
+          "candidate_significant_delta": -33,
+          "baseline_reduction": 0.00025236274785762924,
+          "candidate_reduction": 0.000278412254314069,
+          "saved": 1198,
+          "result": "win"
+        }
+      },
+      "baseline": "improved",
+      "baseline_edits": 1,
+      "baseline_operations": {
+        "stroke": 1
+      },
+      "candidate": "improved",
+      "candidate_edits": 2,
+      "candidate_operations": {
+        "stroke": 1,
+        "transform": 1
+      }
+    },
+    {
+      "id": "usvg-cad-03",
+      "category": "cad",
+      "engines": {
+        "inkscape": {
+          "before": 42541293,
+          "baseline": 41734560,
+          "baseline_edge_delta": -0.0006014229433484175,
+          "baseline_significant_delta": -2526,
+          "candidate": 41612186,
+          "candidate_edge_delta": -0.005219050009856119,
+          "candidate_significant_delta": -1220,
+          "baseline_reduction": 0.018963527977393636,
+          "candidate_reduction": 0.02184012131460132,
+          "saved": 122374,
+          "result": "win"
+        },
+        "librsvg": {
+          "before": 55074889,
+          "baseline": 54268156,
+          "baseline_edge_delta": -0.0006014229433484175,
+          "baseline_significant_delta": -2526,
+          "candidate": 54146305,
+          "candidate_edge_delta": -0.0052218785716116045,
+          "candidate_significant_delta": -1220,
+          "baseline_reduction": 0.014647927842396559,
+          "candidate_reduction": 0.016860388043632733,
+          "saved": 121851,
+          "result": "win"
+        }
+      },
+      "baseline": "improved",
+      "baseline_edits": 14,
+      "baseline_operations": {
+        "fill": 8,
+        "stroke": 6
+      },
+      "candidate": "improved",
+      "candidate_edits": 19,
+      "candidate_operations": {
+        "fill": 8,
+        "stroke": 11
+      }
+    },
+    {
+      "id": "usvg-cad-04",
+      "category": "cad",
+      "engines": {
+        "inkscape": {
+          "before": 35838820,
+          "baseline": 34189789,
+          "baseline_edge_delta": 0.005472913427448045,
+          "baseline_significant_delta": -40085,
+          "candidate": 34090511,
+          "candidate_edge_delta": 0.0008666006079640631,
+          "candidate_significant_delta": -40090,
+          "baseline_reduction": 0.04601242451620896,
+          "candidate_reduction": 0.04878254920223378,
+          "saved": 99278,
+          "result": "win"
+        },
+        "librsvg": {
+          "before": 35860191,
+          "baseline": 34211160,
+          "baseline_edge_delta": 0.005472913427447601,
+          "baseline_significant_delta": -40085,
+          "candidate": 34111882,
+          "candidate_edge_delta": 0.000866600607963619,
+          "candidate_significant_delta": -40090,
+          "baseline_reduction": 0.04598500325890623,
+          "candidate_reduction": 0.048753477079918506,
+          "saved": 99278,
+          "result": "win"
+        }
+      },
+      "baseline": "improved",
+      "baseline_edits": 2,
+      "baseline_operations": {
+        "fill": 1,
+        "stroke": 1
+      },
+      "candidate": "improved",
+      "candidate_edits": 7,
+      "candidate_operations": {
+        "fill": 2,
+        "stroke": 5
+      }
+    },
+    {
+      "id": "usvg-cad-05",
+      "category": "cad",
+      "engines": {
+        "inkscape": {
+          "before": 52657395,
+          "baseline": 52438078,
+          "baseline_edge_delta": -0.010855312878707224,
+          "baseline_significant_delta": -1880,
+          "candidate": 52366294,
+          "candidate_edge_delta": -0.016172655409580017,
+          "candidate_significant_delta": -2094,
+          "baseline_reduction": 0.004164980056457408,
+          "candidate_reduction": 0.005528207386635818,
+          "saved": 71784,
+          "result": "win"
+        },
+        "librsvg": {
+          "before": 52964478,
+          "baseline": 52745244,
+          "baseline_edge_delta": -0.010848948614755827,
+          "baseline_significant_delta": -1872,
+          "candidate": 52673454,
+          "candidate_edge_delta": -0.016164169724311783,
+          "candidate_significant_delta": -2086,
+          "baseline_reduction": 0.004139264810652906,
+          "candidate_reduction": 0.005494701562054477,
+          "saved": 71790,
+          "result": "win"
+        }
+      },
+      "baseline": "improved",
+      "baseline_edits": 12,
+      "baseline_operations": {
+        "fill": 2,
+        "layout": 3,
+        "stroke": 6,
+        "transform": 1
+      },
+      "candidate": "improved",
+      "candidate_edits": 23,
+      "candidate_operations": {
+        "fill": 2,
+        "layout": 3,
+        "stroke": 13,
+        "transform": 5
+      }
+    },
+    {
+      "id": "usvg-cad-06",
+      "category": "cad",
+      "engines": {
+        "inkscape": {
+          "before": 17719758,
+          "baseline": 17489493,
+          "baseline_edge_delta": -0.017229123225408927,
+          "baseline_significant_delta": -1235,
+          "candidate": 17489493,
+          "candidate_edge_delta": -0.017229123225408927,
+          "candidate_significant_delta": -1235,
+          "baseline_reduction": 0.012994816294895224,
+          "candidate_reduction": 0.012994816294895224,
+          "saved": 0,
+          "result": "tie"
+        },
+        "librsvg": {
+          "before": 22210965,
+          "baseline": 21980700,
+          "baseline_edge_delta": -0.017229123225408927,
+          "baseline_significant_delta": -1235,
+          "candidate": 21980700,
+          "candidate_edge_delta": -0.017229123225408927,
+          "candidate_significant_delta": -1235,
+          "baseline_reduction": 0.01036717675256343,
+          "candidate_reduction": 0.01036717675256343,
+          "saved": 0,
+          "result": "tie"
+        }
+      },
+      "baseline": "improved",
+      "baseline_edits": 3,
+      "baseline_operations": {
+        "insert": 1,
+        "stroke": 2
+      },
+      "candidate": "improved",
+      "candidate_edits": 3,
+      "candidate_operations": {
+        "insert": 1,
+        "stroke": 2
+      }
+    },
+    {
+      "id": "usvg-cad-07",
+      "category": "cad",
+      "engines": {
+        "inkscape": {
+          "before": 20789424,
+          "baseline": 20764091,
+          "baseline_edge_delta": -0.0004426699147983548,
+          "baseline_significant_delta": -247,
+          "candidate": 20747850,
+          "candidate_edge_delta": -0.0005162125204516421,
+          "candidate_significant_delta": -495,
+          "baseline_reduction": 0.001218552279274308,
+          "candidate_reduction": 0.0019997668045059836,
+          "saved": 16241,
+          "result": "win"
+        },
+        "librsvg": {
+          "before": 21901081,
+          "baseline": 21875748,
+          "baseline_edge_delta": -0.0004426699147983548,
+          "baseline_significant_delta": -247,
+          "candidate": 21859507,
+          "candidate_edge_delta": -0.0005162125204516421,
+          "candidate_significant_delta": -495,
+          "baseline_reduction": 0.0011567008952663113,
+          "candidate_reduction": 0.0018982624647614426,
+          "saved": 16241,
+          "result": "win"
+        }
+      },
+      "baseline": "improved",
+      "baseline_edits": 3,
+      "baseline_operations": {
+        "fill": 2,
+        "stroke": 1
+      },
+      "candidate": "improved",
+      "candidate_edits": 5,
+      "candidate_operations": {
+        "fill": 2,
+        "stroke": 3
+      }
+    },
+    {
+      "id": "usvg-cad-08",
+      "category": "cad",
+      "engines": {
+        "inkscape": {
+          "before": 36557981,
+          "baseline": 36386106,
+          "baseline_edge_delta": -0.015038755715683472,
+          "baseline_significant_delta": -482,
+          "candidate": 36386106,
+          "candidate_edge_delta": -0.015038755715683472,
+          "candidate_significant_delta": -482,
+          "baseline_reduction": 0.004701435782244101,
+          "candidate_reduction": 0.004701435782244101,
+          "saved": 0,
+          "result": "tie"
+        },
+        "librsvg": {
+          "before": 40000624,
+          "baseline": 39828752,
+          "baseline_edge_delta": -0.015038048575244378,
+          "baseline_significant_delta": -482,
+          "candidate": 39828752,
+          "candidate_edge_delta": -0.015038048575244378,
+          "candidate_significant_delta": -482,
+          "baseline_reduction": 0.004296732970965653,
+          "candidate_reduction": 0.004296732970965653,
+          "saved": 0,
+          "result": "tie"
+        }
+      },
+      "baseline": "improved",
+      "baseline_edits": 4,
+      "baseline_operations": {
+        "fill": 3,
+        "insert": 1
+      },
+      "candidate": "improved",
+      "candidate_edits": 4,
+      "candidate_operations": {
+        "fill": 3,
+        "insert": 1
+      }
+    },
+    {
+      "id": "usvg-cad-09",
+      "category": "cad",
+      "engines": {
+        "inkscape": {
+          "before": 51143961,
+          "baseline": 50716330,
+          "baseline_edge_delta": -0.014903691891839266,
+          "baseline_significant_delta": -5955,
+          "candidate": 50671006,
+          "candidate_edge_delta": -0.016222862380747216,
+          "candidate_significant_delta": -6628,
+          "baseline_reduction": 0.00836131953096085,
+          "candidate_reduction": 0.009247523866991843,
+          "saved": 45324,
+          "result": "win"
+        },
+        "librsvg": {
+          "before": 51476467,
+          "baseline": 51048836,
+          "baseline_edge_delta": -0.014795145834456847,
+          "baseline_significant_delta": -5955,
+          "candidate": 51003512,
+          "candidate_edge_delta": -0.016114316323364797,
+          "candidate_significant_delta": -6628,
+          "baseline_reduction": 0.00830731060078385,
+          "candidate_reduction": 0.009187790607307995,
+          "saved": 45324,
+          "result": "win"
+        }
+      },
+      "baseline": "improved",
+      "baseline_edits": 12,
+      "baseline_operations": {
+        "fill": 2,
+        "insert": 1,
+        "stroke": 9
+      },
+      "candidate": "improved",
+      "candidate_edits": 21,
+      "candidate_operations": {
+        "fill": 3,
+        "insert": 1,
+        "stroke": 15,
+        "transform": 2
+      }
+    },
+    {
+      "id": "usvg-cad-10",
+      "category": "cad",
+      "engines": {
+        "inkscape": {
+          "before": 24252322,
+          "baseline": 23649410,
+          "baseline_edge_delta": -0.002277345783719298,
+          "baseline_significant_delta": -885,
+          "candidate": 23640372,
+          "candidate_edge_delta": -0.0029042257828706397,
+          "candidate_significant_delta": -885,
+          "baseline_reduction": 0.02485997010925387,
+          "candidate_reduction": 0.025232635456514226,
+          "saved": 9038,
+          "result": "win"
+        },
+        "librsvg": {
+          "before": 25487421,
+          "baseline": 24884519,
+          "baseline_edge_delta": -0.0022791136348168095,
+          "baseline_significant_delta": -884,
+          "candidate": 24875481,
+          "candidate_edge_delta": -0.0029059936339681514,
+          "candidate_significant_delta": -884,
+          "baseline_reduction": 0.023654884501652797,
+          "candidate_reduction": 0.024009490799402577,
+          "saved": 9038,
+          "result": "win"
+        }
+      },
+      "baseline": "improved",
+      "baseline_edits": 14,
+      "baseline_operations": {
+        "fill": 2,
+        "stroke": 12
+      },
+      "candidate": "improved",
+      "candidate_edits": 15,
+      "candidate_operations": {
+        "fill": 2,
+        "stroke": 13
+      }
+    },
+    {
+      "id": "usvg-cad-11",
+      "category": "cad",
+      "engines": {
+        "inkscape": {
+          "before": 35684695,
+          "baseline": 35579745,
+          "baseline_edge_delta": -0.026022982568420616,
+          "baseline_significant_delta": -138,
+          "candidate": 35516559,
+          "candidate_edge_delta": -0.03996217048728212,
+          "candidate_significant_delta": -410,
+          "baseline_reduction": 0.002941036766602601,
+          "candidate_reduction": 0.004711711841729346,
+          "saved": 63186,
+          "result": "win"
+        },
+        "librsvg": {
+          "before": 35749281,
+          "baseline": 35644346,
+          "baseline_edge_delta": -0.025861561454917137,
+          "baseline_significant_delta": -137,
+          "candidate": 35581166,
+          "candidate_edge_delta": -0.03976846515108079,
+          "candidate_significant_delta": -409,
+          "baseline_reduction": 0.002935303789746149,
+          "candidate_reduction": 0.004702612060925085,
+          "saved": 63180,
+          "result": "win"
+        }
+      },
+      "baseline": "improved",
+      "baseline_edits": 10,
+      "baseline_operations": {
+        "insert": 2,
+        "stroke": 8
+      },
+      "candidate": "improved",
+      "candidate_edits": 23,
+      "candidate_operations": {
+        "insert": 2,
+        "stroke": 20,
+        "transform": 1
+      }
+    },
+    {
+      "id": "usvg-cad-12",
+      "category": "cad",
+      "engines": {
+        "inkscape": {
+          "before": 3387120,
+          "baseline": 3116256,
+          "baseline_edge_delta": -0.317881966298442,
+          "baseline_significant_delta": -388,
+          "candidate": 3143139,
+          "candidate_edge_delta": -0.2564257841072619,
+          "candidate_significant_delta": -387,
+          "baseline_reduction": 0.07996882307092751,
+          "candidate_reduction": 0.07203199178062779,
+          "saved": -26883,
+          "result": "loss"
+        },
+        "librsvg": {
+          "before": 3390375,
+          "baseline": 3119511,
+          "baseline_edge_delta": -0.317881966298442,
+          "baseline_significant_delta": -388,
+          "candidate": 3146394,
+          "candidate_edge_delta": -0.2564257841072628,
+          "candidate_significant_delta": -387,
+          "baseline_reduction": 0.07989204733989604,
+          "candidate_reduction": 0.07196283596947241,
+          "saved": -26883,
+          "result": "loss"
+        }
+      },
+      "baseline": "improved",
+      "baseline_edits": 4,
+      "baseline_operations": {
+        "insert": 2,
+        "transform": 2
+      },
+      "candidate": "improved",
+      "candidate_edits": 6,
+      "candidate_operations": {
+        "insert": 2,
+        "stroke": 3,
+        "transform": 1
+      }
+    },
+    {
+      "id": "usvg-cad-13",
+      "category": "cad",
+      "engines": {
+        "inkscape": {
+          "before": 60772030,
+          "baseline": 58935278,
+          "baseline_edge_delta": -0.021426103338122893,
+          "baseline_significant_delta": -15573,
+          "candidate": 58935278,
+          "candidate_edge_delta": -0.021426103338122893,
+          "candidate_significant_delta": -15573,
+          "baseline_reduction": 0.030223640711031046,
+          "candidate_reduction": 0.030223640711031046,
+          "saved": 0,
+          "result": "tie"
+        },
+        "librsvg": {
+          "before": 60805535,
+          "baseline": 58968779,
+          "baseline_edge_delta": -0.02141840773315984,
+          "baseline_significant_delta": -15573,
+          "candidate": 58968779,
+          "candidate_edge_delta": -0.02141840773315984,
+          "candidate_significant_delta": -15573,
+          "baseline_reduction": 0.03020705269676519,
+          "candidate_reduction": 0.03020705269676519,
+          "saved": 0,
+          "result": "tie"
+        }
+      },
+      "baseline": "improved",
+      "baseline_edits": 24,
+      "baseline_operations": {
+        "fill": 19,
+        "stroke": 4,
+        "transform": 1
+      },
+      "candidate": "improved",
+      "candidate_edits": 24,
+      "candidate_operations": {
+        "fill": 19,
+        "stroke": 4,
+        "transform": 1
+      }
+    }
+  ]
+}

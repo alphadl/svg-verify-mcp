@@ -72,7 +72,10 @@ def _covers_neighbor(t, union, targets):
 
 
 def _validate_line(value):
-    """Only an independent straight path with a finite, solid stroke may be added."""
+    """Accept independent rules and finite open Bézier chains only."""
+    from . import curves
+    if curves.validate(value):
+        return
     if not isinstance(value, dict) or set(value) != {
             "d", "stroke", "fill", "stroke-linecap", "stroke-width"}:
         raise SVGError("Unsupported geometry patch.")
@@ -91,13 +94,18 @@ def select(doc, targets, proposals, allowed, protected, limit):
     """Freeze disjoint regions before rendering any proposed change."""
     nodes = list(doc.root.iter())
     mapping = {t["index"]: t for t in targets}
+    measured = {nodes[i] for i in mapping}
     linked = {reference(n)[1:] for n in nodes if reference(n)}
     if any(n.tag == SVG+"style" for n in nodes):
         # Attribute selectors could affect a second object or a hidden state.
         return []
     result, total = [], 0
     page = math.prod(doc.size)
+    from . import multiline
     for q in sorted(proposals, key=lambda s: (-s["score"], s["index"], s["attr"])):
+        if q.get("advisory"):
+            continue
+        meta = {k:q[k] for k in ("match","appearance","layout","curve") if k in q}
         b = _box(q["box"], doc.size)
         if not contains(allowed,b) or any(overlaps(b,p) for p in protected):
             continue
@@ -114,13 +122,33 @@ def select(doc, targets, proposals, allowed, protected, limit):
                     or any(contains(b, t["box"]) for t in targets)):
                 continue
             result.append(dict(index=q["index"], id=q["id"], kind="path", box=list(b),
-                               attr=attr, old=None, value=value, reason=q["reason"]))
+                               attr=attr, old=None, value=value, reason=q["reason"], **meta))
             total += area(b)
             if len(result) >= limit:
                 break
             continue
         t = mapping.get(q["index"])
-        if not t or t["id"] != q["id"] or t["kind"] not in SHAPES | {"use","text"}:
+        if attr == "stop-color":
+            owner = mapping.get(q.get("appearance", {}).get("owner"))
+            stop = nodes[q["index"]]
+            if (stop.tag != SVG+"stop" or not owner or b != tuple(owner["box"])
+                    or stop.get("style") or not stop.get("stop-color") or not HEX.fullmatch(value)):
+                continue
+            g = stop.getparent()
+            if (name(g) not in ("linearGradient","radialGradient") or not g.get("id")
+                    or g.get("id") in linked or reference(g)):
+                continue
+            users = [n for n in nodes for raw in n.attrib.values() for m in URL.finditer(raw)
+                     if m[1][1:] == g.get("id")]
+            if users != [nodes[owner["index"]]]:
+                continue
+            result.append(dict(index=q["index"], id=q["id"], kind="stop", box=list(b), attr=attr,
+                               old=stop.get(attr), value=value, reason=q["reason"], **meta))
+            total += area(b)
+            if len(result) >= limit:
+                break
+            continue
+        if not t or t["id"] != q["id"] or t["kind"] not in SHAPES | {"use","text","tspan"}:
             continue
         if t["kind"] == "text" and attr != "transform":
             continue
@@ -130,7 +158,11 @@ def select(doc, targets, proposals, allowed, protected, limit):
         if not overlaps(b,t["box"]):
             continue
         old = n.get(attr)
-        if attr in ("fill","stroke"):
+        if t["kind"] == "tspan":
+            if (not multiline.valid(n, attr, value) or _covers_neighbor(t,b,targets)
+                    or not all(s in measured for s in n.getparent())):
+                continue
+        elif attr in ("fill","stroke"):
             if t["kind"] == "use" or not HEX.fullmatch(value):
                 continue
         elif attr == "transform":
@@ -145,7 +177,7 @@ def select(doc, targets, proposals, allowed, protected, limit):
         if value == old:
             continue
         result.append(dict(index=t["index"], id=t["id"], kind=t["kind"], box=list(b),
-                           attr=attr, old=old, value=value, reason=q["reason"]))
+                           attr=attr, old=old, value=value, reason=q["reason"], **meta))
         total += area(b)
         if len(result) >= limit:
             break

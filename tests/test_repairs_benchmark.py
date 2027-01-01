@@ -48,7 +48,7 @@ class PublishedRepairTests(unittest.TestCase):
                     self.assertTrue(all(n > 0 for n in counts))
                 for edit, trial in zip(row["patches"], probe["values"], strict=True):
                     self.assertNotIn(trial, (edit["old"], edit["value"]))
-                    self.assertIn(edit["attr"], ("transform", "fill", "stroke", "insert"))
+                    self.assertIn(edit["attr"], ("transform", "fill", "stroke", "insert", "stop-color", "x", "y", "dy"))
                     self.assertNotEqual(edit["old"], edit["value"])
                 for engine in row["engines"].values():
                     for key in ("outside", "matched_regressions", "near_regressions",

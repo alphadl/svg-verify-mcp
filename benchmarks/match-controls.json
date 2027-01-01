@@ -1,0 +1,296 @@
+{
+  "method": "Exploratory synthetic translations in eight pinned gallery SVGs screened for available space. Separate from original pairs. Choose the first isolated native non-data shape in document order with a uniform rim and an empty destination 24 to 40 pixels away. Exclude text, instances, shared marks and URLs. Check both ends for visibility and isolation before repair. Supply only the damaged SVG and an intact Inkscape PNG. Exact requires an inverse translation of the same node and full-page RGBA equality to each engine's intact image. Partial means a non-exact move of the same node. Other means only unrelated edits were accepted.",
+  "files": 8,
+  "attempted": 6,
+  "outcomes": {
+    "exact": 6,
+    "partial": 0,
+    "other": 0,
+    "withheld": 0,
+    "skipped": 2
+  },
+  "rows": [
+    {
+      "id": "usvg-architecture-10",
+      "original_sha256": "a0c5e646ce2b321afc0cb5b2cf2a7d6468230d06118b2c709de8bba532359ff2",
+      "placement": "exact",
+      "index": 106,
+      "kind": "path",
+      "shift_px": [
+        32,
+        0
+      ],
+      "damaged_sha256": "fabc8f7565b90ff76b999abef0f75a7eaf8c58acbc169085e884155624587285",
+      "reference_sha256": "cc88e30a1650e2f0b6a73d5ac92d25f3b1418a4ec941e07f086cf6e835f1d13e",
+      "candidate_sha256": "cc758aefc130bf8ebe76e105c8f63d78d8f6d1c75d7407995048fb6cefc5b837",
+      "outcome": "improved",
+      "edits": 1,
+      "same_object_inverse": true,
+      "export_verified": true,
+      "undo_verified": true,
+      "followup_verified": true,
+      "engines": {
+        "inkscape": {
+          "version": "Inkscape 1.4 (e7c3feb100, 2024-10-09)",
+          "pixels_vs_intact": 0,
+          "before": 54048,
+          "after": 0,
+          "outside": 0,
+          "matched_regressions": 0,
+          "near_regressions": 0,
+          "export_drift": 0,
+          "reedit_drift": 0
+        },
+        "librsvg": {
+          "version": "librsvg 2.60.0",
+          "pixels_vs_intact": 0,
+          "before": 71949,
+          "after": 17901,
+          "outside": 0,
+          "matched_regressions": 0,
+          "near_regressions": 0,
+          "export_drift": 0,
+          "reedit_drift": 0
+        }
+      }
+    },
+    {
+      "id": "usvg-cad-02",
+      "original_sha256": "92f0fcd2ef69a73a9a851758811310d3c30f76d17687c971eef9daface0692c8",
+      "placement": "exact",
+      "index": 33,
+      "kind": "path",
+      "shift_px": [
+        32,
+        0
+      ],
+      "damaged_sha256": "94a1404d4c8b085f7393bff8dab37ca586ae81b4351f706fa6d65eb2116ba26c",
+      "reference_sha256": "b2abcf29c3593c0aafe8599dbd6e205698ab1fd3034efa4be7315a3071a9324c",
+      "candidate_sha256": "f388d167e10fb75d395e0a11536c6765fd5caa85ddb0cf5512e44b21f7dd7241",
+      "outcome": "improved",
+      "edits": 1,
+      "same_object_inverse": true,
+      "export_verified": true,
+      "undo_verified": true,
+      "followup_verified": true,
+      "engines": {
+        "inkscape": {
+          "version": "Inkscape 1.4 (e7c3feb100, 2024-10-09)",
+          "pixels_vs_intact": 0,
+          "before": 5532,
+          "after": 0,
+          "outside": 0,
+          "matched_regressions": 0,
+          "near_regressions": 0,
+          "export_drift": 0,
+          "reedit_drift": 0
+        },
+        "librsvg": {
+          "version": "librsvg 2.60.0",
+          "pixels_vs_intact": 0,
+          "before": 27770554,
+          "after": 27765022,
+          "outside": 0,
+          "matched_regressions": 0,
+          "near_regressions": 0,
+          "export_drift": 0,
+          "reedit_drift": 0
+        }
+      }
+    },
+    {
+      "id": "usvg-cad-05",
+      "original_sha256": "23aff6746613689294b15c274590fed0e6f9bab272cdc43d8b3c5d7570ea29cd",
+      "placement": "exact",
+      "index": 287,
+      "kind": "ellipse",
+      "shift_px": [
+        -32,
+        0
+      ],
+      "damaged_sha256": "4b7c88e6c7d0c8dedfaac7a8caf94dcc6f8df1c1b705fc509c96617b43f70971",
+      "reference_sha256": "38d14760123147cf242ac16e30f43c4fead41b465871df8ed887e556e4cab794",
+      "candidate_sha256": "a79a9a30628f4989d1649ccf7d44ac98fd9e3bd897bbed9e741108a73939cffe",
+      "outcome": "improved",
+      "edits": 1,
+      "same_object_inverse": true,
+      "export_verified": true,
+      "undo_verified": true,
+      "followup_verified": true,
+      "engines": {
+        "inkscape": {
+          "version": "Inkscape 1.4 (e7c3feb100, 2024-10-09)",
+          "pixels_vs_intact": 0,
+          "before": 1396,
+          "after": 0,
+          "outside": 0,
+          "matched_regressions": 0,
+          "near_regressions": 0,
+          "export_drift": 0,
+          "reedit_drift": 0
+        },
+        "librsvg": {
+          "version": "librsvg 2.60.0",
+          "pixels_vs_intact": 0,
+          "before": 2002837,
+          "after": 2001441,
+          "outside": 0,
+          "matched_regressions": 0,
+          "near_regressions": 0,
+          "export_drift": 0,
+          "reedit_drift": 0
+        }
+      }
+    },
+    {
+      "id": "usvg-cad-09",
+      "original_sha256": "ddb8f0e6edc4eccfaf6c26cd9b9d10269619638e97f9b6ee44323d9eb2451aad",
+      "placement": "exact",
+      "index": 98,
+      "kind": "path",
+      "shift_px": [
+        32,
+        0
+      ],
+      "damaged_sha256": "11c57edee5450ecab279404f499198b8a8799f4ed2ab15c9f7a850fee763343c",
+      "reference_sha256": "e968074522919064205b405873db86a82125fc64a990882f944445dde48b5232",
+      "candidate_sha256": "d4986a13f12ceaa1fc8464e05dbb3ed2f92a3138fd950657b679e4f52dad5c22",
+      "outcome": "improved",
+      "edits": 1,
+      "same_object_inverse": true,
+      "export_verified": true,
+      "undo_verified": true,
+      "followup_verified": true,
+      "engines": {
+        "inkscape": {
+          "version": "Inkscape 1.4 (e7c3feb100, 2024-10-09)",
+          "pixels_vs_intact": 0,
+          "before": 91752,
+          "after": 0,
+          "outside": 0,
+          "matched_regressions": 0,
+          "near_regressions": 0,
+          "export_drift": 0,
+          "reedit_drift": 0
+        },
+        "librsvg": {
+          "version": "librsvg 2.60.0",
+          "pixels_vs_intact": 0,
+          "before": 2907746,
+          "after": 2815994,
+          "outside": 0,
+          "matched_regressions": 0,
+          "near_regressions": 0,
+          "export_drift": 0,
+          "reedit_drift": 0
+        }
+      }
+    },
+    {
+      "id": "usvg-scenes-01",
+      "original_sha256": "31719f41204763a703a2b4786138b9ce1fe3c64290a2024fbfd887d235173b27",
+      "placement": "exact",
+      "index": 160,
+      "kind": "ellipse",
+      "shift_px": [
+        0,
+        32
+      ],
+      "damaged_sha256": "6a613d701b06c296a6a7d54a15696f758b112fcfe4c26912a017c7808d2662ba",
+      "reference_sha256": "5fa2d85e700a2d0e56f7105dfca37c240aa6e5fa34cf4647f7099168833f0526",
+      "candidate_sha256": "2d7d68904d935dff24666eec77e2764b806ba23ab3223a8ff6ba54210e52a5a0",
+      "outcome": "improved",
+      "edits": 1,
+      "same_object_inverse": true,
+      "export_verified": true,
+      "undo_verified": true,
+      "followup_verified": true,
+      "engines": {
+        "inkscape": {
+          "version": "Inkscape 1.4 (e7c3feb100, 2024-10-09)",
+          "pixels_vs_intact": 0,
+          "before": 56133,
+          "after": 0,
+          "outside": 0,
+          "matched_regressions": 0,
+          "near_regressions": 0,
+          "export_drift": 0,
+          "reedit_drift": 0
+        },
+        "librsvg": {
+          "version": "librsvg 2.60.0",
+          "pixels_vs_intact": 0,
+          "before": 4234570,
+          "after": 4178503,
+          "outside": 0,
+          "matched_regressions": 0,
+          "near_regressions": 0,
+          "export_drift": 0,
+          "reedit_drift": 0
+        }
+      }
+    },
+    {
+      "id": "usvg-scenes-03",
+      "original_sha256": "48c78db9c5dc07d61a5372069814e60754c36b4d4a5df118d53523e6bdd09ff2",
+      "placement": "skipped",
+      "index": 190,
+      "kind": "path",
+      "shift_px": [
+        0,
+        40
+      ],
+      "reason": "Translation failed the isolation or visibility control."
+    },
+    {
+      "id": "usvg-science-01",
+      "original_sha256": "bc30482e1b12056d9eb73b4f017f145625220c62eec28d2002d5e4a9e0eeb79b",
+      "placement": "skipped",
+      "reason": "No eligible isolated native shape and empty destination."
+    },
+    {
+      "id": "usvg-science-04",
+      "original_sha256": "9c1c5113b3789a8767830f09d85272ec68c021483e15b0b0a2a2e0f234dc26b2",
+      "placement": "exact",
+      "index": 146,
+      "kind": "circle",
+      "shift_px": [
+        32,
+        0
+      ],
+      "damaged_sha256": "07f93445d12321fcf939ad78fee3cb2cf70aaaee91ebef849589df38ee8e8809",
+      "reference_sha256": "d7ce85891f7c0fc8ff76399d8b4e70b520f2d9a2e0e634ea6cbba7d25c948f56",
+      "candidate_sha256": "891ccec3d9b4923cc67ad27ac9c34f2dd17493b2396aa8632bb77bc64930facf",
+      "outcome": "improved",
+      "edits": 1,
+      "same_object_inverse": true,
+      "export_verified": true,
+      "undo_verified": true,
+      "followup_verified": true,
+      "engines": {
+        "inkscape": {
+          "version": "Inkscape 1.4 (e7c3feb100, 2024-10-09)",
+          "pixels_vs_intact": 0,
+          "before": 3010,
+          "after": 0,
+          "outside": 0,
+          "matched_regressions": 0,
+          "near_regressions": 0,
+          "export_drift": 0,
+          "reedit_drift": 0
+        },
+        "librsvg": {
+          "version": "librsvg 2.60.0",
+          "pixels_vs_intact": 0,
+          "before": 11878,
+          "after": 8868,
+          "outside": 0,
+          "matched_regressions": 0,
+          "near_regressions": 0,
+          "export_drift": 0,
+          "reedit_drift": 0
+        }
+      }
+    }
+  ]
+}

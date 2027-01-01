@@ -1,31 +1,40 @@
-# SVG Verify MCP v0.4 · Repair against the source image
+# SVG Verify MCP v0.5 · Repair against the source image
 
-We replayed all **60 Unlimited-SVG pairs** against the published v0.3.1 package and v0.4.0. Both renderers found **24 lower errors, 31 ties and 1 higher error** across 56 comparable files. Each version improved 38 files. v0.4 kept 18 originals unchanged and rejected four invalid SVGs. Seventeen pages improved by at least 1% in both engines, up from 15.
+We ran **v0.4.0 and v0.5.0 on the same 60 Unlimited-SVG pairs**. In both renderers, 33 pages scored better than v0.4, 20 tied and 3 scored worse. Against the original SVGs, 43 improved (up from 38), 13 stayed unchanged and 4 invalid inputs had no score.
 
-| Renderer | Original RGB MAE | v0.3.1 | v0.4.0 | Full-page error reduction, old → new |
+| Renderer | Original RGB MAE | v0.4.0 | v0.5.0 | Full-page error reduction, old → new |
 |---|---:|---:|---:|---:|
-| Inkscape | 8.4326 | 8.3590 | 8.3501 | 0.873% → 0.979% |
-| librsvg | 8.5669 | 8.4933 | 8.4844 | 0.860% → 0.963% |
+| Inkscape | 8.4326 | 8.3501 | 8.3145 | 0.979% → 1.401% |
+| librsvg | 8.5669 | 8.4844 | 8.4489 | 0.963% → 1.378% |
 
-We sum absolute RGB error on white over all comparable pixels. A withheld repair keeps the original error. The additional gain was about **0.10 percentage points**. No repaired page matched its reference exactly in both engines.
+The additional error reduction was **0.42 percentage points in Inkscape and 0.41 in librsvg**. We summed absolute RGB error across all 56 comparable pages on white. Withheld repairs retained their original scores. 21 pages improved by at least 1% in both renderers, up from 17. None matched the reference exactly. These cases informed development.
 
-- **336 local edits**, up from 277. The new run added 9 paths, moved 17 native labels and 50 other objects, and changed 165 fills and 95 strokes. All 38 files passed export and undo checks. All 336 edits were exercised individually in both renderers. No pixels changed outside the assigned boxes.
-- [Chart 03](https://liamding.cc/svg-verify-mcp/repair/?sample=usvg-charts-03#files) recovered two vertical axes. Its page error fell 11.45% and 11.53% from the original, up from 8.12% and 8.18%. [Architecture 04](https://liamding.cc/svg-verify-mcp/repair/?sample=usvg-architecture-04#files) gained three native label corrections.
-- [Chart 02](https://liamding.cc/svg-verify-mcp/repair/?sample=usvg-charts-02#files) was the only loss. Keeping the swatch linked to nine bars cost 3,995 units of summed RGB error in each engine. Only 3 of 12 chart files had enough recognizable structure for internal checks. No external data tables were supplied for this run.
-- Edge MAE rose on 6 of 38 improved pages and high-error pixel counts rose on 3, down from 9 and 4 respectively. These gallery cases informed development. The results measure this corpus and rendering setup.
+- **473 edits**, up from 336. The run changed 229 fills, 152 strokes and 11 gradient stops, moved 55 objects and 17 native labels, and added 9 paths. Every accepted file passed export and undo checks. Both engines verified each edit separately with zero changed pixels outside its box.
+- **Where it helped.** The new paint measurements supported 128 edits and the visual matcher placed 20 objects. [Scene 01](https://liamding.cc/svg-verify-mcp/repair/?sample=usvg-scenes-01#files) went from no accepted repair to 3.19% and 3.16% less page error. No new cubic or tspan edit cleared all checks on the original pairs.
+- **Trade-offs.** Three pages had more residual error than v0.4 did, namely [Science 04](https://liamding.cc/svg-verify-mcp/repair/?sample=usvg-science-04#files), Science 10 and CAD 12. We held ambiguous or conflicting movements, even when a displacement could have improved the pixel score. Compared with the original SVGs, each renderer recorded higher edge MAE on 5 pages and more high-error pixels on 2. Inspect the residuals before delivery.
 
-[Explore all 60 results](https://liamding.cc/svg-verify-mcp/repair/#evidence) · [Method](https://github.com/alphadl/svg-verify-mcp/tree/v0.4.0/benchmarks) · [Paired comparison](https://github.com/alphadl/svg-verify-mcp/blob/v0.4.0/benchmarks/versus-031.json) · [Individual probes](https://github.com/alphadl/svg-verify-mcp/blob/v0.4.0/benchmarks/individual.json)
+## Controlled faults on gallery copies
+
+The solver received a modified SVG and a PNG of the intact drawing, with no hint about the affected object. [v0.4.0](https://github.com/alphadl/svg-verify-mcp/blob/v0.5.0/benchmarks/controls-040.json) withheld all 28 trials. v0.5.0 improved 12. These trials are separate from the 60 original pairs.
+
+| Injected fault | Trials | v0.5.0 result |
+|---|---:|---|
+| [Remove a curved path](https://github.com/alphadl/svg-verify-mcp/blob/v0.5.0/benchmarks/curve-controls.json) | 10 | 3 partial repairs. Two gained cubic segments and one gained a diagonal. |
+| [Shift the last line of text blocks](https://github.com/alphadl/svg-verify-mcp/blob/v0.5.0/benchmarks/reflow-controls.json) | 12 | 3 copies improved, one fully. Of 60 shifted rows, 8 returned exactly, 52 stayed in place and no other row changed. |
+| [Displace an isolated object by 32 px](https://github.com/alphadl/svg-verify-mcp/blob/v0.5.0/benchmarks/match-controls.json) | 6 | All 6 objects returned to their original positions. Each renderer matched its intact page pixel for pixel. Two other files failed isolation checks before testing. |
+
+[Explore all 60 results](https://liamding.cc/svg-verify-mcp/repair/#evidence) · [Method](https://github.com/alphadl/svg-verify-mcp/tree/v0.5.0/benchmarks) · [Paired comparison](https://github.com/alphadl/svg-verify-mcp/blob/v0.5.0/benchmarks/versus-040.json) · [Individual probes](https://github.com/alphadl/svg-verify-mcp/blob/v0.5.0/benchmarks/individual.json)
 
 | Gallery category | Original pairs | Improved | Withheld | Blocked | Edits | Page error reduction · Inkscape | Page error reduction · librsvg |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| nature | 4 | 2 | 1 | 1 | 37 | 1.67% | 1.67% |
-| scenes | 3 | 0 | 2 | 1 | 0 | 0.00% | 0.00% |
+| nature | 4 | 2 | 1 | 1 | 46 | 1.72% | 1.71% |
+| scenes | 3 | 2 | 0 | 1 | 14 | 2.00% | 1.99% |
 | people | 3 | 1 | 0 | 2 | 24 | 1.71% | 1.71% |
-| calligraphy | 4 | 4 | 0 | 0 | 17 | 0.22% | 0.22% |
-| science | 11 | 9 | 2 | 0 | 69 | 1.79% | 1.79% |
-| architecture | 10 | 5 | 5 | 0 | 45 | 0.59% | 0.61% |
-| charts | 12 | 4 | 8 | 0 | 26 | 0.59% | 0.62% |
-| cad | 13 | 13 | 0 | 0 | 118 | 1.49% | 1.38% |
+| calligraphy | 4 | 4 | 0 | 0 | 46 | 0.89% | 0.89% |
+| science | 11 | 9 | 2 | 0 | 73 | 1.30% | 1.30% |
+| architecture | 10 | 6 | 4 | 0 | 57 | 0.73% | 0.75% |
+| charts | 12 | 6 | 6 | 0 | 38 | 0.89% | 0.93% |
+| cad | 13 | 13 | 0 | 0 | 175 | 1.65% | 1.52% |
 
 ## How to reproduce the run
 
@@ -35,22 +44,38 @@ Use an installed checkout with Inkscape and librsvg on PATH. Run these commands 
 python -m pip install .
 python -m benchmarks.repair ../pairs --fetch --jobs 4 --keep ../evidence --output ../rerun.json
 python -m benchmarks.individual --evidence ../evidence --report ../rerun.json --out ../isolated.json
-git show v0.3.1:benchmarks/repairs.json > ../baseline.json
+git show v0.4.0:benchmarks/repairs.json > ../baseline.json
 python -m benchmarks.versus ../baseline.json ../rerun.json --output ../comparison.json
 python -m unittest discover -s tests -p test_repairs_benchmark.py
 ```
 
-For the comparison above, the published PyPI v0.3.1 wheel ran the v0.3.1 benchmark against the very same local files. Its output matched [the published baseline](https://github.com/alphadl/svg-verify-mcp/blob/v0.3.1/benchmarks/repairs.json) byte for byte. The comparison command pins this digest and verifies both input hashes, alignment, renderer versions and pre-repair metrics for every pair. Use matching renderer builds and fonts. If your environment differs, compare your own run against its original inputs. [Recorded v0.4 measurements](repairs.json) include per-file renderer versions.
+We ran the v0.4.0 benchmark with the published PyPI v0.4.0 wheel against the same local files. Its output matched [the published baseline](https://github.com/alphadl/svg-verify-mcp/blob/v0.4.0/benchmarks/repairs.json) byte for byte. The comparison command pins this digest and verifies both input hashes, alignment, renderer versions and pre-repair metrics for every pair. Use matching renderer builds and fonts. If your environment differs, compare your own run against its original inputs. [Recorded v0.5 measurements](repairs.json) include per-file renderer versions.
 
 The benchmark run verifies the 60 pairs, saves per-file reports and checks every candidate against its recorded digest. The test checks the evidence committed to this repository and its website projection offline. To rebuild the explorer from `benchmarks/repairs.json`, run `python -m scripts.build_repair_site`. Renderer versions, fonts, resampling and system libraries may affect the results.
 
 - **Sampling.** We paired the 60 Unlimited-SVG files in [the existing manifest](manifest.json) with [source rasters](references.json) from the same gallery revision and stem. We verified all 120 SHA-256 digests. These are original gallery outputs, with no new generation or manually corrected inputs. Development included these cases, so they do not constitute a held-out evaluation. [Source and license notes](SOURCES.md) apply. The repository distributes measurements and links only for these gallery images.
 - **Alignment.** All files use `--align contain` to center the reference on white at the SVG's page size, preserving aspect ratio without cropping. Eight references needed resizing or padding. Two architecture images have aspect ratios outside the default strict tolerance. Framing, JPEG compression and font differences can affect even a correct drawing.
-- **Scoring.** Compare each render with the same reference. Sum absolute differences across all RGB channels on white, divide by three times the number of pixels for MAE, and divide the total decrease by the original error for the relative reduction. Withheld cases contribute their original error twice. Four invalid files have no raster comparison. Local reduction pools only the disjoint, predeclared boxes of accepted changes. The median per-page reduction was 0.44% in Inkscape and 0.42% in librsvg. Inside approved boxes, the reductions were 9.30% and 9.20%. Those boxes differ across versions, so we compare releases by full-page error.
+- **Scoring.** Compare each render with the same reference. Sum absolute differences across all RGB channels on white, divide by three times the number of pixels for MAE, and divide the total decrease by the original error for the relative reduction. Withheld cases contribute their original error twice. Four invalid files have no raster comparison. Local reduction pools only the disjoint, predeclared boxes of accepted changes. The median per-page reduction was 0.65% in Inkscape and 0.65% in librsvg. Inside approved boxes, the reductions were 7.72% and 7.61%. Those boxes differ across versions, so we compare releases by full-page error.
 
-- **Verification.** Both engines must show lower error per box and per page. Raw RGBA changes outside the boxes, altered exact matches, changes to protected text and large regressions on near matches veto a patch. All original nodes and text content remain in place in the DOM. New lines are appended as named paths. Only specifically selected labels may move. Additional checks compare a plain SVG export with the candidate and a reversed edit with the source in both engines. Version 0.4.0 also reopens the repaired bytes and sets every repaired attribute to a different value in a temporary copy. Paint trials toggle the high bits of the color channels. Position trials halve the applied translation. The edits run together in disjoint boxes. Both engines must show a nonzero RGBA change per box and zero changes elsewhere or on protected text. Reversing the trial must restore the candidate structure. The SHA-256, values and counts are recorded under `followup`. An independent replay changes each object alone from a fresh copy, including the stroke of each recovered path. It checks that the batch and isolated pixel counts agree. This checks these particular properties and does not establish arbitrary future editability.
-- **Withheld cases.** Thirteen had no confirmed safe gain. Two showed render drift after export or a second edit, two changed native text on export and one changed pixels outside its allowed boxes. Three blocked inputs had duplicate or invalid IDs, and one had a missing reference. No replacement SVG was issued in any of these cases.
-- **Limits.** RGB improvement does not prove labels, shapes, geometry or dimensions are correct. Edge MAE increased on 6 of 38 improved pairs in each engine. Inspect the residuals and the drawing at its intended size before delivery.
+- **Verification.** Both engines must show lower error per box and per page. Raw RGBA changes outside the boxes, altered exact matches, changes to protected text and large regressions on near matches veto a patch. All original nodes and text content remain in place in the DOM. New strokes are appended as named paths. Only specifically selected labels may move. Additional checks compare a plain SVG export with the candidate and a reversed edit with the source in both engines. Version 0.5.0 also reopens the repaired bytes and sets every repaired attribute to a different value in a temporary copy. Paint trials toggle the high bits of the color channels. Position trials halve the applied displacement. The edits run together in disjoint boxes. Both engines must show a nonzero RGBA change per box and zero changes elsewhere or on protected text. Reversing the trial must restore the candidate structure. The SHA-256, values and counts are recorded under `followup`. An independent replay changes each object alone from a fresh copy, including the stroke of each recovered path. It checks that the batch and isolated pixel counts agree. This checks these particular properties and does not establish arbitrary future editability.
+- **Scope.** The four blocked inputs had ID or reference errors. For the 13 withheld cases, see the recorded reasons in [repairs.json](repairs.json). No replacement was issued. The checks constrain pixel changes and document structure. They cannot establish design intent or certify the numbers in a chart. Only 3 of 12 charts exposed enough structure for internal checks. No external data tables were supplied.
+
+## Controlled faults
+
+The baseline script verifies every modified SVG and reference PNG digest before scoring the same input with the published v0.4.0 package. These diagnostic experiments use separate modified copies. They never enter the main comparison. The target PNG comes from rendering the intact SVG in Inkscape, so librsvg can have a nonzero residual on the intact drawing.
+
+- [Object placement](match-controls.json) screened eight files for an isolated mark and clear landing. Two failed preflight. For each of the six eligible cases, we displaced one object by 32 px. One inverse transform on the same node restored the entire page pixel for pixel in each renderer. This does not measure general recognition in cluttered images.
+- [Curve omissions](curve-controls.json) remove one selected native curved path per file. Two CAD cases gained cubic segments. One scientific diagram gained an oblique segment. None recovered the whole path. Across all ten, total error fell 2.23% and 1.30% relative to the damaged renderings.
+- [Multiline offsets](reflow-controls.json) cover 6 eligible files from 10 architecture drawings. Shift the last row of each of 30 blocks by 6 units horizontally or 4 vertically in separate copies. Three of 12 variants improved and one fully recovered. Six horizontal and two vertical offsets were restored exactly. No other rows changed.
+
+```sh
+python -m benchmarks.match_controls ../pairs --output ../matches.json
+python -m benchmarks.curve_controls ../pairs --output ../curves.json
+python -m benchmarks.reflow_controls --corpus ../pairs --output ../reflow.json
+python -m venv ../baseline-env
+../baseline-env/bin/python -m pip install svg-verify-mcp==0.4.0
+../baseline-env/bin/python -I benchmarks/control_baseline.py ../pairs --output ../controls-040.json
+```
 
 # SVG Verify MCP v0.2 · Original files
 

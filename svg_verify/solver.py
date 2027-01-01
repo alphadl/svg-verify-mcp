@@ -1,12 +1,23 @@
 """Bounded native repairs. All proposals are frozen before the first trial."""
 from __future__ import annotations
 
-from . import charts, geometry, guard, layout, moves, paints
+from . import appearance, charts, curves, geometry, guard, layout, matching, moves, multiline, paints
 from .model import SVGError, sha
 from .reference import rgb, heatmap
 from . import recheck
 from .render import render
 from .targets import prepare
+
+
+def _advanced(doc, ref, base, targets, advisory):
+    paths = curves.propose(doc.data,ref,base,targets)
+    offset = sum(1 for _ in doc.root.iter()) + 1000
+    for i, q in enumerate(paths):
+        q.update(index=offset+i, id=f"sv-contour-{sha(doc.data)[:12]}-{i}")
+        q["curve"] = "cubic" if "C" in q["value"]["d"] else "oblique"
+    blocks = multiline.propose(doc.data,ref,base,targets,advisory=advisory)
+    matches = matching.propose(doc.data,ref,base,targets,advisory=advisory)
+    return paths + blocks + matches
 
 
 def additions(doc, ref, base, targets, *, advisory=False):
@@ -17,6 +28,9 @@ def additions(doc, ref, base, targets, *, advisory=False):
     for i, q in enumerate(lines):
         q.update(index=offset+i, id=f"sv-rule-{prefix}-{i}")
     labels = layout.propose(doc.data, ref, base, targets, advisory=advisory)
+    if advisory:
+        return sorted(_advanced(doc, ref, base, targets, True)+lines+labels,
+                      key=lambda q:-q["score"])
     return lines + labels
 
 
@@ -33,6 +47,7 @@ def _numbered(edits, offset):
 def _proof(doc, changes, initial, ref, staged, candidate, mask, result, reports, contract):
     """Compare semantics again on rediscovered output and guard against loss of ink."""
     layout.verify_visible(candidate, changes, staged)
+    multiline.verify_visible(candidate, changes, staged)
     proof = {}
     chart = result["chart"]
     if chart["detected"] or contract is not None:
@@ -76,14 +91,21 @@ def solve(doc, ref, initial, targets, result, area, protected, limit, frames, co
     locked = set(chart["protected"])
     originals = paints.propose(doc.data, ref, base, targets, limit=96)
     motions = moves.propose(doc.data, ref, base, targets, limit=96)
-    originals += [q for q in motions if q["index"] not in locked]
+    motions = matching.annotate(doc.data,ref,base,targets,motions)
+    originals += [q for q in motions if q["index"] not in locked
+                  and q.get("match",{}).get("ordered",True)
+                  and not q.get("match",{}).get("ambiguous")]
     extra = additions(doc, ref, base, targets)
     extra = [q for q in extra if q["index"] not in locked]
     result["proposed"] = len(originals) + len(extra)
     result["proposals_by_type"] = dict(
+        order_moves_held=sum(not q.get("match",{}).get("ordered",True) for q in motions),
         data_moves_held=sum(q["index"] in locked for q in motions),
         geometry=sum(q["attr"]=="insert" for q in extra),
         layout=sum(q["attr"]=="transform" for q in extra))
+    ambiguous = sum(bool(q.get("match",{}).get("ambiguous")) for q in motions)
+    if ambiguous:
+        result["proposals_by_type"]["ambiguous_moves_held"] = ambiguous
     result["attempts"] = []
     # Validate all text references even if no automatic patch is possible.
     guard.text_boxes(doc, targets)
@@ -98,7 +120,7 @@ def solve(doc, ref, initial, targets, result, area, protected, limit, frames, co
 
     def measure(batch):
         edits = _numbered(batch, len(nodes))
-        moved = {e["index"] for e in edits if e["kind"] == "text"}
+        moved = multiline.unlocked(doc, edits)
         mask = guard.mask_for(doc.size, guard.text_boxes(doc, targets, moved))
         candidate = guard.patch(doc.data, edits)
         kept = set(range(len(edits)))
@@ -114,6 +136,47 @@ def solve(doc, ref, initial, targets, result, area, protected, limit, frames, co
                 e.setdefault("evidence", {})[engine] = detail
         result["attempts"].append(dict(tested=len(edits), passed=len(kept)))
         return kept, edits, mask, candidate, staged, reports
+
+    def expand(anchor):
+        # Keep v0.4's successful boxes fixed. Every new trial starts from
+        # the original document, never an accumulated copy of a prior trial.
+        suggestions = _advanced(doc,ref,base,targets,False)
+        suggestions = [q for q in suggestions if q["index"] not in locked]
+        if len(anchor)>=limit:
+            return None
+        proposals = appearance.propose(doc,ref,base,targets,anchor,area,protected)
+        moving = {q["index"] for q in suggestions if "match" in q}
+        proposals = [q for q in proposals if q["appearance"]["owner"] not in moving
+                     and (q["attr"]!="stop-color" or q["appearance"]["owner"] not in locked)]
+        suggestions.extend(proposals)
+        result["proposed"] += len(suggestions)
+        result["proposals_by_type"].update(
+            contours=sum("curve" in q for q in suggestions),
+            multiline=sum("layout" in q for q in suggestions),
+            matched=sum("match" in q for q in suggestions),
+            appearance=len(proposals))
+        # Matching multiline placements sometimes agree with a local
+        # estimate. Record the independent line evidence in that case.
+        rows = {(q["index"],q["value"]):q["layout"] for q in suggestions if "layout" in q}
+        for e in anchor:
+            if e["kind"]=="text" and (e["index"],e["value"]) in rows:
+                e["layout"] = rows[e["index"],e["value"]]
+        if not suggestions:
+            return None
+        base_edits = [dict(e,score=1e30) for e in anchor]
+        for _ in range(4):
+            batch = choose(base_edits+suggestions)
+            if len(batch)<=len(anchor):
+                break
+            kept, changes, mask, candidate, staged, reports = measure(batch)
+            if not set(range(len(anchor))) <= kept:
+                raise SVGError("New proposals interfere with earlier repairs.")
+            if len(kept)==len(changes):
+                proof = _proof(doc,changes,initial,ref,staged,candidate,mask,result,reports,contract)
+                return candidate, proof, reports, changes, staged
+            rejected = {(e["index"],e["attr"]) for i,e in enumerate(batch) if i not in kept}
+            suggestions = [q for q in suggestions if (q["index"],q["attr"]) not in rejected]
+        return None
 
     def attempt(extended):
         pool = list(originals)
@@ -158,6 +221,13 @@ def solve(doc, ref, initial, targets, result, area, protected, limit, frames, co
                         return None
                 else:
                     raise SVGError("Could not isolate a stable set of additional repairs.")
+        if extended:
+            try:
+                refined = expand(batch)
+                if refined is not None:
+                    return refined
+            except SVGError as exc:
+                result["expansion_held"] = str(exc)
         if not batch:
             return None
         proof = _proof(doc, edits, initial, ref, staged, candidate, mask, result, reports, contract)

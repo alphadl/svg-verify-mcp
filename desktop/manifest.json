@@ -2,8 +2,8 @@
   "manifest_version": "0.4",
   "name": "svg-verify-mcp",
   "display_name": "SVG Verify MCP",
-  "version": "0.4.0",
-  "description": "Repair missing SVG lines, align live text and check chart values against reference data.",
+  "version": "0.5.0",
+  "description": "Recover SVG curves, reflow native text and match objects with verified local repairs.",
   "author": {
     "name": "SVG Verify MCP contributors"
   },
@@ -53,7 +53,7 @@
     },
     {
       "name": "svg_repair",
-      "description": "Repair missing paths, misplaced labels and colors with optional chart checks."
+      "description": "Restore strokes, align text blocks and match objects using local appearance, edges and SVG roles."
     },
     {
       "name": "svg_deliver",

@@ -97,7 +97,7 @@
 
   function translate() {
     for (const a of all("[data-repair]")) a.search = zh ? "?lang=zh" : "";
-    one("#repair-art").alt = zh ? "每日订单图，关注基线和周四的柱子与数值" : "Daily orders chart. Inspect the baseline and Thursday’s bar and label.";
+    one("#repair-art").alt = zh ? "线路图，关注曲线、两行标签与绿色标记" : "Inspect the curve, two labels and green marker on the route map.";
     one("#companion").search = zh ? "?lang=zh" : "";
     for (const a of all(".verify-series a")) a.search = zh ? "?lang=zh" : "";
     for (const a of all("[data-picker]")) a.href = zh ? "./pick/?lang=zh" : "./pick/";

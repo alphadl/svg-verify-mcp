@@ -128,7 +128,7 @@
       const paired = row.paired?.[id];
       if (paired) {
         const result = {win:t("lower","降低"), tie:t("unchanged","持平"), loss:t("higher","升高")};
-        td.append(node("strong", label + " · v0.3.1 → v0.4 · " + num(paired.baseline) + " → " +
+        td.append(node("strong", label + " · v0.4 → v0.5 · " + num(paired.baseline) + " → " +
           num(paired.candidate) + t(" RGB error · "," RGB 误差 · ") + result[paired.result]));
       }
       const local = num(e.before.abs_error) + " → " + num(e.after?.abs_error);
@@ -158,6 +158,14 @@
         const entry = node("p");
         entry.append(node("code", "#" + edit.index + " · " + edit.kind + " · " + edit.attr + " · " +
           (edit.old ?? "—") + " → " + (edit.attr === "insert" ? JSON.stringify(edit.value) : edit.value) + " · [" + edit.box.join(", ") + "]"));
+        if (edit.match) {
+          const m = edit.match;
+          entry.append(node("small",t(" · SVG role "," · SVG 角色 ") + m.role +
+            t(" · appearance "," · 外观 ") + metric(m.appearance) +
+            t(" · edge agreement "," · 边缘一致性 ") + metric(m.boundary)));
+        }
+        if (edit.layout) entry.append(node("small",t(" · Row "," · 行 ") + edit.layout.line + "/" + edit.layout.lines));
+        if (edit.appearance) entry.append(node("small", t(" · Paint probe support "," · 改色探测支持像素 ") + num(edit.appearance.pixels)));
         if (row.second_edit) {
           entry.append(node("small", t(" · Second edit, Inkscape / librsvg · ", " · 二次编辑，Inkscape / librsvg · ")
             + num(row.second_edit.inkscape[i]) + " / " + num(row.second_edit.librsvg[i]) + " px"));
@@ -186,6 +194,8 @@
               ...(row.reasons || [])].join(" ").toLowerCase().includes(q)));
     if (order === "gain") selected.sort((a,b) =>
       (gain(b.engines?.inkscape) ?? -Infinity) - (gain(a.engines?.inkscape) ?? -Infinity));
+    const net = row => row.paired?.inkscape ? row.paired.inkscape.baseline-row.paired.inkscape.candidate : -Infinity;
+    if (order === "paired") selected.sort((a,b) => net(b)-net(a));
     if (order === "edits") selected.sort((a,b) => (b.edits || 0)-(a.edits || 0));
     byId("count").textContent = selected.length+" / "+rows.length+t(" pairs"," 组");
     byId("table").hidden = !selected.length;
@@ -207,6 +217,12 @@
       const status = node("td");
       status.append(node("span",outcomeName(outcome(row)),"badge "+outcome(row)));
       const {inkscape, librsvg} = row.engines || {};
+      const pairs = Object.values(row.paired || {});
+      if (pairs.length === 2) {
+        const d = pairs[0].result === pairs[1].result ? pairs[0].result : "mixed";
+        const words = {win:t("better","更优"),tie:t("tied","持平"),loss:t("worse","退步"),mixed:t("mixed","不一致")};
+        status.append(node("small", "v0.4 → " + words[d]));
+      }
       const outside = [inkscape?.outside,librsvg?.outside];
       const outsideText = outside.every(Number.isFinite) && outside[0] === outside[1]
         ? num(outside[0])+" px" : outside.every(v => v == null) ? "—" : outside.map(num).join(" / ");
@@ -270,6 +286,7 @@
     options(byId("category"),[["",t("All categories","全部类别")],...categories.map(k=>[k,categoryName(k)])]);
     options(byId("outcome"),[["",t("All outcomes","全部结果")],...outcomes.map(k=>[k,outcomeName(k)])]);
     options(byId("order"),[["original",t("Source order","原始顺序")],
+      ["paired",t("RGB gain vs v0.4 (Inkscape)","相比 v0.4 的 RGB 收益（Inkscape）")],
       ["gain",t("Inkscape reduction %","Inkscape 降幅")],["edits",t("Most edits","修改数从多到少")]]);
     sample();
     display();

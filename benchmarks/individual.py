@@ -18,7 +18,7 @@ from svg_verify.model import parse
 from svg_verify.render import render
 
 ENGINES = ("inkscape", "librsvg")
-FIELDS = ("index", "kind", "id", "attr", "old", "value", "box")
+FIELDS = ("index", "kind", "id", "attr", "old", "value", "box", "match", "appearance", "curve", "layout")
 
 
 def digest(raw):
@@ -30,7 +30,7 @@ def entry(path):
     key = {k: report.get(k) for k in ("candidate_sha256", "source_sha256", "reference_sha256",
                                      "outcome", "status", "followup")}
     key.update(id=path.parent.name, edits=len(report["edits"]),
-               patches=[{k: edit[k] for k in FIELDS} for edit in report["edits"]])
+               patches=[{k: edit[k] for k in FIELDS if k in edit} for edit in report["edits"]])
     return key
 
 
@@ -58,8 +58,9 @@ def exercise(path):
             key = "stroke"
         else:
             assert node.get(key) == change["value"], (name, i)
-            if change["kind"] == "text":
-                assert key == "transform" and (node.text or "").strip(), (name, i)
+            if change["kind"] in ("text","tspan"):
+                assert (node.text or "").strip(), (name,i)
+                assert key in ({"transform"} if change["kind"]=="text" else {"x","y","dy"}), (name,i)
         old = node.get(key)
         assert newval != old and newval != change["old"], (name, i)
         node.set(key, newval)
@@ -104,7 +105,7 @@ def main():
             rows.extend(trials)
     bad = [r for r in rows if any(r[k]["inside"] == 0 or r[k]["outside"] or
             r[k]["batch_count"] != r[k]["inside"] for k in ENGINES)]
-    counts = Counter("layout" if e["kind"] == "text" else e["attribute"] for e in rows)
+    counts = Counter("layout" if e["kind"] in ("text","tspan") else e["attribute"] for e in rows)
     print("files", len(improved), "total", len(rows), "operations", dict(counts), "failed", len(bad), bad[:2])
     for engine in ENGINES:
         print(engine, "inside", sum(r[engine]["inside"] for r in rows),

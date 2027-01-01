@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#114fcf">
-  <meta name="description" content="Inspect a reversible SVG chart repair and compare measured errors for 60 pairs of reference images and generated SVGs.">
+  <meta name="description" content="Inspect reversible repairs to curves, labels and chart objects and compare measured errors for 60 pairs of reference images and generated SVGs.">
   <title>SVG Verify MCP · Reference repair</title>
   <link rel="icon" href="../mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./explorer.css">
@@ -23,7 +23,7 @@
 <main>
   <section class="wrap hero">
     <div>
-      <div class="eyebrow" data-zh="v0.4 · 对照原图修复">v0.4 · Reference repair</div>
+      <div class="eyebrow" data-zh="v0.5 · 对照原图修复">v0.5 · Reference repair</div>
       <h1 data-zh="修复错色和错位。">Two details changed.</h1>
       <p data-zh="对照原图，四月的柱子颜色不对，六月的短横线偏右了。切换视图，检查修复后的两个对象和周围图形。">April’s bar has the wrong color. June’s marker sits too far right. Switch views to inspect both objects and the chart around them.</p>
       <a class="primary" href="#evidence"><span data-zh="查看 60 组实测">Explore all 60 pairs</span> <span aria-hidden="true">↓</span></a>
@@ -66,8 +66,22 @@
       </div>
     </div>
   </section>
+  <section id="map" class="wrap">
+    <div class="eyebrow" data-zh="v0.5 · 首页示例">v0.5 · Homepage example</div>
+    <h2 data-zh="补回曲线，重排两行文字，找回标记">Recover a route and realign its labels</h2>
+    <div class="run-grid">
+      <div><img src="./map.svg" width="640" height="320" alt="Route missing before repair">
+        <b data-zh="修复前 · 两个站点之间缺了一条曲线">Before · A curve is missing between the stops</b></div>
+      <div><img src="./map-fixed.svg" width="640" height="320" alt="Repaired route">
+        <b data-zh="修复后 · 曲线、文字和标记仍能单独编辑">After · The curve, text and marker remain editable</b></div>
+    </div>
+    <p data-zh="从原图连续的笔画拟合三次贝塞尔曲线，调整两行原生文字的横坐标和行距，再把绿色标记左移 41 像素。两个引擎测得全图误差下降 91.9% 和 91.5%。曲线两端和文字边缘仍有差异。">The repair fits a cubic Bézier to visible ink, changes the horizontal origin and spacing of two native text rows, and moves the green marker 41 px left. Page error fell 91.9% and 91.5%. Curve ends and glyph edges still differ.</p>
+    <p class="small" data-zh="这是单独制作的示例。下方 60 组真实样本另行统计。">This authored example is separate from the 60 gallery pairs below.</p>
+    <div class="files"><a download href="./map.svg">map.svg ↓</a><a download href="./map.png">map.png ↓</a><a download href="./map-fixed.svg">map-fixed.svg ↓</a></div>
+    <pre><code>svg-verify repair map.svg --reference map.png --out route-review</code></pre>
+  </section>
   <section id="daily" class="wrap">
-    <div class="eyebrow" data-zh="v0.4 · 首页示例">v0.4 · Homepage example</div>
+    <div class="eyebrow" data-zh="图表 · 外部数据校验">Chart · Supplied values</div>
     <h2 data-zh="补回基线，对齐标签，核对数值">Recover a rule, align a label and verify the data</h2>
     <div class="run-grid">
       <div><img src="./daily.svg" width="640" height="320" alt="Before repair">
@@ -84,8 +98,8 @@
     <h2 data-zh="从原图和生成的 SVG 开始">From image to generated SVG</h2>
     <p data-zh="每组从原图与原始 SVG 开始。按原比例将参考图居中放入 SVG 画布，留白处补白。无法解析和未确认安全改善的样本也保留在结果中。">Each pair starts with the source image and original SVG. The reference is centered on white at its original aspect ratio. Invalid inputs and cases without a verified gain remain in the results.</p>
     <div id="totals"></div>
-    <p data-zh="与 v0.3.1 使用相同输入、渲染器与画布。56 份可比样本中，24 份全图误差降低，31 份持平，图表 02 为保留图例与系列的对应关系而略有上升。另 4 份输入无效。展开任一行查看新旧版本的全图误差。">With the same inputs and renderers as v0.3.1, 24 pages had lower error and 31 tied. Chart 02 scored slightly worse because its legend stayed linked to its bars. Four invalid inputs had no score. Expand any row to compare full-page totals.</p>
-    <a class="link" href="https://github.com/alphadl/svg-verify-mcp/blob/v0.4.0/benchmarks/versus-031.json" data-zh="下载逐份对比记录 ↗">Open the paired results ↗</a>
+    <p data-zh="与 v0.4.0 使用相同原图、SVG、渲染器和画布。56 份可比样本中，33 份全图误差降低，20 份持平，3 份升高。另有 4 份输入无效。展开任意一行查看两版差异。">With the same inputs, renderers and framing as v0.4.0, 33 pages had lower error, 20 tied and 3 had higher error. Four invalid inputs had no score. Expand any row for a side-by-side comparison.</p>
+    <a class="link" href="https://github.com/alphadl/svg-verify-mcp/blob/v0.5.0/benchmarks/versus-040.json" data-zh="下载逐份对比记录 ↗">Open the paired results ↗</a>
     <p class="small" data-zh="12 份图表中有 3 份可自动检查内部关系，未提供外部数据。修复不推断原始数据，不执行 OCR。">Three of twelve chart files exposed enough structure for automatic checks. The gallery supplied no external data contracts. No OCR or inferred data was used.</p>
     <p class="small" data-zh="每份通过的副本都要再试改一次。临时改变颜色或将位移减半，两个渲染器都须在每个修复框内测到变化，框外及受保护文字区域不得有变化。展开文件可以查看逐框证据。">We test another color or halve the translation on a disposable copy. Both renderers must see a change in each repair box and none outside or in protected text. Expand a file for the per-box results.</p>
     <div id="aggregate" hidden>
@@ -96,9 +110,23 @@
       <summary data-zh="如何解读这些数字">How to read these numbers</summary>
       <p data-zh="在 SVG 画布尺寸和白色背景下，比较参考图与渲染图，RGB 平均绝对误差越低越接近参考图。降幅按各自渲染器的 RGB 绝对误差总和计算。两个渲染器各自与原图比较。">RGB mean absolute error (MAE) compares each channel on a white background at the SVG page size. Lower is closer. Reduction uses the sum of absolute RGB errors within each renderer. Each renderer compares its output to the same reference independently.</p>
       <p data-zh="未发布修复的项目用横线表示修复后数据缺失。框外变化记录原始 SVG 与修复副本之间发生变化的区域外像素数。数值改善不能证明文字、尺寸、连线或设计意图正确。这批样本来自公开图库，未运行模型推理。">A dash indicates no measurement, including when a repair was withheld. Outside counts pixels changed by the repair beyond its proposed regions. A lower error cannot confirm correct labels, dimensions, connections or design intent. This gallery replay uses existing outputs without new model inference.</p>
-      <a class="link" href="https://github.com/alphadl/svg-verify-mcp/tree/v0.4.0/benchmarks" data-zh="查看复现方法与原始数据 ↗">Reproduction notes and data ↗</a>
+      <a class="link" href="https://github.com/alphadl/svg-verify-mcp/tree/v0.5.0/benchmarks" data-zh="查看复现方法与原始数据 ↗">Reproduction notes and data ↗</a>
     </details>
-    <p class="small" data-zh="38 份改善中仍有 6 份边缘误差上升，3 份高误差像素增多。图表 03 补回两条竖轴后，全图误差下降超过 11%，仍需复核刻度和数据。">Edge error rose on 6 of 38 improved pairs and high-error pixels increased on 3. Chart 03 recovered two vertical axes and cut page error by over 11%. Inspect ticks and values before use.</p>
+    <p class="small" data-zh="43 份改善的样本里，5 份边缘误差上升，2 份高误差像素增多。Science 04、Science 10 和 CAD 12 的全图误差高于 v0.4。新规则拦下了存在歧义的移动。">Among 43 improved files, 5 had higher edge error and 2 had more high-error pixels. Science 04, Science 10 and CAD 12 scored worse than v0.4 after ambiguous placements were withheld.</p>
+    <details id="controls" open>
+      <summary data-zh="分开看真实样本和人工注入的缺陷">Gallery results and controlled faults</summary>
+      <p data-zh="原始样本中，新增的颜色测量支持了 128 处修改，视觉匹配修复了 20 个对象的位置。没有新增三次曲线或 tspan 重排通过完整验收。以下实验使用人为修改的副本，参照完整 SVG 的渲染结果，不计入 60 份实测。">On the original pairs, paint probes supported 128 edits and visual matching placed 20 objects. No new cubic or tspan repair passed every check. The following tests use altered copies and intact SVG renders as targets. Their results are separate from the 60 pairs.</p>
+      <p data-zh="同一组 28 个受控测试中，v0.4 全部保留原状，v0.5 有 12 个副本改善。两个版本均未获得缺陷位置提示。">Across the same 28 controlled trials, v0.4 withheld all repairs and v0.5 improved 12 copies. Neither version received a location hint.</p>
+      <p data-zh="曲线缺失 · 在 10 份 SVG 中各移除一条曲线路径。3 份部分恢复，其中 2 份包含三次贝塞尔曲线，1 份只补回斜线。其余 7 份保留原状。">Missing paths · We removed one curved path from each of 10 files. Two gained cubic segments and one gained a diagonal. All three were partial repairs. Seven stayed unchanged.</p>
+      <p data-zh="多行错位 · 在 6 张建筑图的 12 个副本中注入 60 处行偏移。8 处精确复原，52 处未改，其他行未发生误改。只有 1 个副本全部复原。">Text alignment · We shifted 60 rows across 12 copies of 6 drawings. Eight offsets were corrected exactly, 52 were left in place and no other rows changed. One copy was fully restored.</p>
+      <p data-zh="对象错位 · 8 份 SVG 中有 6 份通过隔离检查。每份将一个对象平移 32 像素，6 个对象都通过一次反向平移复位。两个引擎分别与各自的原件渲染逐像素一致。">Object placement · Six of eight drawings passed the isolation checks. We moved one object 32 px in each. A single inverse translation on the same object restored every pixel in both renderers in all six trials.</p>
+      <div class="files">
+        <a href="https://github.com/alphadl/svg-verify-mcp/blob/v0.5.0/benchmarks/controls-040.json" data-zh="v0.4 对照 JSON ↗">v0.4 controls JSON ↗</a>
+        <a href="https://github.com/alphadl/svg-verify-mcp/blob/v0.5.0/benchmarks/match-controls.json" data-zh="定位实验 JSON ↗">Object results JSON ↗</a>
+        <a href="https://github.com/alphadl/svg-verify-mcp/blob/v0.5.0/benchmarks/curve-controls.json" data-zh="缺线实验 JSON ↗">Path results JSON ↗</a>
+        <a href="https://github.com/alphadl/svg-verify-mcp/blob/v0.5.0/benchmarks/reflow-controls.json" data-zh="重排实验 JSON ↗">Text results JSON ↗</a>
+      </div>
+    </details>
     <div id="files"></div>
     <div class="filters">
       <label><span data-zh="搜索文件">Find a file</span><input id="search" type="search" placeholder="usvg-charts-02" autocomplete="off"></label>

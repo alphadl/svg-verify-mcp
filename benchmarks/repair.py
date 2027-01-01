@@ -81,10 +81,10 @@ def run_one(job):
         # Keep exact patch details and all per-engine aggregate measurements.
         entry={k:row[k] for k in ("source_sha256","reference_sha256","candidate_sha256","status",
                 "outcome","reasons","size","alignment","engines","export_verified","reversible",
-                "followup","chart","chart_after","fallback_reason","proposals_by_type","object_count","proposed","attempts","reedit_sha256","export_sha256") if k in row}
+                "followup","chart","chart_after","fallback_reason","expansion_held","proposals_by_type","object_count","proposed","attempts","reedit_sha256","export_sha256") if k in row}
         entry.update(id=name,category=svg["category"],edits=len(row["edits"]),
                      hotspots=len(row["regions"]),
-                     patches=[{k:q[k] for k in ("index","kind","id","attr","old","value","box")}
+                     patches=[{k:q[k] for k in ("index","kind","id","attr","old","value","box","match","appearance","layout","curve") if k in q}
                               for q in row["edits"]])
         return entry
 
@@ -108,7 +108,7 @@ def summary(rows):
     return dict(total=len(rows),compared=len(compared),improved=len(improved),
                 outcomes=dict(sorted(Counter(r["outcome"] for r in rows).items())),
                 edits=sum(r["edits"] for r in rows),
-                operations=dict(sorted(Counter("layout" if e.get("kind")=="text" else e["attr"] for r in rows for e in r["patches"]).items())),
+                operations=dict(sorted(Counter("layout" if e.get("kind") in ("text","tspan") else e["attr"] for r in rows for e in r["patches"]).items())),
                 engines={k:stats(k) for k in ("inkscape","librsvg")})
 
 

@@ -119,7 +119,7 @@ def make_server(workspace):
     @app.tool()
     def svg_diagnose(path:str, reference:str, cross:StrictBool=False, align:Literal["strict","contain"]="strict", out:str|None=None,
                      chart:dict|None=None) -> dict:
-        """Locate differences and proposed lines or native label shifts. Optional chart checks original IDs.
+        """Locate residuals, proposed curves, text block shifts and visual object matches. Optional chart checks original IDs.
         Use svg_repair with an explicit box or protected areas for a local attempt."""
         return repair.svg_diagnose(resolve(path),resolve(reference),align=align,cross=cross,out=folder(out),chart=chart)
 
@@ -127,7 +127,7 @@ def make_server(workspace):
     def svg_repair(path:str, reference:str, box:list[StrictInt]|None=None,
                    protect:list[list[StrictInt]]|None=None, limit:StrictInt=24, align:Literal["strict","contain"]="strict", out:str|None=None,
                      chart:dict|None=None) -> dict:
-        """Try reversible geometry, native label, paint and position repairs.
+        """Recover smooth strokes, realign native lines and match misplaced objects using local visual evidence.
         Optional chart contract uses labels {ID: text} or bars {ID: value} with
         zero_y and pixels_per_unit in rendered page pixels. Never guess values.
         Page pixel boxes are left,top,right,bottom, exclusive at right and bottom.

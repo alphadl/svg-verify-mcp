@@ -14,10 +14,10 @@ def build():
     rows = run["rows"]
     if summary(rows) != run["summary"]:
         raise ValueError("Recorded totals do not match the measurements.")
-    paired = json.loads((ROOT / "benchmarks/versus-031.json").read_bytes())
+    paired = json.loads((ROOT / "benchmarks/versus-040.json").read_bytes())
     digest = sha256((ROOT / "benchmarks/repairs.json").read_bytes()).hexdigest()
     if paired["candidate_sha256"] != digest:
-        raise ValueError("Regenerate the v0.3.1 comparison after updating the measurements.")
+        raise ValueError("Regenerate the v0.4.0 comparison after updating the measurements.")
     comparisons = {r["id"]: r["engines"] for r in paired["rows"]}
     gallery = []
     for row, (source, ref) in zip(rows, pairs(), strict=True):
