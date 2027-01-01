@@ -13,7 +13,7 @@ svg-verify setup codex --launcher installed
 
 ## PyPI launchers
 
-The following links, command templates and [Claude Desktop extension](https://github.com/alphadl/svg-verify-mcp/releases/download/v0.1.1/svg-verify-mcp.mcpb) require `svg-verify-mcp==0.1.1` on PyPI. If your index does not yet have it, use the GitHub release above. For Claude Desktop, open the bundle in a client with support for uv extensions. Choose a dedicated folder and copy [bolts.svg](../../examples/bolts.svg) into that folder to try the prompt below.
+The following links, command templates and [Claude Desktop extension](https://github.com/alphadl/svg-verify-mcp/releases/download/v0.1.1/svg-verify-mcp.mcpb) require `svg-verify-mcp==0.1.1` on PyPI. The [release check](https://github.com/alphadl/svg-verify-mcp/actions/runs/53159220537) checks the public package hashes and launches the installed server, uvx and the desktop command. If your index lacks the package, use the GitHub release above. For Claude Desktop, open the bundle in a client with support for uv extensions. Choose a dedicated folder and copy [bolts.svg](../../examples/bolts.svg) into that folder to try the prompt below.
 
 ### Choose one connection
 

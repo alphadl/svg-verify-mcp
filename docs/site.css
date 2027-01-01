@@ -206,4 +206,3 @@ footer strong { color: var(--ink); margin-left: 4px }
   .connect { gap: 8px }
   .connect a { gap: 12px; padding-inline: 13px }
 }
-body[data-pypi="pending"] .published, body[data-pypi="ready"] .pending { display: none }

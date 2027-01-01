@@ -5,6 +5,8 @@
 [Interactive demo](https://liamding.cc/svg-verify-mcp/) · [中文](https://liamding.cc/svg-verify-mcp/?lang=zh) · [100-file benchmark](benchmarks/README.md) · [Install](https://liamding.cc/svg-verify-mcp/#install) · [Generators and ComfyUI](#generated-svg-and-comfyui) · [Mesh Repair MCP](https://github.com/alphadl/mesh-repair-mcp)
 
 [![Release](https://img.shields.io/github/v/release/alphadl/svg-verify-mcp)](https://github.com/alphadl/svg-verify-mcp/releases/latest)
+[![PyPI](https://img.shields.io/pypi/v/svg-verify-mcp?logo=pypi&logoColor=white)](https://pypi.org/project/svg-verify-mcp/)
+[![MCP Registry](https://img.shields.io/badge/MCP_Registry-0.1.1-166a59)](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.alphadl%2Fsvg-verify-mcp/versions/0.1.1)
 [![CI](https://github.com/alphadl/svg-verify-mcp/actions/workflows/test.yml/badge.svg)](https://github.com/alphadl/svg-verify-mcp/actions/workflows/test.yml)
 [![License](https://img.shields.io/badge/license-MIT-137466)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-225588)](pyproject.toml)
@@ -23,14 +25,23 @@ The [source drawing](examples/bolts.svg) uses one definition 21 times. The probe
 
 ## Install
 
-[Connect Cursor or VS Code](https://liamding.cc/svg-verify-mcp/#install) · [Set up Codex or Claude Code](integrations/install/README.md) · [ComfyUI nodes](integrations/comfyui/README.md) · [Examples](https://github.com/alphadl/svg-verify-mcp/releases/download/v0.1.1/svg-verify-examples.zip)
+[Open in Cursor](https://cursor.com/install-mcp?name=svg-verify&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyItLWZyb20iLCJzdmctdmVyaWZ5LW1jcD09MC4xLjEiLCJzdmctdmVyaWZ5LW1jcCJdfQ%3D%3D) · [Open in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522svg-verify%2522%252C%2522type%2522%253A%2522stdio%2522%252C%2522command%2522%253A%2522uvx%2522%252C%2522args%2522%253A%255B%2522--from%2522%252C%2522svg-verify-mcp%253D%253D0.1.1%2522%252C%2522svg-verify-mcp%2522%255D%257D) · [Claude Desktop](https://github.com/alphadl/svg-verify-mcp/releases/download/v0.1.1/svg-verify-mcp.mcpb) · [Install guide](integrations/install/README.md) · [ComfyUI nodes](integrations/comfyui/README.md) · [Examples](https://github.com/alphadl/svg-verify-mcp/releases/download/v0.1.1/svg-verify-examples.zip)
+
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and [Inkscape](https://inkscape.org/release/) first. The editor links open a confirmation prompt. For Codex or Claude Code, run **one** command inside a trusted project. Setup runs an MCP self-test and preserves existing settings.
+
+```sh
+uvx --from svg-verify-mcp==0.1.1 svg-verify setup codex
+uvx --from svg-verify-mcp==0.1.1 svg-verify setup claude
+```
+
+The [public installation test](https://github.com/alphadl/svg-verify-mcp/actions/runs/53159220537/job/164615956711) exercises the installed wheel, uvx and the desktop server command over stdio. The default server starts with a drawing in `~/svg-verify-workspace`. For a different folder, pass `--workspace ./assets` to setup. The Claude Desktop extension asks you to select a folder. [Try a prompt](#use-with-an-agent).
 
 ### Run it locally
 
-Install Python 3.10+, Git and **Inkscape**. Check that `inkscape --version` works in the same terminal. On Ubuntu, `sudo apt install inkscape librsvg2-bin` installs both engines. The CLI uses Inkscape by default. Add `--cross` to also require librsvg.
+Install Python 3.10+ and **Inkscape**. Check that `inkscape --version` works in the same terminal. On Ubuntu, `sudo apt install inkscape librsvg2-bin` installs both engines. The CLI uses Inkscape by default. Add `--cross` to also require librsvg.
 
 ```sh
-python -m pip install "git+https://github.com/alphadl/svg-verify-mcp.git@v0.1.1"
+python -m pip install svg-verify-mcp==0.1.1
 svg-verify doctor
 svg-verify demo --out review
 ```
@@ -160,7 +171,7 @@ else:
 | Allowed-only control accepted | 95 / 95 |
 | Injected outside edit detected by both engines | 95 / 95 |
 
-Four files failed input checks and one had no eligible bounded target. Among the 95 attempted edits, 12 failed and 7 lacked enough visible paint evidence. [Read the method and limitations](benchmarks/README.md).
+The 0.1.1 regression run reproduced the [recorded JSON](benchmarks/results.json) byte for byte. Four files failed input checks and one had no eligible bounded target. Among the 95 attempted edits, 12 failed and 7 lacked enough visible paint evidence. [Read the method and limitations](benchmarks/README.md).
 
 The [pinned inputs](benchmarks/manifest.json) include 60 public examples from Baidu's Unlimited-SVG gallery and 40 files from Observable Plot, Tabler Icons, OpenMoji and flag-icons. The [per-file results](benchmarks/results.json) include every blocked case. The edit targets are selected by a fixed rule. The injected controls are synthetic changes to real documents. These counts do not estimate general model accuracy or performance on arbitrary user edits.
 

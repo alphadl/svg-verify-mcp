@@ -7,7 +7,7 @@ Try a local edit, compare two drawings or check an SVG produced by a model befor
 Install Inkscape and check that `inkscape --version` works in the terminal that launches ComfyUI. Run these commands **with ComfyUI's Python** outside a checkout of the source repository. On a portable Windows install, replace `python` with the path to `python_embeded\python.exe`.
 
 ```sh
-python -m pip install https://github.com/alphadl/svg-verify-mcp/releases/download/v0.1.1/svg_verify_mcp-0.1.1-py3-none-any.whl
+python -m pip install svg-verify-mcp==0.1.1
 python -m svg_verify.comfyui.install --custom-nodes /path/to/ComfyUI/custom_nodes
 ```
 
