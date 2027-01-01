@@ -2,8 +2,8 @@
   "manifest_version": "0.4",
   "name": "svg-verify-mcp",
   "display_name": "SVG Verify MCP",
-  "version": "0.1.1",
-  "description": "Test local SVG edits, detect unintended changes and verify saved Inkscape exports.",
+  "version": "0.2.0",
+  "description": "Find SVG objects, verify local edits, catch clipped text and test a second edit after export.",
   "author": {
     "name": "SVG Verify MCP contributors"
   },
@@ -44,12 +44,16 @@
   },
   "tools": [
     {
+      "name": "svg_edit",
+      "description": "Apply one bounded instruction or check an external SVG, including visibility and a second edit."
+    },
+    {
       "name": "svg_check",
       "description": "Check the local static SVG profile."
     },
     {
       "name": "svg_targets",
-      "description": "List existing drawable IDs and suggested edit boxes."
+      "description": "Discover objects and write a clickable offline preview."
     },
     {
       "name": "svg_test_editability",

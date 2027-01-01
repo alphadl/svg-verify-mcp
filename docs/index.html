@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SVG Verify MCP — Test local edits and reopened exports</title>
-  <meta name="description" content="Test a specific edit on a copy of a static SVG. Catch unintended changes outside a selected region and verify the file after export. Local CLI, Python and MCP tools.">
+  <meta name="description" content="Pick an object or describe one edit. Catch clipped text, unintended changes and lost editability on the reopened SVG. Local CLI, Python and MCP tools.">
   <link rel="icon" href="./mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./site.css">
   <script defer src="./results.js"></script>
+  <script defer src="./proofs.js"></script>
   <script defer src="./site.js"></script>
 </head>
 <body>
@@ -30,12 +31,12 @@
 <main>
   <section id="demo" class="wrap hero">
     <div class="intro">
-      <div class="kicker"><a href="https://github.com/alphadl/svg-verify-mcp/releases/tag/v0.1.1">v0.1.1</a> <span data-zh="静态 SVG 验收">Static SVG verification</span></div>
+      <div class="kicker"><a href="https://github.com/alphadl/svg-verify-mcp/releases/tag/v0.2.0">v0.2.0</a> <span data-zh="静态 SVG 验收">Static SVG verification</span></div>
       <h1><span data-zh="改一颗螺栓，">Edit one bolt.</span><br><em data-zh="验证全部 21 颗。">Verify all 21.</em></h1>
-      <p data-zh="在 SVG 副本上试改。检查目标有没有变、其他区域有没有被误改，再重开 Inkscape 导出的文件复验。">Try an edit on a copy of your SVG. See what changed outside the target, then reopen the Inkscape export and check again.</p>
+      <p data-zh="点选对象，或用一句话改文字、填充和描边。检查有没有误改、文字是否被挡住，再打开导出的 SVG 试改一次。">Pick an object or describe one edit. Check what else moved, catch clipped text, then try a second edit on the saved SVG.</p>
       <div class="actions">
-        <a class="primary" href="#install"><span data-zh="安装与自检">Get started</span><span aria-hidden="true">↓</span></a>
-        <a class="text-link" href="#benchmark"><span data-zh="查看实测结果">See results</span> <span aria-hidden="true">↘</span></a>
+        <a class="primary" data-picker href="./pick/"><span data-zh="试试点选">Try the picker</span><span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="#install"><span data-zh="安装与自检">Get started</span> <span aria-hidden="true">↘</span></a>
       </div>
       <p class="aside" data-zh="命令行、Python、MCP 和 ComfyUI 节点均在本地验收。">Check files locally with the CLI, Python, MCP or ComfyUI.</p>
     </div>
@@ -134,11 +135,55 @@
       </div>
     </div>
   </section>
+  <section id="price-test" class="wrap section start">
+    <div>
+      <div class="eyebrow" data-zh="文字验收 · 两套渲染器">Text checks · two renderers</div>
+      <h2 data-zh="最后一位能改吗？">Can you edit the last digit?</h2>
+      <p data-zh="把 $99 改成 $1,299。三张价签的框外变化都是零。现在把末位 9 试改为 8，再逐个检查字形是否被裁切或遮住。">Change $99 to $1,299. All three labels keep the rest of the page intact. Try changing the last 9 to an 8 on a copy, then check the ink across the whole label.</p>
+      <a class="text-link" data-picker href="./pick/"><span data-zh="从价签原件开始点选">Pick an object on the original</span> ↗</a>
+      <p class="small-note" data-zh="网页展示已记录的实测结果。点选可下载编辑计划，实际验收在本机完成。没有文件上传。">This page shows recorded checks. The picker lets you save a plan. Run verification locally on your own computer.</p>
+    </div>
+    <div class="proof-card">
+      <div class="proof-options" role="group" aria-label="Price">
+        <button data-case="clear" aria-pressed="false" data-zh="完整">Clear</button>
+        <button data-case="clipped" aria-pressed="true" data-zh="末位裁切">Clipped</button>
+        <button data-case="covered" aria-pressed="false" data-zh="中间遮挡">Covered</button>
+      </div>
+      <img width="400" height="136" id="proof-image" alt="Inkscape" src="./pick/price.svg">
+      <div aria-live="polite">
+        <strong id="proof-status"></strong>
+        <p id="proof-readout"></p>
+      </div>
+    </div>
+  </section>
   <section id="benchmark" class="band">
     <div class="wrap section">
-      <div class="eyebrow" data-zh="真实文件测试">Benchmark</div>
+      <div class="eyebrow" data-zh="v0.2 · 从原件开始">v0.2 · From original files</div>
       <div class="row-title">
-        <h2 data-zh="100 份真实 SVG，三项检查">100 real SVGs. Three checks.</h2>
+        <h2 data-zh="100 份原件，95 个固定目标">100 originals. 95 fixed targets.</h2>
+        <a class="text-link" href="https://github.com/alphadl/svg-verify-mcp/blob/main/benchmarks/originals.json"><span data-zh="逐项查看 v0.2 证据">Inspect the v0.2 evidence</span> ↗</a>
+      </div>
+      <div class="metrics">
+        <article>
+          <h3 data-zh="原件发现对象">Object discovery</h3><p class="count">96<small> / 100</small></p>
+          <p data-zh="发现 8,173 个候选对象。4 份文件存在重复 ID 或缺失引用。">8,173 candidates. Four files contained duplicate IDs or an unresolved reference.</p>
+        </article>
+        <article>
+          <h3 data-zh="沿用原验收框">Original regions</h3><p class="count">75<small> / 95</small></p>
+          <p data-zh="全部 95 个目标都重新定位成功。13 项未通过，7 项需复核。">All 95 targets were located again. 13 failed, 7 needed review.</p>
+        </article>
+        <article>
+          <h3 data-zh="系统推断验收框">Inferred regions</h3><p class="count">73<small> / 95</small></p>
+          <p data-zh="使用同一批目标和指令，自动推断范围。13 项未通过，9 项需复核。">Same targets and requests, with automatic bounds. 13 failed, 9 needed review.</p>
+        </article>
+      </div>
+      <p class="replay-note" data-zh="原件导出复验有 91 份通过。编辑指令使用发现的对象 ID，执行文字或改色任务。每次通过都要求两套渲染器分别确认可见性、框外零变化、导出和再次编辑。该测试未衡量自由语言理解。">91 original exports passed. Edit instructions used the discovered IDs for text or paint changes. A pass requires visible evidence, zero outside changes, a reopened export and a second edit in both engines. This run does not measure free-form language understanding.</p>
+      <p class="replay-note" data-zh="另取全部 27 个文字任务，仅指定待替换的原文和新值。中英文各跑一次，每种语言均有 19 项通过、4 项未通过、4 项需复核。通过的任务均命中原定目标。">In a separate replay of the same 27 text tasks, we supplied only the original and replacement strings. In each language, 19 passed, 4 failed and 4 needed review. Every pass matched the intended target.</p>
+      <p class="replay-note"><a class="text-link" href="https://github.com/alphadl/svg-verify-mcp/blob/main/benchmarks/labels.json" data-zh="查看中英文逐项证据 ↗">Inspect English and Chinese results ↗</a></p>
+      <details class="legacy">
+      <summary data-zh="对照历史数据 · v0.1">Compare with v0.1</summary>
+      <div class="row-title">
+        <h2 data-zh="v0.1 历史实测">v0.1 results</h2>
         <a class="text-link" href="https://github.com/alphadl/svg-verify-mcp/blob/main/benchmarks/results.json"><span data-zh="查看逐项结果">Per-file results</span> <span aria-hidden="true">↗</span></a>
       </div>
       <div class="metrics">
@@ -166,6 +211,7 @@
         <p data-zh="网页顶部的法兰盘是独立制作的交互示例。页面仅演示两种改色方式，显示本地实测的 480 × 360 像素数据。">The interactive plate above is a separate example. It illustrates two edits with measurements from a local 480 × 360 render.</p>
         <a class="text-link" href="https://github.com/alphadl/svg-verify-mcp/blob/main/benchmarks/manifest.json"><span data-zh="样本清单">Source manifest</span> <span aria-hidden="true">↗</span></a>
       </details>
+      </details>
     </div>
   </section>
   <section id="install" class="wrap section start">
@@ -174,37 +220,42 @@
       <h2 data-zh="连接你的编辑器">Connect your editor</h2>
       <p data-zh="先安装 uv 和 Inkscape，确保编辑器能找到 uvx 和 inkscape。选择一个客户端，查看启动命令后确认安装。">Install uv and Inkscape so your editor can find uvx and inkscape. Choose a client and review the command before accepting.</p>
       <div class="connect">
-        <a href="https://cursor.com/install-mcp?name=svg-verify&amp;config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyItLWZyb20iLCJzdmctdmVyaWZ5LW1jcD09MC4xLjEiLCJzdmctdmVyaWZ5LW1jcCJdfQ%3D%3D">Cursor <span aria-hidden="true">↗</span></a>
-        <a href="https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522svg-verify%2522%252C%2522type%2522%253A%2522stdio%2522%252C%2522command%2522%253A%2522uvx%2522%252C%2522args%2522%253A%255B%2522--from%2522%252C%2522svg-verify-mcp%253D%253D0.1.1%2522%252C%2522svg-verify-mcp%2522%255D%257D">VS Code <span aria-hidden="true">↗</span></a>
+        <a href="https://cursor.com/install-mcp?name=svg-verify&amp;config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyItLWZyb20iLCJzdmctdmVyaWZ5LW1jcD09MC4yLjAiLCJzdmctdmVyaWZ5LW1jcCJdfQ%3D%3D">Cursor <span aria-hidden="true">↗</span></a>
+        <a href="https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522svg-verify%2522%252C%2522type%2522%253A%2522stdio%2522%252C%2522command%2522%253A%2522uvx%2522%252C%2522args%2522%253A%255B%2522--from%2522%252C%2522svg-verify-mcp%253D%253D0.2.0%2522%252C%2522svg-verify-mcp%2522%255D%257D">VS Code <span aria-hidden="true">↗</span></a>
       </div>
-      <a class="desktop-download text-link" href="https://github.com/alphadl/svg-verify-mcp/releases/download/v0.1.1/svg-verify-mcp.mcpb"><span data-zh="下载 Claude Desktop 扩展">Download for Claude Desktop</span> · .mcpb ↓</a>
+      <a class="desktop-download text-link" href="https://github.com/alphadl/svg-verify-mcp/releases/download/v0.2.0/svg-verify-mcp.mcpb"><span data-zh="下载 Claude Desktop 扩展">Download for Claude Desktop</span> · .mcpb ↓</a>
       <p class="scope" data-zh="默认工作区为 ~/svg-verify-workspace，首次启动会放入 bolts.svg 示例。Claude Desktop 扩展使用你指定的文件夹。">The default server creates ~/svg-verify-workspace with a sample bolts.svg. The Claude Desktop extension uses a folder you select.</p>
       <a class="text-link" href="https://github.com/alphadl/svg-verify-mcp/tree/main/integrations/install"><span data-zh="安装指南与测试提示词">Setup guide and first prompt</span> <span aria-hidden="true">↗</span></a>
       <div class="prereqs">
         <a href="https://inkscape.org/release/">Inkscape ↗</a>
         <a href="https://docs.astral.sh/uv/getting-started/installation/">uv ↗</a>
-        <a href="https://pypi.org/project/svg-verify-mcp/0.1.1/">PyPI ↗</a>
-        <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.alphadl%2Fsvg-verify-mcp/versions/0.1.1">MCP Registry ↗</a>
+        <a href="https://pypi.org/project/svg-verify-mcp/0.2.0/">PyPI ↗</a>
+        <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.alphadl%2Fsvg-verify-mcp/versions/0.2.0">MCP Registry ↗</a>
       </div>
     </div>
     <div class="commands">
       <section class="command">
           <div><b data-zh="Python 3.10+ · 安装并自检">Python 3.10+ · install and test</b><button type="button" data-zh="复制">Copy</button></div>
-          <pre><code>python -m pip install svg-verify-mcp==0.1.1
+          <pre><code>python -m pip install svg-verify-mcp==0.2.0
 svg-verify doctor
 svg-verify demo --out review</code></pre>
         </section>
-      <p class="reports" data-zh="自检会启动五个 MCP 工具并试改一颗螺栓。示例需使用新目录。对比 review/shared/report.html 和 review/isolated/report.html 查看差异。">Doctor checks all five MCP tools are available and tries one edit. Use a fresh output folder. Compare review/shared/report.html with review/isolated/report.html.</p>
+      <p class="reports" data-zh="自检会启动六个 MCP 工具并试改一颗螺栓。示例需使用新目录。对比 review/shared/report.html 和 review/isolated/report.html 查看差异。">Doctor checks all six MCP tools are available and tries one edit. Use a fresh output folder. Compare review/shared/report.html with review/isolated/report.html.</p>
+      <section class="command">
+        <div><b><a href="./pick/price.svg" download="price.svg" data-zh="先下载 price.svg ↓">Download price.svg first ↓</a></b><button type="button" data-zh="复制">Copy</button></div>
+        <pre><code data-zh="svg-verify edit price.svg '把价格从 $99 改成 $1,299' --out price-review">svg-verify edit price.svg 'Replace "$99" with "$1,299"' --out price-review</code></pre>
+      </section>
+      <p class="reports" data-zh="仅通过时写出 candidate.svg。目标有歧义请点选。加上 --cross 可用 librsvg 复核，须先安装 rsvg-convert。">Only a passing edit writes candidate.svg. Use the picker if the target is ambiguous. Add --cross for a second check with librsvg after installing rsvg-convert.</p>
       <details>
         <summary data-zh="一条命令配置 Codex 或 Claude Code">Set up Codex or Claude Code</summary>
         <p data-zh="在受信任的项目目录中选择一条命令运行。已有配置文件会保留，按提示手动合并即可。">Run one command in a trusted project folder. Setup leaves existing files intact and prints an entry you can merge.</p>
         <section class="command">
           <div><b>Codex</b><button type="button" data-zh="复制">Copy</button></div>
-          <pre><code>uvx --from svg-verify-mcp==0.1.1 svg-verify setup codex</code></pre>
+          <pre><code>uvx --from svg-verify-mcp==0.2.0 svg-verify setup codex</code></pre>
         </section>
         <section class="command">
           <div><b>Claude Code</b><button type="button" data-zh="复制">Copy</button></div>
-          <pre><code>uvx --from svg-verify-mcp==0.1.1 svg-verify setup claude</code></pre>
+          <pre><code>uvx --from svg-verify-mcp==0.2.0 svg-verify setup claude</code></pre>
         </section>
       </details>
       <details>
@@ -213,6 +264,7 @@ svg-verify demo --out review</code></pre>
           <div><b data-zh="将 file.svg 替换为文件路径">Replace file.svg with a local path</b><button type="button" data-zh="复制">Copy</button></div>
           <pre><code>svg-verify check file.svg
 svg-verify targets file.svg
+svg-verify pick file.svg --out picker --serve
 svg-verify export file.svg --out export-review</code></pre>
         </section>
       </details>
@@ -269,7 +321,7 @@ svg-verify export file.svg --out export-review</code></pre>
           <p data-zh="使用 ComfyUI 的 Python 安装本项目，再替换下方命令中的路径。重启后拖入 probe-demo.json，即可在 CPU 上试改一颗螺栓。">Install the package with ComfyUI’s Python, then adjust the path in the command. Restart and drop probe-demo.json onto the canvas to try one edit on CPU.</p>
           <div class="workflow-links">
             <a class="text-link" href="https://github.com/alphadl/svg-verify-mcp/tree/main/integrations/comfyui"><span data-zh="节点与工作流">Node guide</span> ↗</a>
-            <a class="text-link" href="https://github.com/alphadl/svg-verify-mcp/releases/download/v0.1.1/ComfyUI-SVGVerify.zip"><span data-zh="下载节点包">Node pack</span> · .zip ↓</a>
+            <a class="text-link" href="https://github.com/alphadl/svg-verify-mcp/releases/download/v0.2.0/ComfyUI-SVGVerify.zip"><span data-zh="下载节点包">Node pack</span> · .zip ↓</a>
           </div>
         </div>
         <section class="command">

@@ -5,6 +5,8 @@ from typing import Literal
 from mcp.server.fastmcp import FastMCP
 from . import core, targets
 from .installer import workspace_dir
+from .picker import svg_pick
+from .workflow import svg_edit as edit_file, load_plan
 
 
 def make_server(workspace):
@@ -47,9 +49,26 @@ def make_server(workspace):
         return core.svg_check(resolve(path))
 
     @app.tool()
-    def svg_targets(path:str, limit:int=100, offset:int=0) -> dict:
-        """Find existing IDs and suggested page-pixel boxes. Confirm the box before editing."""
-        return targets.svg_targets(resolve(path),limit,offset)
+    def svg_targets(path:str, limit:int=100, offset:int=0, cross:bool=False,
+                    out:str|None=None, lang:Literal["en","zh"]="en") -> dict:
+        """Discover visible candidates, including anonymous IDs tied to this file.
+        With out, save a local clickable index.html for all objects instead of a list.
+        Bounding boxes are hints. Confirm the object before editing."""
+        if out is not None:
+            return svg_pick(resolve(path),folder(out),cross=cross,lang=lang)
+        return targets.svg_targets(resolve(path),limit,offset,cross=cross)
+
+    @app.tool()
+    def svg_edit(path:str, request:str|None=None, plan:str|None=None, after:str|None=None,
+                 box:list[int]|None=None, cross:bool=False, out:str|None=None) -> dict:
+        """Start here for one local edit. Give request OR picker plan JSON path.
+        Examples: Replace "$99" with "$1,299" or Set fill of #title to #0055cc.
+        把价格从 $99 改成 $1,299. Optional after checks an external candidate.
+        Resolves targets, verifies visible changes, re-edits and reopens a copy.
+        Use out to save a report and only a ready candidate. If ambiguous ask the
+        user to choose. Never widen an explicit region without user approval."""
+        return edit_file(resolve(path),request,plan=load_plan(resolve(plan)) if plan is not None else None,
+                         after=resolve(after) if after is not None else None,box=box,cross=cross,out=folder(out))
 
     @app.tool()
     def svg_test_editability(path:str, target:str, op:Literal["text","fill","stroke"],
@@ -64,7 +83,8 @@ def make_server(workspace):
     @app.tool()
     def svg_verify_edit(before:str, after:str, box:list[int], expect:str|None=None,
                         cross:bool=False, out:str|None=None) -> dict:
-        """Require a visible change inside the pixel box and none outside.
+        """Locality only. Use svg_edit with after to verify requested content and re-editability.
+        Require a visible change inside the pixel box and none outside.
         Set expect to an approved SVG to check appearance and native text.
         Optional out creates a new report folder."""
         return core.svg_verify_edit(resolve(before),resolve(after),box,

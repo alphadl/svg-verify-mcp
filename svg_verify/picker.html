@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src @@CONNECT@@; base-uri 'none'; form-action 'none'">
+<title>Object picker · SVG Verify MCP</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#f4f6f4;font:15px/1.5 system-ui,sans-serif;color:#15303a;--teal:#07685b;--line:#d3dddb}main{max-width:1340px;margin:auto;padding:18px 3vw 28px}
+header,.row,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #b5c7c6;margin-bottom:20px;padding-bottom:13px}
+strong{font-weight:750}h1,h2,p{margin:0}h1{font-size:clamp(24px,3vw,36px);line-height:1.2;letter-spacing:-.03em;margin-bottom:8px}h2{font-size:18px}
+small,.hint{font-size:13px;color:#4a666c;overflow-wrap:anywhere}header small{letter-spacing:.055em}
+.layout{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,335px);gap:18px;align-items:start}
+.panel{padding:16px;background:white;border:1px solid var(--line);border-radius:16px;min-width:0}
+.viewer{position:relative;padding:16px 0;overflow:auto;background:radial-gradient(#ccd9d9 .8px,transparent .9px) 0 0/12px 12px,#ecf0ef;border-radius:12px;max-height:68vh;margin:12px 0}
+#canvas{position:relative;margin:auto;cursor:crosshair;touch-action:manipulation}#image{width:100%;display:block;user-select:none}
+.mark{position:absolute;pointer-events:none;outline:2px solid #0067ff;background:#0067ff18;box-shadow:0 0 0 1px white inset}#hover{outline:2px dashed #bc4e06;background:#ffae2730}#approved{outline:2px dashed #00685b;background:#00ae8320}
+button,select,input{font:inherit;border:1px solid #a7bfbd;background:white;color:inherit;border-radius:8px;padding:8px 10px;min-width:0;max-width:100%}button{cursor:pointer;font-weight:650;min-height:40px}button:hover{background:#e5f6f0}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #00867c;outline-offset:2px}
+#run{background:var(--teal);color:white;width:100%;margin-top:12px;padding:12px}button:disabled{opacity:.55;cursor:default}label{display:block;font-size:13px;font-weight:630;margin:10px 0 4px}
+input,select{width:100%}#list{position:relative;height:135px;overflow:auto;margin:8px 0 15px;border:1px solid var(--line);border-radius:9px}
+#list button{display:block;text-align:left;border-radius:0;border:0;border-bottom:1px solid var(--line);width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;min-height:34px}#list [aria-pressed=true]{background:#ddf4ed;color:#005747}#list button:focus-visible{outline-offset:-3px}
+#title{font-family:monospace;overflow-wrap:anywhere;font-size:15px;color:var(--teal)}#approval{margin-top:12px}input[type=checkbox]{width:16px;height:16px;vertical-align:middle}#result{margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere;color:#813914}#result[data-status=ready]{color:#006359}#box[aria-invalid=true]{border-color:#b73208}#result a{color:#006359;display:block}code{display:block;background:#102936;color:#f5ffff;margin-top:10px;border-radius:7px;font-size:12px;padding:10px;overflow-wrap:anywhere}
+.bar{margin-bottom:4px}.row button{padding:6px 12px}#clip{border-top:1px solid var(--line);padding-top:14px;margin-top:12px}#idinfo{margin:10px 0}#mode{padding:4px 10px;background:#d9efe9;border-radius:20px;color:#075649;font-size:13px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.panel{padding:12px}#list{height:110px}.viewer{max-height:55vh}main{padding:13px}.layout{gap:10px;margin-top:14px}header{margin-bottom:14px}}
+</style></head>
+<body><main>
+<header><strong>SVG Verify MCP　<span id="mode"></span></strong><button id="lang">中文</button></header>
+<h1 data-zh="点选一个对象">Pick an object</h1>
+<p id="intro"></p>
+<div class="layout"><section class="panel">
+<div class="bar"><strong id="count"></strong><div class="row"><button id="less" aria-label="Zoom out">−</button><button id="fit">100%</button><button id="more" aria-label="Zoom in">+</button></div></div>
+<div class="viewer"><div id="canvas"><img id="image" alt="Inkscape PNG" draggable="false" src="data:image/png;base64,@@IMAGE@@"><div class="mark" id="approved" hidden></div><div class="mark" id="selected" hidden></div><div class="mark" id="hover" hidden></div></div></div>
+<div class="row"><span id="hit" class="hint" aria-live="polite"></span><button id="next" disabled data-zh="切换重叠对象">Next overlap</button></div>
+<p class="hint" id="idinfo"></p>
+<p class="hint" data-zh="点选依据是对象的外接框，可能包含被覆盖的图形。蓝框标记对象，绿色虚线框表示手动授权区域。请确认选中的对象与可改范围。" >Picking uses bounds, including potentially obscured shapes. Blue marks the target. Green dashes mark the manual region. Confirm both before applying.</p>
+</section>
+<aside class="panel">
+<h2 data-zh="对象与修改">Objects &amp; edit</h2>
+<label for="search" data-zh="搜索文字、ID、类型或颜色">Find text, ID, shape or paint</label><input type="search" id="search">
+<div id="list"></div>
+<div class="row" id="paging" hidden><button id="prevPage" data-zh="上一页">Previous</button><small id="pages"></small><button id="nextPage" data-zh="下一页">Next</button></div>
+<div id="title" role="status"></div>
+<label for="op" data-zh="操作">Action</label><select id="op"><option value="text" data-zh="替换文字">Replace text</option><option value="fill" data-zh="填充色">Fill</option><option value="stroke" data-zh="描边色">Stroke</option></select>
+<div id="source" hidden><label for="old" data-zh="引用实例的原始颜色">Original instance paint</label><select id="old"></select></div>
+<label for="value" data-zh="新文字或六位十六进制颜色">New text or #rrggbb</label><input id="value" maxlength="4096">
+<label for="region" data-zh="编辑范围">Allowed region</label>
+<select id="region"><option value="auto" data-zh="按原件与计划修改估算">Infer from object and requested edit</option><option value="fixed" data-zh="手动指定像素范围">Manual pixel bounds</option></select>
+<input id="box" aria-label="Left, top, right, bottom" aria-describedby="bounds" hidden>
+<p class="hint" id="bounds" hidden></p>
+<label id="approval"><input type="checkbox" id="confirm"> <span data-zh="我确认选中的对象、修改内容和区域策略">I confirm the object, change and region policy</span></label>
+<button id="run" disabled></button><div id="result" aria-live="polite"></div>
+<div id="clip"><a id="sample" href="./price.svg" download="price.svg" hidden data-zh="下载原件 price.svg">Download original price.svg</a><p id="how" class="hint"></p><code id="cmd"></code></div>
+</aside></div></main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const d=JSON.parse($("data").textContent),[W,H]=d.size, rows=d.targets;
+let zh=(new URLSearchParams(location.search).get("lang")||d.lang)==="zh", zoom=1, selected=null, hits=[], turn=0, busy=false, revision=0, pageIndex=0;
+const tr=(a,b)=>zh?b:a;
+const words=Array.from(document.querySelectorAll("[data-zh]"), n=>[n,n.textContent]);
+const area=t=>(t.box[2]-t.box[0])*(t.box[3]-t.box[1]);
+function mark(id,box){
+ const n=$(id);n.hidden=!box;if(!box)return;
+ const [l,t,r,b]=box;
+ Object.assign(n.style,{left:l/W*100+"%",top:t/H*100+"%",width:(r-l)/W*100+"%",height:(b-t)/H*100+"%"});
+}
+const kinds={text:"文字",tspan:"文字段",line:"直线",circle:"圆形",ellipse:"椭圆",rect:"矩形",path:"路径",polygon:"多边形",polyline:"折线",use:"引用实例"};
+function title(t){
+ const kind=zh&&kinds[t.kind]?kinds[t.kind]+" ("+t.kind+")":t.kind;
+ const paints=t.paint_options?Object.values(t.paint_options).flat():[t.fill,t.stroke];
+ return [kind,t.text,t.id,t.reference,...new Set(paints)].filter(Boolean).join(" · ");
+}
+const pageSize=100;
+function show(reveal=false){
+ const filter=$("search").value.trim().toLowerCase(),list=$("list");list.replaceChildren();mark("hover",null);
+ let matches=filter?rows.filter(t=>title(t).toLowerCase().includes(filter)):rows;
+ if(reveal&&selected){
+  if(!matches.includes(selected)){$("search").value="";matches=rows}
+  pageIndex=Math.floor(matches.indexOf(selected)/pageSize);
+ }
+ const pages=Math.ceil(matches.length/pageSize);
+ pageIndex=Math.max(0,Math.min(pageIndex,pages-1));
+ $("paging").hidden=pages<2;
+ $("prevPage").disabled=pageIndex===0;$("nextPage").disabled=pageIndex+1>=pages;
+ $("pages").textContent=(pageIndex+1)+" / "+pages;
+ for(const t of matches.slice(pageIndex*pageSize,(pageIndex+1)*pageSize)){
+  const btn=document.createElement("button");btn.textContent=btn.title=title(t);btn.setAttribute("aria-pressed",t===selected);
+  btn.onmouseenter=btn.onfocus=()=>mark("hover",t===selected?null:t.box);
+  btn.onmouseleave=btn.onblur=()=>mark("hover",null);
+  btn.onclick=()=>{hits=[t];turn=0;select(t);list.querySelector('[aria-pressed=true]')?.focus({preventScroll:true})};
+  list.append(btn);
+ }
+ if(!matches.length)list.textContent=tr("No matching objects.","没有匹配的对象。");
+ const active=list.querySelector('[aria-pressed=true]');
+ // Scroll just the list. scrollIntoView would also move the mobile canvas out of sight.
+ list.scrollTop=active?active.offsetTop-(list.clientHeight-active.offsetHeight)/2:0;
+ $("count").textContent=tr(rows.length+" objects · "+matches.length+" matched",rows.length+" 个对象 · 匹配 "+matches.length+" 个");
+}
+$("prevPage").onclick=()=>{pageIndex--;show()};
+$("nextPage").onclick=()=>{pageIndex++;show()};
+function sourcePrompt(){
+ return $("old").disabled?tr("No unique editable paint","无可单独修改的颜色"):tr("Choose a paint","选择原始颜色");
+}
+function chooseAction(){
+ const t=selected,op=$("op").value;
+ $("source").hidden=t?.kind!=="use";
+ $("old").replaceChildren();
+ const colors=t?.paint_options?.[op]||[];
+ $("old").disabled=!colors.length;
+ if(colors.length!==1)$("old").append(new Option(sourcePrompt(),""));
+ for(const c of colors)$("old").append(new Option(c,c));
+ $("value").value=op==="text"?(t?.text||""):"#0568ff";
+}
+function info(){
+ $("title").textContent=selected?"#"+selected.id:tr("Select on the image or in the list","请在图片或列表中选择");
+ $("hit").textContent=hits.length?tr("Object ","对象 ")+(turn+1)+" / "+hits.length:tr("Tap overlapping objects again to cycle.","重复点按即可切换重叠对象。");
+ $("next").disabled=hits.length<2;
+ $("idinfo").textContent=selected?title(selected)+" · ["+selected.box.join(", ")+"]":W+" × "+H+" px";
+}
+function select(t){
+ selected=t;mark("selected",t?.box);mark("hover",null);
+ for(const opt of $("op").options){
+  opt.disabled=opt.value==="text"?!t?.text:t?.kind==="use"&&!t.paint_options[opt.value].length;
+ }
+ const useStroke=t?.fill==="none"||$("op").options[1].disabled;
+ $("op").value=t?.text?"text":useStroke?"stroke":"fill";
+ $("box").value=t?.box.join(",")||""; $("region").value="auto";chooseAction();info();show(true);reset();
+}
+function under(e){
+ const r=$("image").getBoundingClientRect(),x=W*(e.clientX-r.left)/r.width,y=H*(e.clientY-r.top)/r.height;
+ return rows.filter(t=>x>=t.box[0]&&y>=t.box[1]&&x<t.box[2]&&y<t.box[3]).sort((a,b)=>area(a)-area(b)||b.index-a.index);
+}
+$("canvas").onclick=e=>{const a=under(e);turn=a.length&&a.length===hits.length&&a.every((t,i)=>hits[i]===t)?(turn+1)%a.length:0;hits=a;select(hits[turn]||null)};
+$("canvas").onpointermove=e=>{if(e.pointerType==="mouse")mark("hover",under(e)[0]?.box)};
+$("canvas").onpointerleave=()=>mark("hover",null);
+$("next").onclick=()=>{turn=(turn+1)%hits.length;select(hits[turn])};
+function scale(z){
+ const canvas=$("canvas"),viewer=canvas.parentElement;
+ zoom=Math.min(8,Math.max(1,z));
+ const fit=Math.min(viewer.clientWidth,(parseFloat(getComputedStyle(viewer).maxHeight)-32)*W/H);
+ canvas.style.width=Math.max(1,fit*zoom)+"px";
+ const [l,t,r,b]=selected?.box||[0,0,W,H];
+ viewer.scrollLeft=canvas.clientWidth*(l+r)/(2*W)-viewer.clientWidth/2;
+ viewer.scrollTop=canvas.clientHeight*(t+b)/(2*H)+16-viewer.clientHeight/2;
+ $("fit").textContent=Math.round(100*zoom)+"%";$("less").disabled=zoom===1;$("more").disabled=zoom===8;
+}
+window.addEventListener("resize",()=>scale(zoom));
+$("more").onclick=()=>scale(zoom*1.5);$("less").onclick=()=>scale(zoom/1.5);$("fit").onclick=()=>scale(1);
+function region(){
+ if($("region").value==="auto")return null;
+ const a=$("box").value.split(",").map(v=>/^\d+$/.test(v.trim())?Number(v):NaN);
+ if(a.length!==4||!a.every(Number.isInteger)||a[0]<0||a[1]<0||a[2]>W||a[3]>H||a[0]>=a[2]||a[1]>=a[3])return false;
+ return a;
+}
+function enable(){
+ $("run").textContent=busy?tr("Verifying…","正在验收…"):d.live?tr("Edit & verify a copy","修改并验收副本"):tr("Download edit plan","下载编辑计划");
+ const ok=$("op").value==="text"?$("value").value.trim()&&$("value").value!==selected?.text:/^#[0-9a-f]{6}$/i.test($("value").value);
+ $("run").disabled=busy||!selected||!ok||!$("confirm").checked||region()===false||(!$("source").hidden&&!$("old").value);
+}
+function reset(){
+ revision++;
+ $("confirm").checked=false;$("result").replaceChildren();delete $("result").dataset.status;
+ $("box").hidden=$("bounds").hidden=$("region").value==="auto";
+ $("box").setAttribute("aria-invalid",region()===false);
+ mark("approved",region());enable();
+}
+$("op").onchange=()=>{chooseAction();reset()};
+for(const key of ["old","value","box","region"])$(key).oninput=reset;
+$("search").oninput=()=>{pageIndex=0;show()};$("confirm").onchange=enable;
+function language(){
+ document.documentElement.lang=zh?"zh-CN":"en";$("lang").textContent=tr("中文","English");
+ for(const [el,en] of words)el.textContent=tr(en,el.dataset.zh);
+ $("mode").textContent=d.sample?tr("Sample","示例"):d.live?tr("Local session","本地会话"):tr("Offline","离线");
+ $("intro").textContent=d.sample?tr("Try the bundled price card. Download the plan to check it locally.","在示例价签上点选。下载计划后，可在本地完成验收。"):
+ tr("Choose a label or shape. Keep the original. Review a copy.","选择文字或图形。保留原件，验收副本。");
+ document.title=tr("Object picker","对象点选")+" · SVG Verify MCP";
+ $("less").setAttribute("aria-label",tr("Zoom out","缩小"));$("more").setAttribute("aria-label",tr("Zoom in","放大"));$("fit").title=tr("Fit to view","适应窗口");
+ $("box").setAttribute("aria-label",tr("Left, top, right, bottom","左、上、右、下"));
+ $("bounds").textContent=tr("Left, top, right, bottom · pixels within ","左、上、右、下，以英文逗号分隔，像素范围 ")+W+" × "+H;
+ const first=$("old").options[0];if(first&&first.value==="")first.text=sourcePrompt();
+ $("sample").hidden=!d.sample;$("cmd").hidden=d.live;$("cmd").textContent="svg-verify apply "+(d.sample?"price":"input")+".svg edit-plan.json --out review --cross";
+ $("how").textContent=d.live?tr("Verified copies are saved in a new folder beside this picker. Stop with Ctrl+C.","通过验收的副本保存在点选页旁的新目录。按 Ctrl+C 停止。"):d.sample?tr("Use price.svg and the downloaded plan in a new review folder.","请使用 price.svg 和下载的计划，在新的目录中验收。"):tr("Run locally with the exact original. Use a new folder for each run. Replace input.svg with your file name.","在本地用同一份原件执行。每次用新的目录。将 input.svg 换成你的文件名。");
+ const report=$("result").querySelector("a");if(report)report.textContent=tr("Open report ↗","打开报告 ↗");
+ show();info();enable();
+}
+$("lang").onclick=()=>{zh=!zh;language()};
+$("run").onclick=async()=>{
+ if($("run").disabled)return;
+ const plan={schema:"svg-verify/1",source_sha256:d.source_sha256,target:selected.id,op:$("op").value,value:$("value").value,from_color:$("source").hidden?null:$("old").value,box:region()};
+ const result=$("result");
+ if(!d.live){
+  const link=document.createElement("a");link.download="edit-plan.json";link.href=URL.createObjectURL(new Blob([JSON.stringify(plan,null,2)],{type:"application/json"}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+  result.textContent=tr("Plan only. Run the command below to verify.","计划已生成，执行下方命令才会开始验收。");return;
+ }
+ // A response belongs to the exact approved selection, even if the user
+ // changes the form and then returns to the same object during verification.
+ const ticket=revision;
+ busy=true;enable();result.replaceChildren();delete result.dataset.status;
+ try{
+  const r=await fetch("edit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(plan)});
+  if(r.status===409){if(ticket===revision)result.textContent=tr("A check is running in another tab. Try again shortly.","其他页面正在验收，请稍后重试。");return}
+  if(!r.ok)throw Error();
+  const out=await r.json();
+  if(ticket!==revision)return;
+  result.dataset.status=out.status;
+  result.textContent=[out.status,out.folder+"/"+(out.candidate||"report.html"),...out.reasons].join("\n");
+  const a=document.createElement("a");a.href=out.folder+"/report.html";a.target="_blank";a.rel="noopener";a.textContent=tr("Open report ↗","打开报告 ↗");result.append(a);
+ }catch{if(ticket===revision)result.textContent=tr("Check your local session and try again.","请检查本地会话并重试。")}
+ finally{busy=false;if(ticket===revision)$("confirm").checked=false;enable()}
+};
+language();scale(1);
+</script></body></html>

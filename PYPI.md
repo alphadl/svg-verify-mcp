@@ -2,29 +2,37 @@
 
 <!-- mcp-name: io.github.alphadl/svg-verify-mcp -->
 
-Try an edit on a local SVG, check for unwanted changes and reopen the Inkscape export. Includes an offline report, CLI, Python API, five MCP tools, a static-file adapter for Unlimited-SVG and Qwen-SVG, and optional ComfyUI nodes.
+Select a real object, edit a copy and verify the saved SVG locally. Version 0.2.0 includes an English and Chinese picker, a CLI, Python, six MCP tools and five optional ComfyUI nodes.
 
-[Interactive demo](https://liamding.cc/svg-verify-mcp/) · [中文](https://liamding.cc/svg-verify-mcp/?lang=zh) · [Install guide](https://github.com/alphadl/svg-verify-mcp/blob/main/integrations/install/README.md) · [Source](https://github.com/alphadl/svg-verify-mcp)
+[Try the picker](https://liamding.cc/svg-verify-mcp/pick/) · [中文](https://liamding.cc/svg-verify-mcp/?lang=zh) · [Install guide](https://github.com/alphadl/svg-verify-mcp/blob/v0.2.0/integrations/install/README.md) · [Source](https://github.com/alphadl/svg-verify-mcp)
 
-## Try the local demo
+## Change the price on a copy
 
-Use Python 3.10+ and install Inkscape on PATH. The optional second renderer uses librsvg. On Ubuntu, install `inkscape` and `librsvg2-bin` with your system package manager.
+Install Python 3.10+ and put Inkscape on PATH. For two renderers, install librsvg too and add `--cross`. On Ubuntu the packages are `inkscape` and `librsvg2-bin`.
 
 ```sh
-python -m pip install svg-verify-mcp==0.1.1
+python -m pip install svg-verify-mcp==0.2.0
 svg-verify doctor
-svg-verify demo --out review
+curl -fL https://liamding.cc/svg-verify-mcp/pick/price.svg -o price.svg
+svg-verify edit price.svg 'Replace "$99" with "$1,299"' --out review
+svg-verify edit price.svg '把价格从 $99 改成 $1,299' --out review-zh
 ```
 
-Compare `review/shared/report.html` and `review/isolated/report.html`. The first edit changes every bolt. The second duplicates a paint definition and updates only the top bolt. Each report directory must be new.
+If your package mirror is still updating, install the [release wheel](https://github.com/alphadl/svg-verify-mcp/releases/download/v0.2.0/svg_verify_mcp-0.2.0-py3-none-any.whl).
 
-## MCP with uv
+Open `review/report.html`. A ready edit saves `candidate.svg` after checking the value, the changed region, visible text ink or paint, export and a second edit on the reopened target. Use a new output folder each time. For an external proposal, add `--after supplier.svg` to `edit`.
+
+## Pick a target
 
 ```sh
-uvx --from svg-verify-mcp==0.1.1 svg-verify setup codex
+svg-verify pick price.svg --out picker --serve
 ```
 
-Run from a project directory. Replace `codex` with `claude`, `cursor` or `vscode`. Existing configuration files stay unchanged. Start the server directly with `uvx svg-verify-mcp@0.1.1`. By default the server creates a dedicated `~/svg-verify-workspace` with a sample. Use `--workspace` to select an existing SVG folder.
+Open the printed loopback URL, select the price and verify a replacement. Stop with Ctrl+C. For offline selection omit `--serve`, open `picker/index.html` and download the edit plan. Run `svg-verify apply price.svg edit-plan.json --out plan-review` on the exact original.
+
+## Connect a client
+
+Run `svg-verify setup codex --launcher installed` in a trusted project directory. Substitute `claude`, `cursor` or `vscode` as needed. Existing configurations stay intact. The default server creates `~/svg-verify-workspace` with a sample. Use `--workspace` for an existing dedicated folder. Start with `svg_edit` for a single request or `svg_targets` for discovery.
 
 ## Check generated files
 

@@ -54,7 +54,38 @@
     one("#explanation").textContent = message;
   }
 
+  let priceCase = "clipped";
+  function showPrice(key) {
+    priceCase = key;
+    const proof = window.SVG_PROOFS?.[key];
+    if (!proof) return;
+    for (const button of all("[data-case]")) {
+      button.setAttribute("aria-pressed", String(key === button.dataset.case));
+    }
+    const labels = {
+      clear: ["Passed · The last digit changes", "通过 · 末位可再次修改"],
+      clipped: ["Blocked · The last digit is invisible", "已拦截 · 末位被裁切"],
+      covered: ["Blocked · The middle is obscured", "已拦截 · 中间数字被遮住"]
+    };
+    const status = one("#proof-status");
+    status.textContent = labels[key][Number(zh)];
+    status.classList.toggle("ok", proof.status === "ready");
+    const preview = one("#proof-image");
+    preview.src = proof.preview;
+    preview.alt = "Inkscape · " + status.textContent;
+    const stats = proof.engines.inkscape;
+    const missing = stats.visibility.missing_pixels;
+    one("#proof-readout").textContent = zh
+      ? `Inkscape 实测缺失 ${missing} 个文字像素。二次编辑使框内 ${stats.reedit_inside} 个像素发生变化。librsvg 复核结论相同。`
+      : `Inkscape found ${missing} missing ink pixels. The second edit changed ${stats.reedit_inside} pixels inside the box. Both engines agree on the verdict.`;
+  }
+  for (const button of all("[data-case]")) {
+    button.addEventListener("click", () => showPrice(button.dataset.case));
+  }
+
   function translate() {
+    for (const a of all("[data-picker]")) a.href = zh ? "./pick/?lang=zh" : "./pick/";
+    showPrice(priceCase);
     document.documentElement.lang = zh ? "zh-CN" : "en";
     document.title = zh ? "SVG Verify MCP — 局部编辑与导出复验" :
       "SVG Verify MCP — Test local edits and reopened exports";

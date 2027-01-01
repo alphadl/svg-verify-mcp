@@ -210,8 +210,18 @@ def edit(doc, target, op, value, from_color=None):
         if node.tag == SVG+"use":
             source = doc.ids[reference(node)[1:]]
             clone = copy.deepcopy(source)
-            if any("id" in e.attrib for e in clone.iterdescendants()):
-                raise SVGError("Nested IDs require an explicit edit.")
+            # Inkscape adds IDs to every shape in a saved symbol. A subsequent
+            # edit can clone these shapes if their labels are not dependencies.
+            # Never drop the source labels or guess how to rewrite nested links.
+            nested = {e.get("id") for e in clone.iterdescendants() if "id" in e.attrib}
+            if nested:
+                for el in doc.root.iter():
+                    if (el.tag == SVG+"style" or (reference(el) or "")[1:] in nested
+                            or any(m[1][1:] in nested for v in el.attrib.values()
+                                   for m in URL.finditer(v))):
+                        raise SVGError("Nested IDs with styles or references require an explicit edit.")
+                for el in clone.iterdescendants():
+                    el.attrib.pop("id", None)
             i = 1
             while (new_id := f"svg-verify-{i}") in doc.ids:
                 i += 1

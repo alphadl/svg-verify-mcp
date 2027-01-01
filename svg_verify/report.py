@@ -20,6 +20,8 @@ _VERDICTS = {
 }
 _OPERATIONS = {
     "probe": "Editability probe",
+    "edit": "Checked edit",
+    "handoff": "External edit acceptance",
     "verify": "Edit verification",
     "export": "Export verification",
 }
@@ -87,6 +89,14 @@ def _engine(name: str, values: dict) -> str:
         ("changed", "Changed"), ("inside", "Inside"), ("outside", "Outside"),
         ("bbox", "Changed bounds"),
     ))
+    if "reedit_inside" in values:
+        stats += _field("Edit 2 inside", values["reedit_inside"])
+        stats += _field("Edit 2 outside", values.get("reedit_outside"))
+        stats += _field("Export drift", values.get("export_drift"))
+        stats += _field("Edit 2 export drift", values.get("reedit_export_drift"))
+    if "visibility" in values:
+        stats += _field("Text ink", values["visibility"]["ink_pixels"])
+        stats += _field("Missing ink", values["visibility"]["missing_pixels"])
     return f'<div class="result"><h3>{_text(name)}</h3><dl>{stats}</dl></div>'
 
 
@@ -131,6 +141,22 @@ def write_report(out: Path, result: dict, images: dict[str, Image.Image],
     scope = _text(result.get("scope") or "See report.json for the checks performed.")
     facts = _field("Saved export", export) + _field("Approved box", result.get("box"))
     facts += _field("Candidate file", "candidate.svg" if saved is not None else "None")
+    if "selected" in result:
+        operation = "External edit acceptance" if "submitted_sha256" in result else "Checked edit"
+        facts += _field("Selected object", result["selected"])
+        facts += _field("Requested " + result["requested_operation"], result["requested_value"])
+        facts += _field("Region", result["region_source"])
+    if saved is not None and status != "ready":
+        advice = "Diagnostic candidate only. Do not deliver this file. " + advice
+    checklist = ""
+    if result.get("checks"):
+        fields = "".join(_field(label, result["checks"].get(key, "not_tested").replace("_", " "))
+                         for key, label in (("requested_content", "Requested change"),
+                                            ("locality", "Other areas"), ("visibility", "Visibility"),
+                                            ("reedit", "Second edit"), ("export", "Reopened export")))
+        checklist = f"""<section><h2>Acceptance checks</h2><dl>{fields}</dl>
+<p class="hint">The second edit runs on a temporary copy of the saved SVG. Missing ink counts
+text pixels with alpha at least 128 that did not contribute visibly. These checks do not read the words.</p></section>"""
     reasons = "".join(f"<li>{_text(r)}</li>" for r in result.get("reasons", []))
     findings = f"<section><h2>Findings</h2><ul>{reasons}</ul></section>" if reasons else ""
     engines = "".join(_engine(k, v) for k, v in result.get("engines", {}).items())
@@ -156,7 +182,7 @@ to inspect small details at the measured resolution. In edit diffs, green marks 
 <header><b>SVG VERIFY MCP</b><a href="report.json">Full result JSON</a></header>
 <section class="verdict {status}"><small>{operation}</small><h1>{title}</h1>
 <p>{scope}</p><p><b>Next step</b> · {advice}</p><dl>{facts}</dl></section>
-{findings}{pixels}{views}
+{findings}{checklist}{views}{pixels}
 <footer>This verdict covers only the stated checks and tested renderers.
 It cannot establish design intent or guarantee editability in other software.
 Review the JSON for exact settings and any checks that were skipped.</footer>

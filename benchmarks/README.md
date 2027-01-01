@@ -1,4 +1,51 @@
-# SVG Verify MCP · 100-file run
+# SVG Verify MCP v0.2 · Original files
+
+[100 originals](manifest.json) · [Per-file evidence](originals.json) · [Paired text evidence](labels.json) · [Selection and licensing](SOURCES.md)
+
+For each file we verified the original SHA-256 before and after the run, tested an unedited export and measured objects with Inkscape. Anonymous objects get temporary IDs on a working copy only after source validation. The page must render identically after adding the IDs. The input remains untouched.
+
+| Check | Passed | Failed | Review |
+|---|---:|---:|---:|
+| Original export | 91 / 100 | 9 | 0 |
+| Edit with the original region | 75 / 95 | 13 | 7 |
+| Edit with an inferred region | 73 / 95 | 13 | 9 |
+
+Discovery located **8,173 candidates across 96 originals**, including **95 of 95** frozen targets. The other four inputs failed static checks. Both edit runs used the same targets and instructions. They differ only in how the allowed region is set.
+
+We also replayed all **27 native text tasks** once in English and once in Chinese without an ID or a box. Each language produced **19 ready**, 4 failed and 4 for review. No passing result targeted a different object. These are paired literal replacements on the same 27 tasks.
+
+| Source | Files | Candidates | Exports ready | Frozen tasks | Fixed ready | Inferred ready |
+|---|---:|---:|---:|---:|---:|---:|
+| Unlimited-SVG gallery | 60 | 6,337 | 51 | 56 | 38 | 37 |
+| Observable Plot | 12 | 1,619 | 12 | 12 | 11 | 10 |
+| Tabler Icons | 10 | 39 | 10 | 10 | 10 | 10 |
+| OpenMoji | 10 | 118 | 10 | 10 | 9 | 9 |
+| flag-icons | 8 | 60 | 8 | 7 | 7 | 7 |
+| **Total** | **100** | **8,173** | **91** | **95** | **75** | **73** |
+
+### What the replay measures
+
+- The v0.1 selection used tree traversal indices. We map each frozen index back to its discovered object and send an instruction with its ID through the normal editor on the raw original. The editor must discover the target again. No IDs are manually added to inputs. These 95 tasks measure execution with known targets. They do not measure unaided intent inference. Three duplicate-ID inputs and one missing reference remain blocked. The Canadian flag is discoverable but had no frozen task.
+- The fixed and inferred runs use the same replacement as before, either `7` or `#0969da`. The fixed run reuses the original allowed box. Inferred bounds start with the source and, for text, the layout of the requested value. The observed difference never determines the box. We did not retry with new targets or expand boxes to fit observed changes.
+- Both Inkscape 1.4 and librsvg 2.60.0 must see a local change, zero outside changes, visible ink or paint evidence, a stable export and a successful second edit on the saved bytes. Each engine compares its own renders. We verified the saved file hash and that no candidate was written for a rejected or undecided edit. A diagnostic hash in a failed row can refer to a temporary internal export.
+- In the fixed run the one previously passing task now blocked is `usvg-architecture-10`. Both renderers found two solid ink pixels without visible contribution. This is a conservative signal, insufficient to conclude a character was unreadable. With inferred bounds, `usvg-charts-12` changes 31 pixels outside the region during the second edit. The proposed region overlaps another label in `plot-autoconnectedscatterplot` and `usvg-cad-02`, so the latter two require review.
+- The additional text-only test uses the source string to build `Replace "…" with "7"` and `把“…”改成“7”` with no object ID or box. The historical target is used to source the literal and score the outcome. Each request starts again on the raw original. Results are paired across languages. This is a controlled grammar test, with no human prompts or model inference.
+- The 95 paired controls described below belong to v0.1. The new clipping, partial occlusion, hidden overlay and follow-up controls live in [the regression tests](../tests/test_proof.py).
+
+### Reproduce v0.2
+
+Use the exact renderer and font environment when comparing pixel counts. Results may differ with other versions and fallback fonts. Install the package and both renderers, then use fresh output paths.
+
+```sh
+python benchmarks/fetch.py --out ../corpus
+python benchmarks/fetch.py --out ../corpus --check
+python -m benchmarks.originals ../corpus --jobs 4 --output ../originals.json
+python -m benchmarks.labels ../corpus --jobs 2 --output ../labels.json
+```
+
+## Historical v0.1 benchmark
+
+Use [the v0.1 source](https://github.com/alphadl/svg-verify-mcp/tree/v0.1.0) for the historical procedure below. Later verification rules have changed.
 
 [Manifest with pinned sources](manifest.json) · [Per-file results](results.json) · [Selection and licensing notes](SOURCES.md)
 

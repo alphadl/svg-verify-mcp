@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "svg-verify-mcp"
-version = "0.1.1"
-description = "Probe SVG edits, catch unintended changes, and verify Inkscape exports locally."
+version = "0.2.0"
+description = "Find SVG objects, verify local edits, catch clipped text and test a second edit after export."
 readme = "PYPI.md"
 license = "MIT"
 requires-python = ">=3.10"
@@ -28,5 +28,5 @@ packages = ["svg_verify", "svg_verify.comfyui"]
 package-dir = {"svg_verify.comfyui" = "integrations/comfyui"}
 
 [tool.setuptools.package-data]
-svg_verify = ["bolts.svg"]
+svg_verify = ["bolts.svg", "picker.html"]
 "svg_verify.comfyui" = ["*.json", "requirements.txt", "README.md"]

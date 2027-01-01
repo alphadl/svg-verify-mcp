@@ -22,6 +22,7 @@ BOX = [3, 3, 21, 21]
 PROBE = dict(path="in.svg", target="left", op="fill", value="#f02953", box=BOX)
 VERIFY = dict(before="in.svg", after="edited.svg", box=BOX)
 REQUIRED = {
+    "svg_edit": {"path"},
     "svg_check": {"path"},
     "svg_targets": {"path"},
     "svg_test_editability": {"path", "target", "op", "value", "box"},
@@ -77,7 +78,7 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
     async def test_schema_and_check(self):
         async with connected(self.workspace) as client:
             tools = (await client.list_tools()).tools
-            self.assertEqual(len(tools), 5)
+            self.assertEqual(len(tools), 6)
             self.assertEqual({tool.name for tool in tools}, set(REQUIRED))
             for tool in tools:
                 schema = tool.inputSchema
@@ -132,12 +133,33 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(exported["engines"]["inkscape"]["changed"], 0)
             self.assertEqual((folder / "candidate.svg").read_bytes(), candidate)
 
+    @unittest.skipUnless(shutil.which("inkscape"), "requires Inkscape")
+    async def test_checked_edit_and_picker(self):
+        async with connected(self.workspace) as client:
+            found = await self.call(client, "svg_targets", path="in.svg", out="ui", lang="zh")
+            self.assertEqual(found["picker"], "index.html")
+            self.assertTrue((self.workspace/"ui"/"index.html").is_file())
+            plan = dict(schema="svg-verify/1", source_sha256=hashlib.sha256(SOURCE).hexdigest(),
+                        op="fill", value="#f02953", target="left")
+            (self.workspace/"plan.json").write_text(json.dumps(plan))
+            result = await self.call(client, "svg_edit", path="in.svg", plan="plan.json",
+                                     after="edited.svg", out="external")
+            self.assertEqual(result["status"], "ready", result)
+            self.assertTrue((self.workspace/"external"/"candidate.svg").is_file())
+            rejected = await self.call(client, "svg_edit", path="in.svg",
+                                       request="Set fill of #left to #f02953", after="both.svg", out="bad")
+            self.assertEqual(rejected["status"], "failed")
+            self.assertFalse((self.workspace/"bad"/"candidate.svg").exists())
+
     async def test_workspace_and_output_guards(self):
         existing = self.workspace / "old"
         existing.mkdir()
         marker = existing / "report.json"
         marker.write_bytes(b"keep")
         cases = [
+            ("svg_targets", {"path":"in.svg", "out":"../escaped"}),
+            ("svg_edit", {"path":"in.svg", "plan":"../plan.json"}),
+            ("svg_edit", {"path":"in.svg", "request":"Turn the rectangle blue", "after":"../outside.svg"}),
             ("svg_check", {"path": "../outside.svg"}),
             ("svg_check", {"path": str(self.root / "outside.svg")}),
             ("svg_check", {"path": str(self.workspace / "in.svg")}),

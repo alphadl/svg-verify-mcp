@@ -1,0 +1,2728 @@
+{
+  "summary": {
+    "en": {
+      "outcomes": {
+        "failed": 4,
+        "needs_review": 4,
+        "ready": 19
+      },
+      "wrong_ready": 0
+    },
+    "zh": {
+      "outcomes": {
+        "failed": 4,
+        "needs_review": 4,
+        "ready": 19
+      },
+      "wrong_ready": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "usvg-nature-03",
+      "sha256": "90f7a302f9d4251d8567c6a632aad380ca804d0987b6d1463d00458d6e3a6e6d",
+      "task_index": 297,
+      "expected": "sv-90f7a302f9d4-297",
+      "en": {
+        "status": "ready",
+        "reasons": [],
+        "export_verified": true,
+        "box": [
+          697,
+          1138,
+          800,
+          1163
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "ready",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "903a9068a25b5915d10e1e51feddb82faefc4e60ea55088ef571a71466ca5c4e",
+        "reedit_sha256": "66e15ca7d50b8e88d1e8a6b355b3afd6acb66880e80863720c1936242017c14e",
+        "engines": {
+          "inkscape": {
+            "inside": 810,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 134,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 42,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 804,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 131,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 42,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-90f7a302f9d4-297",
+        "alternatives": 0,
+        "instruction_sha256": "d7c8e6e3d18319edc2fdacefccb601bca74a0ef67481b924c7ad3a19f5793b9a"
+      },
+      "zh": {
+        "status": "ready",
+        "reasons": [],
+        "export_verified": true,
+        "box": [
+          697,
+          1138,
+          800,
+          1163
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "ready",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "903a9068a25b5915d10e1e51feddb82faefc4e60ea55088ef571a71466ca5c4e",
+        "reedit_sha256": "66e15ca7d50b8e88d1e8a6b355b3afd6acb66880e80863720c1936242017c14e",
+        "engines": {
+          "inkscape": {
+            "inside": 810,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 134,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 42,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 804,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 131,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 42,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-90f7a302f9d4-297",
+        "alternatives": 0,
+        "instruction_sha256": "7d6e11fc350548c6fe0be140705f36a74511b3c69b8fa6d9e90608523367334a"
+      }
+    },
+    {
+      "id": "usvg-scenes-03",
+      "sha256": "48c78db9c5dc07d61a5372069814e60754c36b4d4a5df118d53523e6bdd09ff2",
+      "task_index": 207,
+      "expected": "sv-48c78db9c5dc-207",
+      "en": {
+        "status": "ready",
+        "reasons": [],
+        "export_verified": true,
+        "box": [
+          477,
+          794,
+          533,
+          822
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "ready",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "a7e9cff351e45d02863c6b9c8dfcbefe8980c87532856b0a2850bd42a7a13f6a",
+        "reedit_sha256": "6869f48afb90619b497c846875a202ba4ad4c669a3952e0b650c2ef7a64fb9a5",
+        "engines": {
+          "inkscape": {
+            "inside": 913,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 322,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 158,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 913,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 322,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 161,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-48c78db9c5dc-207",
+        "alternatives": 0,
+        "instruction_sha256": "95bde469324c24a268d6ae4bcaab36cc921e5982f24c8109d6fab019e893deec"
+      },
+      "zh": {
+        "status": "ready",
+        "reasons": [],
+        "export_verified": true,
+        "box": [
+          477,
+          794,
+          533,
+          822
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "ready",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "a7e9cff351e45d02863c6b9c8dfcbefe8980c87532856b0a2850bd42a7a13f6a",
+        "reedit_sha256": "6869f48afb90619b497c846875a202ba4ad4c669a3952e0b650c2ef7a64fb9a5",
+        "engines": {
+          "inkscape": {
+            "inside": 913,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 322,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 158,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 913,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 322,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 161,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-48c78db9c5dc-207",
+        "alternatives": 0,
+        "instruction_sha256": "21147170310af1feef567b708c4d7132631d41130d23cae50bc927edcdfab48c"
+      }
+    },
+    {
+      "id": "usvg-science-01",
+      "sha256": "bc30482e1b12056d9eb73b4f017f145625220c62eec28d2002d5e4a9e0eeb79b",
+      "task_index": 73,
+      "expected": "sv-bc30482e1b12-73",
+      "en": {
+        "status": "ready",
+        "reasons": [],
+        "export_verified": true,
+        "box": [
+          395,
+          286,
+          411,
+          304
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "ready",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "ce6f7c646d95fcf6863c05b4d727d8d500818e1e2e62b8816329dfc8e4f0e43a",
+        "reedit_sha256": "ac4b5e0ee3eed975a7b4ecbd51c2010addc2336fc1fbc6374943ff306ab278f7",
+        "engines": {
+          "inkscape": {
+            "inside": 133,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 133,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 33,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 133,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 133,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 33,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-bc30482e1b12-73",
+        "alternatives": 0,
+        "instruction_sha256": "af7b4332c13b1459d6378d955706b0316cd214df371d73aeb3518d07cc9a5fd8"
+      },
+      "zh": {
+        "status": "ready",
+        "reasons": [],
+        "export_verified": true,
+        "box": [
+          395,
+          286,
+          411,
+          304
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "ready",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "ce6f7c646d95fcf6863c05b4d727d8d500818e1e2e62b8816329dfc8e4f0e43a",
+        "reedit_sha256": "ac4b5e0ee3eed975a7b4ecbd51c2010addc2336fc1fbc6374943ff306ab278f7",
+        "engines": {
+          "inkscape": {
+            "inside": 133,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 133,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 33,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 133,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 133,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 33,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-bc30482e1b12-73",
+        "alternatives": 0,
+        "instruction_sha256": "8ac6574a0dfed01e41be84197d5fe6211993d3ec73863648f4e4f7f613b862a5"
+      }
+    },
+    {
+      "id": "usvg-science-03",
+      "sha256": "9db724379d969707e479da91b0ae8376c07f3b98054240409271568015d2598a",
+      "task_index": 175,
+      "expected": "sv-9db724379d96-175",
+      "en": {
+        "status": "ready",
+        "reasons": [],
+        "export_verified": true,
+        "box": [
+          284,
+          53,
+          311,
+          86
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "ready",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "5cc2d39035fbd10c689cfb7bd30f90673d3d93489af25266f02fb6d88bf8da7c",
+        "reedit_sha256": "0a9bf59c97545d95fb3c628a61ffdabaf989a85284a57e94101466c99c045c45",
+        "engines": {
+          "inkscape": {
+            "inside": 455,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 452,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 162,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 435,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 450,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 162,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-9db724379d96-175",
+        "alternatives": 0,
+        "instruction_sha256": "9a5905ccd9271e90b937ceaed4f946811411ea9de260b0fe82764576efc7edf5"
+      },
+      "zh": {
+        "status": "ready",
+        "reasons": [],
+        "export_verified": true,
+        "box": [
+          284,
+          53,
+          311,
+          86
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "ready",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "5cc2d39035fbd10c689cfb7bd30f90673d3d93489af25266f02fb6d88bf8da7c",
+        "reedit_sha256": "0a9bf59c97545d95fb3c628a61ffdabaf989a85284a57e94101466c99c045c45",
+        "engines": {
+          "inkscape": {
+            "inside": 455,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 452,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 162,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 435,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 450,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 162,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-9db724379d96-175",
+        "alternatives": 0,
+        "instruction_sha256": "8badc850948e799b5a18e41e818174897aa532403beb4e94e991e4d4670aae97"
+      }
+    },
+    {
+      "id": "usvg-science-09",
+      "sha256": "c84a0c07751d3da2316828ae4680e252751dfbc89482cdbfa82c8eb2cf958098",
+      "task_index": 35,
+      "expected": "sv-c84a0c07751d-35",
+      "en": {
+        "status": "ready",
+        "reasons": [],
+        "export_verified": true,
+        "box": [
+          72,
+          225,
+          95,
+          252
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "ready",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "85dbc6b9d9cfd46c969cadc219527b1aa0ceaa4d0cfb3798c6d5f7ea3cfae2d8",
+        "reedit_sha256": "ba9567302e80ed63b9e9a98a5cdb4c223b4c17592a452d16ddd38bb947b9664a",
+        "engines": {
+          "inkscape": {
+            "inside": 321,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 312,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 111,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 321,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 312,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 112,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-c84a0c07751d-35",
+        "alternatives": 0,
+        "instruction_sha256": "ec9fa3840167720a3dfc2e5aab5cb6e828e539dbca46abc6c9f200099e932de2"
+      },
+      "zh": {
+        "status": "ready",
+        "reasons": [],
+        "export_verified": true,
+        "box": [
+          72,
+          225,
+          95,
+          252
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "ready",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "85dbc6b9d9cfd46c969cadc219527b1aa0ceaa4d0cfb3798c6d5f7ea3cfae2d8",
+        "reedit_sha256": "ba9567302e80ed63b9e9a98a5cdb4c223b4c17592a452d16ddd38bb947b9664a",
+        "engines": {
+          "inkscape": {
+            "inside": 321,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 312,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 111,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 321,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 312,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 112,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-c84a0c07751d-35",
+        "alternatives": 0,
+        "instruction_sha256": "e86abe7d82e30cc5b751c8f4e39bc34ba7876894dc1003ce9c0a5fcd54531788"
+      }
+    },
+    {
+      "id": "usvg-science-11",
+      "sha256": "31de136ad214fb2389ae038c43803af992954a68d140005624ac4ef07f214469",
+      "task_index": 66,
+      "expected": "sv-31de136ad214-66",
+      "en": {
+        "status": "ready",
+        "reasons": [],
+        "export_verified": true,
+        "box": [
+          256,
+          237,
+          339,
+          251
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "ready",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "d5bd73f7f68eaf2985598b46460cd6148cd9954a7747ceb951b575dcf9ee4c6f",
+        "reedit_sha256": "fb1eeed9f09e46605de527118b9dd19d435f6dcc7a32231128c598f132a05fe9",
+        "engines": {
+          "inkscape": {
+            "inside": 611,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 89,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 35,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 611,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 89,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 35,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-31de136ad214-66",
+        "alternatives": 0,
+        "instruction_sha256": "44fba250e3036dda6c0d84a5f40a9ef59bdefae076d6745b07d72f4b689878a8"
+      },
+      "zh": {
+        "status": "ready",
+        "reasons": [],
+        "export_verified": true,
+        "box": [
+          256,
+          237,
+          339,
+          251
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "ready",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "d5bd73f7f68eaf2985598b46460cd6148cd9954a7747ceb951b575dcf9ee4c6f",
+        "reedit_sha256": "fb1eeed9f09e46605de527118b9dd19d435f6dcc7a32231128c598f132a05fe9",
+        "engines": {
+          "inkscape": {
+            "inside": 611,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 89,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 35,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 611,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 89,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 35,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-31de136ad214-66",
+        "alternatives": 0,
+        "instruction_sha256": "2069889260063ed64aa2955abbd15f70fc2138963cd57946c9f963033a6c1fe5"
+      }
+    },
+    {
+      "id": "usvg-architecture-02",
+      "sha256": "de59b330c1d93486811db5dd29546b27fe702e8ad583e74dfbcb27bb9aa9da2d",
+      "task_index": 174,
+      "expected": "sv-de59b330c1d9-174",
+      "en": {
+        "status": "ready",
+        "reasons": [],
+        "export_verified": true,
+        "box": [
+          714,
+          43,
+          929,
+          61
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "ready",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "2f2b9648c9605c75a24a89f84af7d0628dd28dff4d42e775f69d6f1194a66070",
+        "reedit_sha256": "831e826da425d2b62c06c3fb8732bacef87ee80802dc9f1f8d4300b2f6e7db81",
+        "engines": {
+          "inkscape": {
+            "inside": 1429,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 85,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 22,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 1433,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 85,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 22,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-de59b330c1d9-174",
+        "alternatives": 0,
+        "instruction_sha256": "cc536dcc7446b5dbc4645ad35bd1fc1a7b2facdff82cdd53f42ae488567cdf70"
+      },
+      "zh": {
+        "status": "ready",
+        "reasons": [],
+        "export_verified": true,
+        "box": [
+          714,
+          43,
+          929,
+          61
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "ready",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "2f2b9648c9605c75a24a89f84af7d0628dd28dff4d42e775f69d6f1194a66070",
+        "reedit_sha256": "831e826da425d2b62c06c3fb8732bacef87ee80802dc9f1f8d4300b2f6e7db81",
+        "engines": {
+          "inkscape": {
+            "inside": 1429,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 85,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 22,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 1433,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 85,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 22,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-de59b330c1d9-174",
+        "alternatives": 0,
+        "instruction_sha256": "a5c8699175918b375935bb0dbceac9fe221d8bed6ffe64450d113d3f44d7f027"
+      }
+    },
+    {
+      "id": "usvg-architecture-04",
+      "sha256": "9ac636ca937a09381f552f94b288b3ef75b10e40dae9592a99a65d6a4d378054",
+      "task_index": 85,
+      "expected": "sv-9ac636ca937a-85",
+      "en": {
+        "status": "ready",
+        "reasons": [],
+        "export_verified": true,
+        "box": [
+          612,
+          173,
+          721,
+          187
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "ready",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "97d9b57c99fdfb5f18e082c1e02886fe8f7bb9d151abc0e31dcee780805bc568",
+        "reedit_sha256": "735212c6966c87636690a59a2cb3f657482fa0c02bc13d8052721547d094efb9",
+        "engines": {
+          "inkscape": {
+            "inside": 620,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 60,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 13,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 621,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 60,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 13,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-9ac636ca937a-85",
+        "alternatives": 0,
+        "instruction_sha256": "ce5793a070f1cc71f7b915801f6bc082a063bb0f992141ed0f9fae9a286a6cb8"
+      },
+      "zh": {
+        "status": "ready",
+        "reasons": [],
+        "export_verified": true,
+        "box": [
+          612,
+          173,
+          721,
+          187
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "ready",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "97d9b57c99fdfb5f18e082c1e02886fe8f7bb9d151abc0e31dcee780805bc568",
+        "reedit_sha256": "735212c6966c87636690a59a2cb3f657482fa0c02bc13d8052721547d094efb9",
+        "engines": {
+          "inkscape": {
+            "inside": 620,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 60,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 13,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 621,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 60,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 13,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-9ac636ca937a-85",
+        "alternatives": 0,
+        "instruction_sha256": "83db02fe2eb7a31c76b10fe9b5cc28b99f4961d9f5aa75e8106d18c92eeeb20a"
+      }
+    },
+    {
+      "id": "usvg-architecture-06",
+      "sha256": "0f2692063936fe55e7911b67a01a54d6bfa29fa92da07a3a88d593349c534886",
+      "task_index": 146,
+      "expected": "sv-0f2692063936-146",
+      "en": {
+        "status": "needs_review",
+        "reasons": [
+          "Several objects match. Choose one by ID or in the picker."
+        ],
+        "export_verified": false,
+        "engines": {},
+        "selected": null,
+        "alternatives": 2,
+        "instruction_sha256": "79f4018355e0e31f7768116c47c411eb87a5057167753a70a8317a4bcd868749"
+      },
+      "zh": {
+        "status": "needs_review",
+        "reasons": [
+          "Several objects match. Choose one by ID or in the picker."
+        ],
+        "export_verified": false,
+        "engines": {},
+        "selected": null,
+        "alternatives": 2,
+        "instruction_sha256": "52814f8d7e1a33297c4c8e7615b963c9db395c24b98d7ffb3ccb0a3efd9dd8ee"
+      }
+    },
+    {
+      "id": "usvg-architecture-08",
+      "sha256": "a214e002f079efebdcbcb3de1bac44ac136e8a0b82047cedf23518f8e6752fda",
+      "task_index": 89,
+      "expected": "sv-a214e002f079-89",
+      "en": {
+        "status": "ready",
+        "reasons": [],
+        "export_verified": true,
+        "box": [
+          26,
+          185,
+          109,
+          198
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "ready",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "dfba1ef596e54d9269bf21c8f84f888f60007d91cb995995ec5bfb3e47decf1d",
+        "reedit_sha256": "660b40047b47af4630956e4c18f72825b27f2625cfa59ad1220a06d8dcc44987",
+        "engines": {
+          "inkscape": {
+            "inside": 401,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 38,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 7,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 401,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 38,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 7,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-a214e002f079-89",
+        "alternatives": 0,
+        "instruction_sha256": "5a8cd33892d70d8334688a4cdaa3fd3fc67bf64e5d221432c9e200ee534be1e6"
+      },
+      "zh": {
+        "status": "ready",
+        "reasons": [],
+        "export_verified": true,
+        "box": [
+          26,
+          185,
+          109,
+          198
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "ready",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "dfba1ef596e54d9269bf21c8f84f888f60007d91cb995995ec5bfb3e47decf1d",
+        "reedit_sha256": "660b40047b47af4630956e4c18f72825b27f2625cfa59ad1220a06d8dcc44987",
+        "engines": {
+          "inkscape": {
+            "inside": 401,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 38,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 7,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 401,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 38,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 7,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-a214e002f079-89",
+        "alternatives": 0,
+        "instruction_sha256": "3f7d629cf8320fe5ac13673181e0d6c6c6125478bacf898233be3595e5b4ff99"
+      }
+    },
+    {
+      "id": "usvg-architecture-10",
+      "sha256": "a0c5e646ce2b321afc0cb5b2cf2a7d6468230d06118b2c709de8bba532359ff2",
+      "task_index": 86,
+      "expected": "sv-a0c5e646ce2b-86",
+      "en": {
+        "status": "needs_review",
+        "reasons": [
+          "Several objects match. Choose one by ID or in the picker."
+        ],
+        "export_verified": false,
+        "engines": {},
+        "selected": null,
+        "alternatives": 10,
+        "instruction_sha256": "9e2d7f76c59e20079c02ae4ad6544def09fe96fdb8e93fb7fcf37566cf740cd7"
+      },
+      "zh": {
+        "status": "needs_review",
+        "reasons": [
+          "Several objects match. Choose one by ID or in the picker."
+        ],
+        "export_verified": false,
+        "engines": {},
+        "selected": null,
+        "alternatives": 10,
+        "instruction_sha256": "9d70ea4b9d30409fe845e3ecfca6c2bd5a44cab99fe300afffa32cf655820f9f"
+      }
+    },
+    {
+      "id": "usvg-charts-02",
+      "sha256": "6fc59e6ab8ab4475f979a945535893143803493f00b97e29bb4cc2cb5532818e",
+      "task_index": 17,
+      "expected": "sv-6fc59e6ab8ab-17",
+      "en": {
+        "status": "ready",
+        "reasons": [],
+        "export_verified": true,
+        "box": [
+          26,
+          18,
+          580,
+          42
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "ready",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "625a391073f2ad6a079e0bc75eb0b6a3d27d77069f48166573c7a1879edae4e3",
+        "reedit_sha256": "7f1643e118cb5afb3968d94708230f2f09504e8ea100f03d96aba7f6c4a51db3",
+        "engines": {
+          "inkscape": {
+            "inside": 5204,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 151,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 44,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 5124,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 152,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 44,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-6fc59e6ab8ab-17",
+        "alternatives": 0,
+        "instruction_sha256": "8251d4babeaee75176d00c59ae16ae05259fd950aade20253c7c9cb0bdcdab80"
+      },
+      "zh": {
+        "status": "ready",
+        "reasons": [],
+        "export_verified": true,
+        "box": [
+          26,
+          18,
+          580,
+          42
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "ready",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "625a391073f2ad6a079e0bc75eb0b6a3d27d77069f48166573c7a1879edae4e3",
+        "reedit_sha256": "7f1643e118cb5afb3968d94708230f2f09504e8ea100f03d96aba7f6c4a51db3",
+        "engines": {
+          "inkscape": {
+            "inside": 5204,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 151,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 44,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 5124,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 152,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 44,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-6fc59e6ab8ab-17",
+        "alternatives": 0,
+        "instruction_sha256": "43b0a2840c5908440b687970abf02f6907f2101d71ce7cef28582a40348edd50"
+      }
+    },
+    {
+      "id": "usvg-charts-04",
+      "sha256": "e24a53db970fee491bb035982d525a103f138b80d80340f8bc8238dd64b3b791",
+      "task_index": 33,
+      "expected": "sv-e24a53db970f-33",
+      "en": {
+        "status": "failed",
+        "reasons": [
+          "librsvg: 38 pixels changed outside the approved box."
+        ],
+        "export_verified": true,
+        "box": [
+          300,
+          242,
+          361,
+          262
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "failed",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "cb66409c0b976471d283cb4b4f243e3383a36d95fabd5edb209d0b0f5f0f4738",
+        "reedit_sha256": "9d18c00ea5a5165664d5fa5e6d7c9d0fb245fe1d1ef515280ba1e879e349a67d",
+        "engines": {
+          "inkscape": {
+            "inside": 589,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 650,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 244,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 385,
+            "outside": 38,
+            "export_drift": 0,
+            "reedit_inside": 167,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 54,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-e24a53db970f-33",
+        "alternatives": 0,
+        "instruction_sha256": "41f69a6456edb79f5155ae4e65c3f4c06e7784d42d36709fb22418c5db02ffbd"
+      },
+      "zh": {
+        "status": "failed",
+        "reasons": [
+          "librsvg: 38 pixels changed outside the approved box."
+        ],
+        "export_verified": true,
+        "box": [
+          300,
+          242,
+          361,
+          262
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "failed",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "cb66409c0b976471d283cb4b4f243e3383a36d95fabd5edb209d0b0f5f0f4738",
+        "reedit_sha256": "9d18c00ea5a5165664d5fa5e6d7c9d0fb245fe1d1ef515280ba1e879e349a67d",
+        "engines": {
+          "inkscape": {
+            "inside": 589,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 650,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 244,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 385,
+            "outside": 38,
+            "export_drift": 0,
+            "reedit_inside": 167,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 54,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-e24a53db970f-33",
+        "alternatives": 0,
+        "instruction_sha256": "4bb4de2b023b9b3297375a8a6ac4e49caf1b3055067603c11d4f4cd06cd8c7f1"
+      }
+    },
+    {
+      "id": "usvg-charts-10",
+      "sha256": "b01bda28d63b23ebdad47bfa549f9aacb98c05e1bcfa0ed8a0203037bf43bc85",
+      "task_index": 49,
+      "expected": "sv-b01bda28d63b-49",
+      "en": {
+        "status": "ready",
+        "reasons": [],
+        "export_verified": true,
+        "box": [
+          473,
+          277,
+          504,
+          318
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "ready",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "f3504b064318d71adc5f5ad2dd25ccd18c182332aa7bcb23c581ed6c369aa426",
+        "reedit_sha256": "afe4db1fb8963984f635d080f4b48e14c55fa7829e01a2c32fcda045d2b7b52c",
+        "engines": {
+          "inkscape": {
+            "inside": 536,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 602,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 214,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 531,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 596,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 214,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-b01bda28d63b-49",
+        "alternatives": 0,
+        "instruction_sha256": "38632f591e9afe49ae220a458259d75c381f29efb725de393621b2b98ec7e3ab"
+      },
+      "zh": {
+        "status": "ready",
+        "reasons": [],
+        "export_verified": true,
+        "box": [
+          473,
+          277,
+          504,
+          318
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "ready",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "f3504b064318d71adc5f5ad2dd25ccd18c182332aa7bcb23c581ed6c369aa426",
+        "reedit_sha256": "afe4db1fb8963984f635d080f4b48e14c55fa7829e01a2c32fcda045d2b7b52c",
+        "engines": {
+          "inkscape": {
+            "inside": 536,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 602,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 214,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 531,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 596,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 214,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-b01bda28d63b-49",
+        "alternatives": 0,
+        "instruction_sha256": "28581ba6e4caea9b6da745e78d10e3149d15c0dfb38a306c9d220695059755b5"
+      }
+    },
+    {
+      "id": "usvg-charts-12",
+      "sha256": "56e6b0c630441a0f9f7b25bfef05feef1cc5fafcbd385268c56ab52e69441108",
+      "task_index": 82,
+      "expected": "sv-56e6b0c63044-82",
+      "en": {
+        "status": "failed",
+        "reasons": [
+          "inkscape: second edit changed 31 pixels outside the approved box.",
+          "librsvg: second edit changed 31 pixels outside the approved box."
+        ],
+        "export_verified": true,
+        "box": [
+          108,
+          681,
+          171,
+          761
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "ready",
+          "visibility": "ready",
+          "reedit": "failed",
+          "export": "ready"
+        },
+        "candidate_sha256": "ad79ed663d8a8ec128dd7a26c190d4f0213add48bcd5ba4db908ee1fc51eb834",
+        "reedit_sha256": "31eb68e0cba5c1b50e0739b46bd99e5525b50386b44c0705a555ca620d0f797b",
+        "engines": {
+          "inkscape": {
+            "inside": 2045,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 1408,
+            "reedit_outside": 31,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 609,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 2046,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 1410,
+            "reedit_outside": 31,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 609,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-56e6b0c63044-82",
+        "alternatives": 0,
+        "instruction_sha256": "a9fabd8a97dde3d2f679e660455d56e844fbc21e2501c177f06ff0466f481159"
+      },
+      "zh": {
+        "status": "failed",
+        "reasons": [
+          "inkscape: second edit changed 31 pixels outside the approved box.",
+          "librsvg: second edit changed 31 pixels outside the approved box."
+        ],
+        "export_verified": true,
+        "box": [
+          108,
+          681,
+          171,
+          761
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "ready",
+          "visibility": "ready",
+          "reedit": "failed",
+          "export": "ready"
+        },
+        "candidate_sha256": "ad79ed663d8a8ec128dd7a26c190d4f0213add48bcd5ba4db908ee1fc51eb834",
+        "reedit_sha256": "31eb68e0cba5c1b50e0739b46bd99e5525b50386b44c0705a555ca620d0f797b",
+        "engines": {
+          "inkscape": {
+            "inside": 2045,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 1408,
+            "reedit_outside": 31,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 609,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 2046,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 1410,
+            "reedit_outside": 31,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 609,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-56e6b0c63044-82",
+        "alternatives": 0,
+        "instruction_sha256": "2b82b8174bb576838ff5a053164c06e24739faa1de374e48c8a4d34fbbfbe49c"
+      }
+    },
+    {
+      "id": "usvg-cad-02",
+      "sha256": "92f0fcd2ef69a73a9a851758811310d3c30f76d17687c971eef9daface0692c8",
+      "task_index": 91,
+      "expected": "sv-92f0fcd2ef69-91",
+      "en": {
+        "status": "needs_review",
+        "reasons": [
+          "The proposed region intersects another label. Check the layout and supply a box."
+        ],
+        "export_verified": false,
+        "engines": {},
+        "selected": null,
+        "alternatives": 2,
+        "instruction_sha256": "1fd6462b52ee4e69ca5a45b358bda96010ead8d6823383f3b6fcedd9ef69eab2"
+      },
+      "zh": {
+        "status": "needs_review",
+        "reasons": [
+          "The proposed region intersects another label. Check the layout and supply a box."
+        ],
+        "export_verified": false,
+        "engines": {},
+        "selected": null,
+        "alternatives": 2,
+        "instruction_sha256": "1c238308f4a6406a99ed7c1f30cd606427f837c3ed65f61e2ccd796720549f2e"
+      }
+    },
+    {
+      "id": "usvg-cad-04",
+      "sha256": "f46351b5ae9b25eeaf57f3c177b77fc4a466c5da5255c98370fc002ce2d947e8",
+      "task_index": 130,
+      "expected": "sv-f46351b5ae9b-130",
+      "en": {
+        "status": "ready",
+        "reasons": [],
+        "export_verified": true,
+        "box": [
+          1104,
+          1203,
+          1498,
+          1239
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "ready",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "412d0f58177f944bae6bf0bc4c8d81aa89833923d4f90dc3146fab76724de3f6",
+        "reedit_sha256": "833127b076be19ed1ad397310ff1953dee7ad27d3434c60858a45edca13a1250",
+        "engines": {
+          "inkscape": {
+            "inside": 4937,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 310,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 85,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 4929,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 310,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 84,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-f46351b5ae9b-130",
+        "alternatives": 0,
+        "instruction_sha256": "2c8c383236de616cd65226a2e29c4c8734764af88f79ebb4366bab93bc5457e3"
+      },
+      "zh": {
+        "status": "ready",
+        "reasons": [],
+        "export_verified": true,
+        "box": [
+          1104,
+          1203,
+          1498,
+          1239
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "ready",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "412d0f58177f944bae6bf0bc4c8d81aa89833923d4f90dc3146fab76724de3f6",
+        "reedit_sha256": "833127b076be19ed1ad397310ff1953dee7ad27d3434c60858a45edca13a1250",
+        "engines": {
+          "inkscape": {
+            "inside": 4937,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 310,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 85,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 4929,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 310,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 84,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-f46351b5ae9b-130",
+        "alternatives": 0,
+        "instruction_sha256": "c425b27dedc9998eb7f0819bf4f5e1cb82b362c046d26962ee7bc3e5aab072b1"
+      }
+    },
+    {
+      "id": "usvg-cad-06",
+      "sha256": "bbd0cff172d6013b6ede800a47b831ff593e2c7b299ad2421c9f17c82c1516f1",
+      "task_index": 82,
+      "expected": "sv-bbd0cff172d6-82",
+      "en": {
+        "status": "failed",
+        "reasons": [
+          "librsvg: 1149 pixels changed outside the approved box."
+        ],
+        "export_verified": true,
+        "box": [
+          224,
+          1140,
+          493,
+          1169
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "failed",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "a5429eea6ef17631bda1b5f54e3c83c07f05f2ca6ec1bd06a0cb549efde9ed08",
+        "reedit_sha256": "f43b6a7704f49e2a33ad56f014b0685afe0eb3dd079d2beb05f4b70b2d4ba24d",
+        "engines": {
+          "inkscape": {
+            "inside": 3823,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 2718,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 950,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 2996,
+            "outside": 1149,
+            "export_drift": 0,
+            "reedit_inside": 203,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 55,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-bbd0cff172d6-82",
+        "alternatives": 0,
+        "instruction_sha256": "af7b565d2b92db960ec09de5b894709b5c5f67ebad46314209c2b95a22342195"
+      },
+      "zh": {
+        "status": "failed",
+        "reasons": [
+          "librsvg: 1149 pixels changed outside the approved box."
+        ],
+        "export_verified": true,
+        "box": [
+          224,
+          1140,
+          493,
+          1169
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "failed",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "a5429eea6ef17631bda1b5f54e3c83c07f05f2ca6ec1bd06a0cb549efde9ed08",
+        "reedit_sha256": "f43b6a7704f49e2a33ad56f014b0685afe0eb3dd079d2beb05f4b70b2d4ba24d",
+        "engines": {
+          "inkscape": {
+            "inside": 3823,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 2718,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 950,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 2996,
+            "outside": 1149,
+            "export_drift": 0,
+            "reedit_inside": 203,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 55,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-bbd0cff172d6-82",
+        "alternatives": 0,
+        "instruction_sha256": "78b6e3962d2dbba1a3aa01db385f5103b53693ce91ef62e09958006119c5f456"
+      }
+    },
+    {
+      "id": "usvg-cad-08",
+      "sha256": "ddaadd2138b7d2d3b4f84b223eb5defe4c89eaf30f2a3a69568057460e6756d0",
+      "task_index": 97,
+      "expected": "sv-ddaadd2138b7-97",
+      "en": {
+        "status": "failed",
+        "reasons": [
+          "librsvg: 87 pixels changed outside the approved box."
+        ],
+        "export_verified": true,
+        "box": [
+          365,
+          730,
+          459,
+          798
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "failed",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "9c5b3ae931c7e3c6abf9ef9dd6435ec42c959d0e054484975dc6aeb174cdee35",
+        "reedit_sha256": "28c3bb301b9a716a3f76d4dffdfeb31a9ebdbca28d77d7b1a5ec9eccdc0fd9a5",
+        "engines": {
+          "inkscape": {
+            "inside": 1235,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 963,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 306,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 1131,
+            "outside": 87,
+            "export_drift": 0,
+            "reedit_inside": 174,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 42,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-ddaadd2138b7-97",
+        "alternatives": 0,
+        "instruction_sha256": "41d3ed86d6f781f5ad29167475cff0a78f825d5e7ff94912d091d1b3102c4742"
+      },
+      "zh": {
+        "status": "failed",
+        "reasons": [
+          "librsvg: 87 pixels changed outside the approved box."
+        ],
+        "export_verified": true,
+        "box": [
+          365,
+          730,
+          459,
+          798
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "failed",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "9c5b3ae931c7e3c6abf9ef9dd6435ec42c959d0e054484975dc6aeb174cdee35",
+        "reedit_sha256": "28c3bb301b9a716a3f76d4dffdfeb31a9ebdbca28d77d7b1a5ec9eccdc0fd9a5",
+        "engines": {
+          "inkscape": {
+            "inside": 1235,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 963,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 306,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 1131,
+            "outside": 87,
+            "export_drift": 0,
+            "reedit_inside": 174,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 42,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-ddaadd2138b7-97",
+        "alternatives": 0,
+        "instruction_sha256": "39c3318e065f99d3c81d593c4e02b1657f01e641664158a81b771f2a3b643f03"
+      }
+    },
+    {
+      "id": "usvg-cad-10",
+      "sha256": "a1e600b738b995d65b0b7e3088393589e58d447dac157f9a340db6ee122c49a4",
+      "task_index": 136,
+      "expected": "sv-a1e600b738b9-136",
+      "en": {
+        "status": "ready",
+        "reasons": [],
+        "export_verified": true,
+        "box": [
+          1704,
+          1246,
+          1962,
+          1273
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "ready",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "11eab4558f68fb691c5514e1ad1c4a887defb8caa78a3b547747b45384385f8d",
+        "reedit_sha256": "c7294abd08b739a23ae81bf868c409ec93bb4609f1376da841ec16f8f29928cf",
+        "engines": {
+          "inkscape": {
+            "inside": 3218,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 2465,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 860,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 2499,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 172,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 45,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-a1e600b738b9-136",
+        "alternatives": 0,
+        "instruction_sha256": "4ef0c81289a1f6ba56b18d7792668fa2ac60eeaaf6e8bf76c21d3cf31d69d738"
+      },
+      "zh": {
+        "status": "ready",
+        "reasons": [],
+        "export_verified": true,
+        "box": [
+          1704,
+          1246,
+          1962,
+          1273
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "ready",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "11eab4558f68fb691c5514e1ad1c4a887defb8caa78a3b547747b45384385f8d",
+        "reedit_sha256": "c7294abd08b739a23ae81bf868c409ec93bb4609f1376da841ec16f8f29928cf",
+        "engines": {
+          "inkscape": {
+            "inside": 3218,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 2465,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 860,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 2499,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 172,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 45,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-a1e600b738b9-136",
+        "alternatives": 0,
+        "instruction_sha256": "900911fe067b541fb6aa93cff5162cf38068bea964f3e546740d444834409666"
+      }
+    },
+    {
+      "id": "usvg-cad-12",
+      "sha256": "7bb0dfc8f0c11157a5126b7a37d14d5552b8a4d5f822e7712cad48b1ae2c377b",
+      "task_index": 42,
+      "expected": "sv-7bb0dfc8f0c1-42",
+      "en": {
+        "status": "ready",
+        "reasons": [],
+        "export_verified": true,
+        "box": [
+          259,
+          246,
+          431,
+          262
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "ready",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "81406dbf8df06d9b48d2b0b7a4a6256daa7481dc000fa0de3157cb77cac386b3",
+        "reedit_sha256": "d32d53828da2c3c378cfea338052c44d2655fb55adcd1dfd58412401e13c962b",
+        "engines": {
+          "inkscape": {
+            "inside": 1077,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 79,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 24,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 1077,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 79,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 24,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-7bb0dfc8f0c1-42",
+        "alternatives": 0,
+        "instruction_sha256": "14805e0fd52b3259761fbba092c84ef2f5c0d5a80ce82d183187c740644e6168"
+      },
+      "zh": {
+        "status": "ready",
+        "reasons": [],
+        "export_verified": true,
+        "box": [
+          259,
+          246,
+          431,
+          262
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "ready",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "81406dbf8df06d9b48d2b0b7a4a6256daa7481dc000fa0de3157cb77cac386b3",
+        "reedit_sha256": "d32d53828da2c3c378cfea338052c44d2655fb55adcd1dfd58412401e13c962b",
+        "engines": {
+          "inkscape": {
+            "inside": 1077,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 79,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 24,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 1077,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 79,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 24,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-7bb0dfc8f0c1-42",
+        "alternatives": 0,
+        "instruction_sha256": "47135bcf4d3721455244e81d0c54d903c348b1791205e6754e50ca17b2b37909"
+      }
+    },
+    {
+      "id": "plot-aaplcandlestick",
+      "sha256": "fc71f3d304e5056d3ec6f38bd824b52304695e6e714e3b2961be8b6d220afecc",
+      "task_index": 30,
+      "expected": "sv-fc71f3d304e5-30",
+      "en": {
+        "status": "ready",
+        "reasons": [],
+        "export_verified": true,
+        "box": [
+          2,
+          2,
+          110,
+          14
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "ready",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "3377133abed0ac27a7f96167a825ac034915a96cc448139c983f5e567d74ffd3",
+        "reedit_sha256": "6bd1d30dcb1ebd84c3d032ce44ae1c049e92e9e8c2836b626013adb4d7ce84dc",
+        "engines": {
+          "inkscape": {
+            "inside": 477,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 41,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 12,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 477,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 41,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 12,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-fc71f3d304e5-30",
+        "alternatives": 0,
+        "instruction_sha256": "5343bb26e086f77c4382b568bb3c504fc6c5a7d7fd0cbd98829b260f61079cee"
+      },
+      "zh": {
+        "status": "ready",
+        "reasons": [],
+        "export_verified": true,
+        "box": [
+          2,
+          2,
+          110,
+          14
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "ready",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "3377133abed0ac27a7f96167a825ac034915a96cc448139c983f5e567d74ffd3",
+        "reedit_sha256": "6bd1d30dcb1ebd84c3d032ce44ae1c049e92e9e8c2836b626013adb4d7ce84dc",
+        "engines": {
+          "inkscape": {
+            "inside": 477,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 41,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 12,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 477,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 41,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 12,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-fc71f3d304e5-30",
+        "alternatives": 0,
+        "instruction_sha256": "bdca6e11837e8d065ef8f66e30715132561c9340f058f03e56d09ac14fb99583"
+      }
+    },
+    {
+      "id": "plot-arccollatz",
+      "sha256": "3951082e4637690deb95cd1fc044eb3e6dcb21637120aa60efd86c5d9cefe3d6",
+      "task_index": 3,
+      "expected": "sv-3951082e4637-3",
+      "en": {
+        "status": "ready",
+        "reasons": [],
+        "export_verified": true,
+        "box": [
+          458,
+          254,
+          471,
+          265
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "ready",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "e4ff278b56ed277abded55c10067245ca2c6c4b0e165035c53636e1e6390cc51",
+        "reedit_sha256": "fec50d6d3d955a18e98e4ca9e5184d82a32db6da0fe80feccfb58d9198dc525d",
+        "engines": {
+          "inkscape": {
+            "inside": 66,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 39,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 10,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 65,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 38,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 10,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-3951082e4637-3",
+        "alternatives": 0,
+        "instruction_sha256": "12893169899d2432b2975686c62074407e92dc06556cfbbeccc6f3d7a4e3f32f"
+      },
+      "zh": {
+        "status": "ready",
+        "reasons": [],
+        "export_verified": true,
+        "box": [
+          458,
+          254,
+          471,
+          265
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "ready",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "e4ff278b56ed277abded55c10067245ca2c6c4b0e165035c53636e1e6390cc51",
+        "reedit_sha256": "fec50d6d3d955a18e98e4ca9e5184d82a32db6da0fe80feccfb58d9198dc525d",
+        "engines": {
+          "inkscape": {
+            "inside": 66,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 39,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 10,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 65,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 38,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 10,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-3951082e4637-3",
+        "alternatives": 0,
+        "instruction_sha256": "6d302a9c920669419c6e12f35f9c25ad185fa204ec46adb08591c05a316f298a"
+      }
+    },
+    {
+      "id": "plot-autoheatmap",
+      "sha256": "c9a616dc97cfcfcddf2f7df9556f2c76a177d26748ffa82ef4dbed7c27b9978c",
+      "task_index": 39,
+      "expected": "sv-c9a616dc97cf-39",
+      "en": {
+        "status": "ready",
+        "reasons": [],
+        "export_verified": true,
+        "box": [
+          533,
+          388,
+          639,
+          400
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "ready",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "a274a20a6d0096742351c515489a89da248c4363f19492163db7ae2e81190c69",
+        "reedit_sha256": "58f4b2c1f81561f2d3c7a5de94f9615aee9d2bf4807bfb8a286ccb7ff2f129fe",
+        "engines": {
+          "inkscape": {
+            "inside": 424,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 40,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 10,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 430,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 40,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 10,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-c9a616dc97cf-39",
+        "alternatives": 0,
+        "instruction_sha256": "8b6e3aefb8474463766f4c20bd043ea07483334fdec9b592171b46260d3bd339"
+      },
+      "zh": {
+        "status": "ready",
+        "reasons": [],
+        "export_verified": true,
+        "box": [
+          533,
+          388,
+          639,
+          400
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "ready",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "a274a20a6d0096742351c515489a89da248c4363f19492163db7ae2e81190c69",
+        "reedit_sha256": "58f4b2c1f81561f2d3c7a5de94f9615aee9d2bf4807bfb8a286ccb7ff2f129fe",
+        "engines": {
+          "inkscape": {
+            "inside": 424,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 40,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 10,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 430,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 40,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 10,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-c9a616dc97cf-39",
+        "alternatives": 0,
+        "instruction_sha256": "adaf937b8ccfff7aef1176e142f196a678f793b5f5f3338fabe64e02fe45479a"
+      }
+    },
+    {
+      "id": "plot-autoconnectedscatterplot",
+      "sha256": "cda750b89dc95879ab3e9a0d833786b7f58e621e0578eef614f2254c05d76915",
+      "task_index": 43,
+      "expected": "sv-cda750b89dc9-43",
+      "en": {
+        "status": "needs_review",
+        "reasons": [
+          "The proposed region intersects another label. Check the layout and supply a box."
+        ],
+        "export_verified": false,
+        "engines": {},
+        "selected": null,
+        "alternatives": 2,
+        "instruction_sha256": "8a2b9c4a5130baf94f0b60edb83b1989e48bc6cb7d1817d16ceba7e88b69bd1a"
+      },
+      "zh": {
+        "status": "needs_review",
+        "reasons": [
+          "The proposed region intersects another label. Check the layout and supply a box."
+        ],
+        "export_verified": false,
+        "engines": {},
+        "selected": null,
+        "alternatives": 2,
+        "instruction_sha256": "b9ad3ec0da51790436ebf506a3be72879c17b104f01f1de23efc17436814ded8"
+      }
+    },
+    {
+      "id": "plot-arrowdates",
+      "sha256": "05e30b0fad8104ebc0cbb1b493d66ba22e949c3d749941d6fc573b890ef941dc",
+      "task_index": 49,
+      "expected": "sv-05e30b0fad81-49",
+      "en": {
+        "status": "ready",
+        "reasons": [],
+        "export_verified": true,
+        "box": [
+          564,
+          388,
+          639,
+          400
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "ready",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "65727d14bb02afe2b20684562c59b93223fb62bb4fa930e80d4d6780fd34a7f6",
+        "reedit_sha256": "0e25304b56a6b2393ebc43f3fb2aabe4b8a39b0c0b5b3f380838e8f4fc0b5cc3",
+        "engines": {
+          "inkscape": {
+            "inside": 329,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 40,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 10,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 329,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 40,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 10,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-05e30b0fad81-49",
+        "alternatives": 0,
+        "instruction_sha256": "d9f9fefae610de342a8d7cf88e49c74ce1f0f36c629a7b271e227a7fb0d1639f"
+      },
+      "zh": {
+        "status": "ready",
+        "reasons": [],
+        "export_verified": true,
+        "box": [
+          564,
+          388,
+          639,
+          400
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "ready",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "65727d14bb02afe2b20684562c59b93223fb62bb4fa930e80d4d6780fd34a7f6",
+        "reedit_sha256": "0e25304b56a6b2393ebc43f3fb2aabe4b8a39b0c0b5b3f380838e8f4fc0b5cc3",
+        "engines": {
+          "inkscape": {
+            "inside": 329,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 40,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 10,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 329,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 40,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 10,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-05e30b0fad81-49",
+        "alternatives": 0,
+        "instruction_sha256": "25d2c614ae920a3914442f5e36a14b0d1067feaa931b2dbbe3b2d83a747bc0dd"
+      }
+    },
+    {
+      "id": "plot-athletesbirthdays",
+      "sha256": "177bf395bb7e82698d6e54cabaf756a5e97fa9a6af25b5ed5933fe5f5d5d43df",
+      "task_index": 43,
+      "expected": "sv-177bf395bb7e-43",
+      "en": {
+        "status": "ready",
+        "reasons": [],
+        "export_verified": true,
+        "box": [
+          577,
+          289,
+          639,
+          300
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "ready",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "3d952580315bda2dadf95cb5783dd67b2a634437f282aad0babe2016c9dcce4c",
+        "reedit_sha256": "7cd5499c197505768203623aaed2fa55826f2af06714cc5cde184a53bec71e45",
+        "engines": {
+          "inkscape": {
+            "inside": 258,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 40,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 10,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 258,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 40,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 10,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-177bf395bb7e-43",
+        "alternatives": 0,
+        "instruction_sha256": "b734c5f4986609585a153f91edf4ca03dd39593421bf074449127e0696e55735"
+      },
+      "zh": {
+        "status": "ready",
+        "reasons": [],
+        "export_verified": true,
+        "box": [
+          577,
+          289,
+          639,
+          300
+        ],
+        "checks": {
+          "requested_content": "ready",
+          "locality": "ready",
+          "visibility": "ready",
+          "reedit": "ready",
+          "export": "ready"
+        },
+        "candidate_sha256": "3d952580315bda2dadf95cb5783dd67b2a634437f282aad0babe2016c9dcce4c",
+        "reedit_sha256": "7cd5499c197505768203623aaed2fa55826f2af06714cc5cde184a53bec71e45",
+        "engines": {
+          "inkscape": {
+            "inside": 258,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 40,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 10,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          },
+          "librsvg": {
+            "inside": 258,
+            "outside": 0,
+            "export_drift": 0,
+            "reedit_inside": 40,
+            "reedit_outside": 0,
+            "reedit_export_drift": 0,
+            "visibility": {
+              "ink_pixels": 10,
+              "missing_pixels": 0,
+              "missing_bounds": null,
+              "alpha_min": 128
+            }
+          }
+        },
+        "selected": "sv-177bf395bb7e-43",
+        "alternatives": 0,
+        "instruction_sha256": "6dab90e68f86a3cffbe12b75852e1deff29cd25885c9b15a33d71ae268b93796"
+      }
+    }
+  ]
+}

@@ -7,6 +7,8 @@ import sys
 from . import (__version__, svg_check, svg_targets, svg_test_editability,
                svg_verify_edit, svg_verify_export)
 from .core import run
+from .picker import svg_pick
+from .workflow import svg_edit, load_plan
 from .model import read_svg
 from .installer import CLIENTS, doctor, setup
 
@@ -51,7 +53,10 @@ def main(argv=None):
     for name,summary in [
         ("demo","Compare shared and isolated edits on the bundled plate."),
         ("check","Check the static SVG profile without rendering."),
-        ("targets","List existing target IDs and suggested edit boxes."),
+        ("targets","Discover anonymous and named objects with suggested bounds."),
+        ("pick","Create an offline object picker, optionally enabling local verification."),
+        ("edit","Apply an English or Chinese instruction or check the proposed --after file."),
+        ("apply","Apply an approved JSON plan from the object picker."),
         ("export","Save a plain SVG copy and verify the reopened result."),
         ("probe","Try a bounded edit on a copy and verify the saved file."),
         ("verify","Compare a supplied pair with an optional approved rendering."),
@@ -62,18 +67,29 @@ def main(argv=None):
         if name=="targets":
             p.add_argument("--limit",type=int,default=100)
             p.add_argument("--offset",type=int,default=0)
+        if name=="pick":
+            p.add_argument("--lang",choices=["en","zh"],default="en")
+            p.add_argument("--serve",action="store_true",help="Enable edits on a local loopback URL until Ctrl+C")
+        if name in ("edit","apply"):
+            if name=="edit":
+                p.add_argument("request",help='One request, e.g. Replace "Old label" with "New label"')
+                p.add_argument("--box",type=_rect,help="Override inferred bounds with approved left,top,right,bottom")
+            else:
+                p.add_argument("plan",type=Path)
+            p.add_argument("--after",type=Path,help="Check an external candidate against the same request")
         if name=="verify":
             p.add_argument("after",type=Path)
             p.add_argument("--expect",type=Path,help="Approved reference SVG")
         if name in ("verify","probe"):
             p.add_argument("--box",type=_rect,required=True,help="x0,y0,x1,y1 in page pixels, exclusive right and bottom")
         if name=="probe":
-            p.add_argument("--target",required=True,help="Existing SVG ID without #")
+            p.add_argument("--target",required=True,help="Existing or discovered SVG ID without #")
             p.add_argument("--op",choices=["text","fill","stroke"],required=True)
             p.add_argument("--from-color",help="Select a unique explicit paint on a use instance")
             p.add_argument("--value",required=True,help="Replacement text or #rrggbb")
         if name not in ("check","targets"):
-            p.add_argument("--out",type=Path,help="New folder for offline report and evidence")
+            p.add_argument("--out",type=Path,required=name=="pick",help="New folder for offline report and evidence")
+        if name!="check":
             p.add_argument("--cross",action="store_true",help="Require a second check with librsvg")
     a=vars(parser.parse_args(argv))
     action=a.pop("action")
@@ -86,12 +102,14 @@ def main(argv=None):
             result=demo(**a)
         else:
             source=a.pop("source")
-            result={"check":svg_check,"targets":svg_targets,"export":svg_verify_export,
+            if action=="apply":
+                a["plan"]=load_plan(a["plan"])
+            result={"edit":svg_edit,"apply":svg_edit,"pick":svg_pick,"check":svg_check,"targets":svg_targets,"export":svg_verify_export,
                     "probe":svg_test_editability,"verify":svg_verify_edit}[action](source,**a)
     except (OSError,ValueError) as exc:
         print(json.dumps(dict(status="error",error=str(exc))),file=sys.stderr)
         return 2
-    print(json.dumps(result,indent=2))
+    print(json.dumps(result,indent=2,ensure_ascii=False))
     return {"ready":0,"failed":1,"needs_review":3}[result["status"]]
 
 

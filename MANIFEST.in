@@ -6,3 +6,5 @@ include PYPI.md server.json
 recursive-include integrations *.py *.md *.json *.txt
 recursive-include desktop *.py *.toml *.json
 recursive-include scripts *.py *.sh
+
+include svg_verify/picker.html

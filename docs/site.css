@@ -206,3 +206,18 @@ footer strong { color: var(--ink); margin-left: 4px }
   .connect { gap: 8px }
   .connect a { gap: 12px; padding-inline: 13px }
 }
+#price-test { border-top:1px solid var(--rule); align-items:center }
+#price-test .small-note,.replay-note { font-size:.92rem;max-width:72ch }
+#price-test .small-note { max-width:46ch }
+.replay-note { margin:0 0 24px }
+.legacy .row-title { margin-top:17px }
+.legacy h2 { font-size:1.5rem }
+.proof-card { border-radius:14px; border:1px solid #c4d1d8; padding:clamp(13px,2.4vw,26px); background:white }
+.proof-card img { display:block; width:min(100%,400px);height:auto;margin:24px auto }
+.proof-options { display:grid;grid-template-columns:repeat(3,1fr);border-radius:8px;background:#ebeff3;padding:4px }
+.proof-options button {font-weight:600;font-size:.9rem;padding:9px 0;border-radius:6px}
+.proof-options [aria-pressed=true] {background:white;color:var(--blue);box-shadow:0 1px 3px #19324920}
+#proof-status {color:#a53828}
+#proof-status.ok {color:#006850}
+#proof-readout {font-size:.91rem;margin:4px 0 0;max-width:none;font-variant-numeric:tabular-nums}
+.actions {flex-wrap:wrap}

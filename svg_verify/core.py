@@ -5,7 +5,7 @@ from functools import reduce
 from pathlib import Path
 from PIL import Image, ImageChops, ImageDraw
 
-from .model import SVG, SVGError, edit, parse, read_svg, reference, sha
+from .model import SVG, SVGError, parse, read_svg, reference, sha
 from .render import RenderError, export_plain, render, version, query_boxes
 
 
@@ -110,7 +110,8 @@ def _persisted(doc,target,op,value):
         return n.tag in (SVG+"text",SVG+"tspan") and "".join(n.itertext())==value
     if n.tag==SVG+"use":
         n=doc.ids[reference(n)[1:]]
-    return any(el.get(op,"").lower()==value.lower() for el in n.iter())
+        return any(el.get(op,"").lower()==value.lower() for el in n.iter())
+    return n.get(op, "").lower() == value.lower()
 
 
 def run(data, *, operation, candidate=None, box=None, target=None, op=None,
@@ -120,8 +121,11 @@ def run(data, *, operation, candidate=None, box=None, target=None, op=None,
     expect is an optional approved SVG for verify. It requires exact visible
     equivalence plus native text equality. No natural-language intent is inferred.
     """
+    if operation in ("probe", "handoff"):
+        from .proof import task
+        return task(data, operation=operation, candidate=candidate, box=box, target=target,
+                    op=op, value=value, from_color=from_color, cross=cross, out=out)
     scopes={
-        "probe":"Specified paint or text persists, changes the box and leaves its exterior untouched.",
         "export":"Plain SVG round trip: page, IDs, native text, use references and exact pixels.",
         "verify":"Visible change inside the box, unchanged exterior and matching page geometry.",
     }
@@ -150,34 +154,13 @@ def run(data, *, operation, candidate=None, box=None, target=None, op=None,
                     _issue(r,"Native text differs from the approved file.")
         else:
             r["export_verified"]=False
-            staged=a
-            if operation=="probe":
-                r["target"]=target
-                r["edit"]=op
-                # Never mutate the reference tree used for retention checks.
-                staged=parse(edit(parse(data),target,op,value,from_color))
-                if not _persisted(staged,target,op,value):
-                    raise SVGError("Requested value is absent from the staged target.")
-            b=parse(export_plain(staged.data))
+            b=parse(export_plain(data))
             saved=b.data
-            _retention(staged,b,r)
-            if operation=="probe" and not _persisted(b,target,op,value):
-                _issue(r,"The requested value did not survive export.")
+            _retention(a,b,r)
         r["output"]=b.summary()
         if not _structural(a,b,r):
             return _finish(r,out,imgs,saved)
         export_ok=not r["reasons"]
-        if operation=="probe" and op=="text":
-            bounds=query_boxes(b.data).get(target)
-            if not bounds:
-                _issue(r,"Could not verify the saved text bounds.","needs_review")
-            else:
-                x,y,width,height=bounds
-                r["text_bounds_xywh"]=list(bounds)
-                if x < 0 or y < 0 or x+width > a.size[0] or y+height > a.size[1]:
-                    _issue(r,"Edited text extends outside the page.")
-                elif width<=0 or height<=0:
-                    _issue(r,"Edited text has no measurable bounds.","needs_review")
         for engine in (("inkscape","librsvg") if cross else ("inkscape",)):
             before=render(data,*a.size,engine)
             after=render(b.data,*a.size,engine)
@@ -202,18 +185,6 @@ def run(data, *, operation, candidate=None, box=None, target=None, op=None,
                     stats["expected_mismatch"]=difference(ref,after)[0]["changed"]
                     if stats["expected_mismatch"]:
                         _issue(r,f"{engine}: differs from the approved rendering.")
-                if operation=="probe":
-                    if op in ("stroke","fill"):
-                        evidence=_paint_evidence(before,after,box,value)
-                        stats["paint_pixels"]=evidence
-                        if not evidence:
-                            _issue(r,f"{engine}: requested paint not confirmed in changed pixels.","needs_review")
-                    prior=render(staged.data,*a.size,engine)
-                    drift=difference(prior,after)[0]["changed"]
-                    stats["export_drift"]=drift
-                    if drift:
-                        _issue(r,f"{engine}: staged edit changed during export.")
-                        export_ok=False
             if not after.getchannel("A").getbbox():
                 _issue(r,f"{engine}: output is fully transparent.","needs_review")
                 export_ok=False
