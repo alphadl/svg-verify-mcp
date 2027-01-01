@@ -2,7 +2,20 @@
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and [Inkscape](https://inkscape.org/release/). Confirm that the editor can find both `uvx` and `inkscape` on its PATH. The first launch may download Python and the pinned package. Local SVG checks do not upload files.
 
-## Choose one connection
+## GitHub release
+
+To install directly from the tag with Python 3.10+ and Git, run these commands in a trusted project folder. Substitute your preferred client for `codex`. Ensure your editor can find the installed executables.
+
+```sh
+python -m pip install "git+https://github.com/alphadl/svg-verify-mcp.git@v0.1.1"
+svg-verify setup codex --launcher installed
+```
+
+## PyPI launchers
+
+The following links, command templates and [Claude Desktop extension](https://github.com/alphadl/svg-verify-mcp/releases/download/v0.1.1/svg-verify-mcp.mcpb) require `svg-verify-mcp==0.1.1` on PyPI. If your index does not yet have it, use the GitHub release above. For Claude Desktop, open the bundle in a client with support for uv extensions. Choose a dedicated folder and copy [bolts.svg](../../examples/bolts.svg) into that folder to try the prompt below.
+
+### Choose one connection
 
 [Open in Cursor](https://cursor.com/install-mcp?name=svg-verify&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyItLWZyb20iLCJzdmctdmVyaWZ5LW1jcD09MC4xLjEiLCJzdmctdmVyaWZ5LW1jcCJdfQ%3D%3D) · [Open in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522svg-verify%2522%252C%2522type%2522%253A%2522stdio%2522%252C%2522command%2522%253A%2522uvx%2522%252C%2522args%2522%253A%255B%2522--from%2522%252C%2522svg-verify-mcp%253D%253D0.1.1%2522%252C%2522svg-verify-mcp%2522%255D%257D)
 

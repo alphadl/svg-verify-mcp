@@ -45,6 +45,10 @@ svg-verify-generated --source qwen-svg typeset.svg --out review-words --require-
 
 CodeVideo, CodeAudio, script execution, external assets and mixed animated scenes are outside this adapter. The static profile rejects unsupported elements before rendering. Never open untrusted model output directly in a browser to test it.
 
+**Measured on two public examples.** [The two-renderer run](https://github.com/alphadl/svg-verify-mcp/actions/runs/53157754093/job/164611129297) reopened both exports successfully. `lilac.svg` had 65 paths and ten gradients. `04spring.svg` had 323 paths, including 19 with class `ink` and 149 with class `median`. Both had zero nonempty native text elements. A workflow requiring editable labels would reject them. This is a compatibility check on two files.
+
+An [earlier run](https://github.com/alphadl/svg-verify-mcp/actions/runs/53157515063/job/164610371517) rejected the top-level metadata in `04spring.svg`. The verifier now accepts plain text there and requires that text to survive export. It still blocks nested markup. The downloader checks SHA-256 before writing either file.
+
 The separate, optional sample downloader below is the only networked component here. It retrieves the [pinned Qwen README](https://github.com/QwenLM/Qwen-SVG/blob/bb976b0b694277c87d0af3d94de572a92c1b2281/README.md) and follows exactly two allowlisted static illustration links, `lilac.svg` and `04spring.svg`. Each download is attempted independently. The downloader prints filenames, sizes, SHA-256 and success flags. Signed links can expire or be unavailable. Failed downloads do not count as successful validations. No downloaded artwork is included in this repository.
 
 ```sh

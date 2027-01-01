@@ -187,3 +187,23 @@ footer strong { color: var(--ink); margin-left: 4px }
   .cross { display: none }
   .diff .legend { font-size: .69rem }
 }
+.connect, .workflow-links, .prereqs { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 15px }
+.connect a { display: inline-flex; align-items: center; gap: 23px; padding: 10px 18px; border: 1px solid #a2b9df; color: var(--blue); border-radius: 7px; font-weight: 650; background: #f0f5ff }
+.connect a:hover { border-color: var(--blue); background: #e5efff }
+.desktop-download { display: inline-block; margin-top: 16px }
+.start .scope { font-size: .92rem; overflow-wrap: anywhere; margin-bottom: 15px }
+.prereqs { font-size: .87rem; font-weight: 600; color: var(--muted); margin-top: 9px }
+.workflow-note { max-width: 46em; margin: 16px 0 30px }
+.pipeline { display: grid; grid-template-columns: minmax(0, .91fr) minmax(0, 1.09fr); align-items: center; gap: clamp(32px, 6vw, 88px); border-top: 1px solid #c7d2d9; padding: 26px 0 }
+.pipeline:last-child { padding-bottom: 0 }
+.pipeline h3 { font-size: 1.2rem }
+.pipeline p { margin-top: 6px; font-size: .94rem; max-width: 32em }
+.pipeline .command { margin-bottom: 0 }
+.workflow-links { margin-top: 10px }
+#integrations + footer, main + footer { border-top: none }
+@media (max-width: 760px) {
+  .pipeline { grid-template-columns: minmax(0, 1fr); gap: 15px }
+  .connect { gap: 8px }
+  .connect a { gap: 12px; padding-inline: 13px }
+}
+body[data-pypi="pending"] .published, body[data-pypi="ready"] .pending { display: none }

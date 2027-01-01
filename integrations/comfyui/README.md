@@ -7,7 +7,7 @@ Try a local edit, compare two drawings or check an SVG produced by a model befor
 Install Inkscape and check that `inkscape --version` works in the terminal that launches ComfyUI. Run these commands **with ComfyUI's Python** outside a checkout of the source repository. On a portable Windows install, replace `python` with the path to `python_embeded\python.exe`.
 
 ```sh
-python -m pip install svg-verify-mcp==0.1.1
+python -m pip install https://github.com/alphadl/svg-verify-mcp/releases/download/v0.1.1/svg_verify_mcp-0.1.1-py3-none-any.whl
 python -m svg_verify.comfyui.install --custom-nodes /path/to/ComfyUI/custom_nodes
 ```
 
@@ -46,6 +46,8 @@ On a fresh CPU ComfyUI installation with this pack installed, run from the SVG V
 ```sh
 python integrations/comfyui/smoke.py --comfy /path/to/ComfyUI
 ```
+
+The [recorded CPU run](https://github.com/alphadl/svg-verify-mcp/actions/runs/53157515063/job/164610371560) used ComfyUI 0.50.0, Inkscape 1.2.2 and librsvg 2.58.0. All three public outputs passed with zero export drift on both engines. The injected shared-paint change was rejected and a missing target blocked the downstream node.
 
 The script starts a temporary loopback server, queues a local edit and a shared-definition error, checks that a downstream node is blocked on failure and stops the server. Add `--tango` to download three hash-pinned [public model outputs](https://github.com/gulucaptain/ComfyUI-Unlimited-SVG/blob/f14fd19eaea7e8920f9bd6aa71d601d5f6469b2d/examples/real/SOURCES.md). All three passed the Export Gate in a direct local run using Inkscape 1.4 and librsvg 2.60.0, with zero changed pixels per engine. These are existing outputs. The smoke test makes no inference requests.
 

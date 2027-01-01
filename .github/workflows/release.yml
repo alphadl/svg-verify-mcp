@@ -1,0 +1,161 @@
+name: Publish SVG Verify
+on:
+  workflow_dispatch:
+    inputs:
+      destination:
+        description: "Choose GitHub first. After configuring PyPI, choose publish for PyPI and MCP Registry."
+        type: choice
+        options: [github, publish, registry]
+        required: true
+        default: github
+
+concurrency: svg-verify-release
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.repository == 'alphadl/svg-verify-mcp' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    outputs:
+      version: ${{ steps.info.outputs.version }}
+      tag: ${{ steps.info.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Require consistent versions and namespace
+        id: info
+        run: |
+          python scripts/release_check.py
+          version=$(jq -r .version server.json)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+      - name: Build and verify locally
+        if: inputs.destination == 'github'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends inkscape librsvg2-bin fonts-dejavu-core
+          python -m pip install build twine
+          python -m build
+          twine check --strict dist/*
+          python -m pip install dist/*.whl
+          python -m unittest discover -s tests -v
+          python scripts/build_extensions.py
+          python -I scripts/check_launchers.py
+          python scripts/release_check.py --dist
+          (cd dist && sha256sum *.whl *.tar.gz *.mcpb *.zip > SHA256SUMS)
+          cp .github/RELEASE.md release-notes.md
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: inputs.destination == 'github'
+        with:
+          name: verified
+          path: |
+            dist/
+            release-notes.md
+          if-no-files-found: error
+
+  github:
+    if: inputs.destination == 'github'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: verified
+      - name: Tag the tested commit with the verified assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.build.outputs.tag }}
+        run: |
+          (cd dist && sha256sum --check SHA256SUMS)
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "SVG Verify MCP $TAG" --notes-file release-notes.md dist/*
+
+  pypi:
+    if: inputs.destination == 'publish'
+    needs: build
+    environment: pypi
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Fetch the exact tested files for this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.build.outputs.tag }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$TAG" --jq .sha)" = "$GITHUB_SHA"
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY"
+          sha256sum --check SHA256SUMS
+          mkdir dist
+          mv *.whl *.tar.gz dist/
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
+
+  verify-public:
+    if: always() && needs.build.result == 'success' && (needs.pypi.result == 'success' || inputs.destination == 'registry')
+    needs: [build, pypi]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      VERSION: ${{ needs.build.outputs.version }}
+      TAG: ${{ needs.build.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Verify both public PyPI file digests against GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$TAG" --jq .sha)" = "$GITHUB_SHA"
+          gh release download "$TAG" -p SHA256SUMS
+          gh release download "$TAG" -p "*.mcpb" -D dist
+          (cd dist && grep -F ".mcpb" ../SHA256SUMS | sha256sum --check -)
+          curl -fsSL --retry 8 --retry-delay 10 --retry-all-errors "https://pypi.org/pypi/svg-verify-mcp/$VERSION/json" -o public.json
+          jq -e '.info.description | contains("mcp-name: io.github.alphadl/svg-verify-mcp")' public.json
+          diff <(grep -E '\.(whl|tar\.gz)$' SHA256SUMS | sort) <(jq -r '.urls[] | .digests.sha256+"  "+.filename' public.json | sort)
+      - name: Test public pip, uvx and desktop launchers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends inkscape librsvg2-bin fonts-dejavu-core
+          for attempt in 1 2 3 4 5; do
+            if python -m pip install --no-cache-dir --only-binary=:all: "svg-verify-mcp==$VERSION" uv && uvx --refresh "svg-verify-mcp@$VERSION" --help; then break; fi
+            if [ "$attempt" -eq 5 ]; then exit 1; fi
+            sleep 20
+          done
+          (cd "$RUNNER_TEMP" && uvx --from "svg-verify-mcp==$VERSION" svg-verify doctor --cross)
+          python -I scripts/check_launchers.py --public
+
+  registry:
+    if: always() && needs.verify-public.result == 'success'
+    needs: verify-public
+    runs-on: ubuntu-24.04
+    environment: mcp-registry
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Publish verified metadata with GitHub OIDC
+        run: |
+          bash scripts/get_mcp_publisher.sh
+          ./mcp-publisher validate server.json
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
+      - name: Check the public registry record
+        run: |
+          version=$(jq -r .version server.json)
+          curl -fsSL --retry 8 --retry-delay 10 --retry-all-errors "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.alphadl%2Fsvg-verify-mcp/versions/$version" -o record.json
+          jq -e --arg v "$version" '.server | .version==$v and .name=="io.github.alphadl/svg-verify-mcp" and (.packages | any(.registryType=="pypi" and .identifier=="svg-verify-mcp" and .version==$v))' record.json

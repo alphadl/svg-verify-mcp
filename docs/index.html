@@ -10,13 +10,14 @@
   <script defer src="./results.js"></script>
   <script defer src="./site.js"></script>
 </head>
-<body>
+<body data-pypi="pending">
 <header class="wrap mast">
   <a class="brand" href="./"><img src="./mark.svg" width="36" height="36" alt="">SVG Verify <span>MCP</span></a>
   <nav aria-label="Main">
     <a href="#demo" data-zh="交互示例">Demo</a>
     <a href="#benchmark" data-zh="实测数据">Benchmark</a>
     <a href="#install" data-zh="安装">Install</a>
+    <a href="#integrations" data-zh="集成">Integrations</a>
   </nav>
   <div class="tools">
     <button type="button" id="language" lang="zh-CN">中文</button>
@@ -29,14 +30,14 @@
 <main>
   <section id="demo" class="wrap hero">
     <div class="intro">
-      <div class="kicker"><a href="https://github.com/alphadl/svg-verify-mcp/releases/tag/v0.1.0">v0.1.0</a> <span data-zh="静态 SVG 验收">Static SVG verification</span></div>
+      <div class="kicker"><a href="https://github.com/alphadl/svg-verify-mcp/releases/tag/v0.1.1">v0.1.1</a> <span data-zh="静态 SVG 验收">Static SVG verification</span></div>
       <h1><span data-zh="改一颗螺栓，">Edit one bolt.</span><br><em data-zh="验证全部 21 颗。">Verify all 21.</em></h1>
       <p data-zh="在 SVG 副本上试改。检查目标有没有变、其他区域有没有被误改，再重开 Inkscape 导出的文件复验。">Try an edit on a copy of your SVG. See what changed outside the target, then reopen the Inkscape export and check again.</p>
       <div class="actions">
-        <a class="primary" href="#install"><span data-zh="本地运行">Run locally</span><span aria-hidden="true">↓</span></a>
+        <a class="primary" href="#install"><span data-zh="安装与自检">Get started</span><span aria-hidden="true">↓</span></a>
         <a class="text-link" href="#benchmark"><span data-zh="查看实测结果">See results</span> <span aria-hidden="true">↘</span></a>
       </div>
-      <p class="aside" data-zh="命令行、Python 和 MCP 均在本地处理文件。">Run offline with the CLI, Python or MCP.</p>
+      <p class="aside" data-zh="命令行、Python、MCP 和 ComfyUI 节点均在本地验收。">Check files locally with the CLI, Python, MCP or ComfyUI.</p>
     </div>
     <div class="experiment" data-state="shared">
       <div class="label"><span class="cross" aria-hidden="true"></span><b data-zh="只把最上方的螺栓改成蓝色">Turn only the top bolt blue</b><button type="button" id="show-diff" aria-pressed="false" data-zh="差异图">Pixel diff</button></div>
@@ -170,17 +171,61 @@
   <section id="install" class="wrap section start">
     <div>
       <div class="eyebrow" data-zh="开始使用">Quick start</div>
-      <h2 data-zh="运行本地示例">Run the local demo</h2>
-      <p data-zh="先安装 Python 3.10 或更高版本、Git 和 Inkscape，确保能在终端运行 inkscape。使用全新的输出目录保存结果。">Install Python 3.10+, Git and Inkscape first. Make sure your terminal can run inkscape. Choose a fresh output directory for each run.</p>
-      <a class="text-link" href="https://github.com/alphadl/svg-verify-mcp#readme"><span data-zh="阅读使用说明">Read the guide</span> <span aria-hidden="true">↗</span></a>
+      <h2 data-zh="连接你的编辑器">Connect your editor</h2>
+      <p class="pending" data-zh="PyPI 发布待完成。请先用 Python 3.10+ 和 Git 安装 GitHub 版本，确保编辑器能找到 svg-verify-mcp 和 Inkscape。">PyPI publication is pending. Install the GitHub release with Python 3.10+ and Git first. Make sure your editor can find svg-verify-mcp and Inkscape.</p>
+      <p class="published" data-zh="先安装 uv 和 Inkscape，确保编辑器能找到 uvx 和 inkscape。选择一个客户端，查看启动命令后确认安装。">Install uv and Inkscape so your editor can find uvx and inkscape. Choose a client and review the command before accepting.</p>
+      <div class="connect published">
+        <a href="https://cursor.com/install-mcp?name=svg-verify&amp;config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyItLWZyb20iLCJzdmctdmVyaWZ5LW1jcD09MC4xLjEiLCJzdmctdmVyaWZ5LW1jcCJdfQ%3D%3D">Cursor <span aria-hidden="true">↗</span></a>
+        <a href="https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522svg-verify%2522%252C%2522type%2522%253A%2522stdio%2522%252C%2522command%2522%253A%2522uvx%2522%252C%2522args%2522%253A%255B%2522--from%2522%252C%2522svg-verify-mcp%253D%253D0.1.1%2522%252C%2522svg-verify-mcp%2522%255D%257D">VS Code <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="connect pending">
+        <a href="https://cursor.com/install-mcp?name=svg-verify&amp;config=eyJjb21tYW5kIjoic3ZnLXZlcmlmeS1tY3AiLCJhcmdzIjpbXX0%3D">Cursor <span aria-hidden="true">↗</span></a>
+        <a href="https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522svg-verify%2522%252C%2522type%2522%253A%2522stdio%2522%252C%2522command%2522%253A%2522svg-verify-mcp%2522%252C%2522args%2522%253A%255B%255D%257D">VS Code <span aria-hidden="true">↗</span></a>
+      </div>
+      <a class="desktop-download text-link published" href="https://github.com/alphadl/svg-verify-mcp/releases/download/v0.1.1/svg-verify-mcp.mcpb"><span data-zh="下载 Claude Desktop 扩展">Download for Claude Desktop</span> · .mcpb ↓</a>
+      <p class="scope" data-zh="默认工作区为 ~/svg-verify-workspace，首次启动会放入 bolts.svg 示例。Claude Desktop 扩展使用你指定的文件夹。">The default server creates ~/svg-verify-workspace with a sample bolts.svg. The Claude Desktop extension uses a folder you select.</p>
+      <a class="text-link" href="https://github.com/alphadl/svg-verify-mcp/tree/main/integrations/install"><span data-zh="安装指南与测试提示词">Setup guide and first prompt</span> <span aria-hidden="true">↗</span></a>
+      <div class="prereqs">
+        <a href="https://inkscape.org/release/">Inkscape ↗</a>
+        <a href="https://docs.astral.sh/uv/getting-started/installation/">uv ↗</a>
+        <a class="published" href="https://pypi.org/project/svg-verify-mcp/0.1.1/">PyPI ↗</a>
+        <a class="published" href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.alphadl%2Fsvg-verify-mcp/versions/0.1.1">MCP Registry ↗</a>
+      </div>
     </div>
     <div class="commands">
-      <section class="command">
-        <div><b data-zh="安装并运行示例">Install and run</b><button type="button" data-zh="复制">Copy</button></div>
-        <pre><code>python -m pip install 'git+https://github.com/alphadl/svg-verify-mcp.git@v0.1.0'
+      <section class="command pending">
+          <div><b data-zh="GitHub · 安装并自检">GitHub · install and test</b><button type="button" data-zh="复制">Copy</button></div>
+          <pre><code>python -m pip install "git+https://github.com/alphadl/svg-verify-mcp.git@v0.1.1"
+svg-verify doctor
 svg-verify demo --out review</code></pre>
-      </section>
-      <p class="reports" data-zh="分别打开 review/shared/report.html 和 review/isolated/report.html，对比两份离线报告。">Compare the offline reports in review/shared/report.html and review/isolated/report.html.</p>
+        </section>
+      <section class="command published">
+          <div><b data-zh="Python 3.10+ · 安装并自检">Python 3.10+ · install and test</b><button type="button" data-zh="复制">Copy</button></div>
+          <pre><code>python -m pip install svg-verify-mcp==0.1.1
+svg-verify doctor
+svg-verify demo --out review</code></pre>
+        </section>
+      <p class="reports" data-zh="自检会启动五个 MCP 工具并试改一颗螺栓。示例需使用新目录。对比 review/shared/report.html 和 review/isolated/report.html 查看差异。">Doctor checks all five MCP tools are available and tries one edit. Use a fresh output folder. Compare review/shared/report.html with review/isolated/report.html.</p>
+      <details>
+        <summary data-zh="一条命令配置 Codex 或 Claude Code">Set up Codex or Claude Code</summary>
+        <p data-zh="在受信任的项目目录中选择一条命令运行。已有配置文件会保留，按提示手动合并即可。">Run one command in a trusted project folder. Setup leaves existing files intact and prints an entry you can merge.</p>
+        <section class="command published">
+          <div><b>Codex</b><button type="button" data-zh="复制">Copy</button></div>
+          <pre><code>uvx --from svg-verify-mcp==0.1.1 svg-verify setup codex</code></pre>
+        </section>
+        <section class="command pending">
+          <div><b>Codex</b><button type="button" data-zh="复制">Copy</button></div>
+          <pre><code>svg-verify setup codex --launcher installed</code></pre>
+        </section>
+        <section class="command published">
+          <div><b>Claude Code</b><button type="button" data-zh="复制">Copy</button></div>
+          <pre><code>uvx --from svg-verify-mcp==0.1.1 svg-verify setup claude</code></pre>
+        </section>
+        <section class="command pending">
+          <div><b>Claude Code</b><button type="button" data-zh="复制">Copy</button></div>
+          <pre><code>svg-verify setup claude --launcher installed</code></pre>
+        </section>
+      </details>
       <details>
         <summary data-zh="查看并测试自己的文件">Inspect and export your own file</summary>
         <section class="command">
@@ -199,13 +244,58 @@ svg-verify export file.svg --out export-review</code></pre>
         </section>
       </details>
       <details>
-        <summary data-zh="接入 MCP 客户端">Connect an MCP client</summary>
+        <summary data-zh="指定 MCP 工作区">Choose a custom MCP workspace</summary>
         <p data-zh="在客户端中指定启动命令，将 ./assets 换成允许访问的本地 SVG 目录的绝对路径。">Configure this command in your client, replacing ./assets with the absolute path of the SVG directory you want to share.</p>
         <section class="command">
           <div><b>MCP · stdio</b><button type="button" data-zh="复制">Copy</button></div>
           <pre><code>svg-verify-mcp --workspace ./assets</code></pre>
         </section>
       </details>
+    </div>
+  </section>
+  <section id="integrations" class="band">
+    <div class="wrap section">
+      <div class="eyebrow" data-zh="生成工作流">Integrations</div>
+      <div class="row-title">
+        <h2 data-zh="生成之后，交付之前">Check the generated SVG</h2>
+        <a class="text-link" href="https://github.com/alphadl/svg-verify-mcp/tree/main/integrations/generators"><span data-zh="模型输出验收指南">Generator guide</span> <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="workflow-note" data-zh="以下是独立开发的静态文件适配器。它们读取已有输出，不运行模型。仅当导出复验通过后才提供候选文件。">These independent adapters read static files after generation. They run no model inference and return a candidate only after checking the saved export.</p>
+      <div class="pipeline">
+        <div>
+          <h3 data-zh="百度 Unlimited-SVG">Baidu Unlimited-SVG</h3>
+          <p data-zh="60 份公开图库样本中，51 份通过 Inkscape 和 librsvg 复验。4 份输入有误，5 份在导出后出现差异。">Of 60 public gallery files, 51 passed in Inkscape and librsvg. Four failed input checks and five changed during export.</p>
+        </div>
+        <section class="command">
+          <div><b data-zh="验收生成文件或目录">Check a generated file or folder</b><button type="button" data-zh="复制">Copy</button></div>
+          <pre><code>svg-verify-generated --source unlimited-svg output.svg --out baidu-review</code></pre>
+        </section>
+      </div>
+      <div class="pipeline">
+        <div>
+          <h3 data-zh="千问 Qwen-SVG">Qwen-SVG</h3>
+          <p data-zh="两份示例都通过了导出复验，但都没有原生文字。需编辑文字时可加 --require-text。仅支持静态图，不执行音频、动画或脚本。">Both sample exports passed. Neither had native text. Add --require-text for label editing. Audio, animation and scripts are outside the static profile.</p>
+          <a class="text-link" href="https://github.com/alphadl/svg-verify-mcp/actions/runs/53157754093/job/164611129297"><span data-zh="查看两份样例实测">Two-file run</span> ↗</a>
+        </div>
+        <section class="command">
+          <div><b data-zh="验收静态插画">Check a static illustration</b><button type="button" data-zh="复制">Copy</button></div>
+          <pre><code>svg-verify-generated --source qwen-svg lilac.svg --out qwen-review</code></pre>
+        </section>
+      </div>
+      <div class="pipeline">
+        <div>
+          <h3 data-zh="ComfyUI 节点">ComfyUI nodes</h3>
+          <p data-zh="使用 ComfyUI 的 Python 安装本项目，再替换下方命令中的路径。重启后拖入 probe-demo.json，即可在 CPU 上试改一颗螺栓。">Install the package with ComfyUI’s Python, then adjust the path in the command. Restart and drop probe-demo.json onto the canvas to try one edit on CPU.</p>
+          <div class="workflow-links">
+            <a class="text-link" href="https://github.com/alphadl/svg-verify-mcp/tree/main/integrations/comfyui"><span data-zh="节点与工作流">Node guide</span> ↗</a>
+            <a class="text-link" href="https://github.com/alphadl/svg-verify-mcp/releases/download/v0.1.1/ComfyUI-SVGVerify.zip"><span data-zh="下载节点包">Node pack</span> · .zip ↓</a>
+          </div>
+        </div>
+        <section class="command">
+          <div><b data-zh="在源码目录外安装五个节点">Install five nodes outside the source checkout</b><button type="button" data-zh="复制">Copy</button></div>
+          <pre><code>python -m svg_verify.comfyui.install --custom-nodes /path/to/ComfyUI/custom_nodes</code></pre>
+        </section>
+      </div>
     </div>
   </section>
 </main>

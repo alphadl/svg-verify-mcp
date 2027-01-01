@@ -2,9 +2,10 @@
 
 **Try a real edit on a copy. Catch changes outside the target. Reopen the saved SVG and verify it.**
 
-[Interactive demo](https://liamding.cc/svg-verify-mcp/) · [中文](https://liamding.cc/svg-verify-mcp/?lang=zh) · [100-file benchmark](benchmarks/README.md) · [MCP setup](#use-with-an-agent) · [Mesh Repair MCP](https://github.com/alphadl/mesh-repair-mcp)
+[Interactive demo](https://liamding.cc/svg-verify-mcp/) · [中文](https://liamding.cc/svg-verify-mcp/?lang=zh) · [100-file benchmark](benchmarks/README.md) · [Install](https://liamding.cc/svg-verify-mcp/#install) · [Generators and ComfyUI](#generated-svg-and-comfyui) · [Mesh Repair MCP](https://github.com/alphadl/mesh-repair-mcp)
 
 [![Release](https://img.shields.io/github/v/release/alphadl/svg-verify-mcp)](https://github.com/alphadl/svg-verify-mcp/releases/latest)
+[![CI](https://github.com/alphadl/svg-verify-mcp/actions/workflows/test.yml/badge.svg)](https://github.com/alphadl/svg-verify-mcp/actions/workflows/test.yml)
 [![License](https://img.shields.io/badge/license-MIT-137466)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-225588)](pyproject.toml)
 [![Real SVGs](https://img.shields.io/badge/real_SVGs-100-006b6e)](benchmarks/manifest.json)
@@ -20,18 +21,46 @@ Both edits change the same 363 pixels inside the target. Check the spare on the 
 
 The [source drawing](examples/bolts.svg) uses one definition 21 times. The probe copies the definition, changes a single paint and redirects only the chosen instance. Inkscape 1.4 and librsvg 2.60.0 agreed at 480 × 360. [Explore the difference map](https://liamding.cc/svg-verify-mcp/#demo).
 
-## Run it locally
+## Install
+
+[Connect Cursor or VS Code](https://liamding.cc/svg-verify-mcp/#install) · [Set up Codex or Claude Code](integrations/install/README.md) · [ComfyUI nodes](integrations/comfyui/README.md) · [Examples](https://github.com/alphadl/svg-verify-mcp/releases/download/v0.1.1/svg-verify-examples.zip)
+
+### Run it locally
 
 Install Python 3.10+, Git and **Inkscape**. Check that `inkscape --version` works in the same terminal. On Ubuntu, `sudo apt install inkscape librsvg2-bin` installs both engines. The CLI uses Inkscape by default. Add `--cross` to also require librsvg.
 
 ```sh
-python -m pip install 'git+https://github.com/alphadl/svg-verify-mcp.git@v0.1.0'
+python -m pip install "git+https://github.com/alphadl/svg-verify-mcp.git@v0.1.1"
+svg-verify doctor
 svg-verify demo --out review
 ```
 
 Open `review/shared/report.html` and `review/isolated/report.html`. The demo succeeds when it **rejects** the shared edit and **accepts** the isolated one. It runs offline with the bundled drawing. No account, GPU or model required.
 
+The doctor launches the installed server over stdio, discovers five tools and verifies one isolated edit on a temporary drawing. Use `svg-verify doctor --cross` to test both renderers.
+
 Every `--out` folder must be new. Without it, results go to stdout as JSON and the working files are discarded. The original stays untouched.
+
+## Generated SVG and ComfyUI
+
+Put verification between a generator and a save or handoff step. Both adapters accept a static SVG, a single raw or fenced response, or a folder of SVGs. Inspect `summary.json` for per-file evidence. A rejected file gets a report without a candidate.
+
+```sh
+svg-verify-generated --source unlimited-svg output-vllm.svg --out baidu-check --cross
+svg-verify-generated --source qwen-svg lilac.svg --out qwen-check --cross
+```
+
+- **[Baidu Unlimited-SVG](integrations/generators/README.md#baidu-unlimited-svg)** — 51 of 60 published gallery files passed the two-renderer round trip. Four failed input checks. Five changed during export. These are the same 60 files included in the benchmark below.
+- **[Qwen-SVG](integrations/generators/README.md#qwen-svg)** — Verify static artwork. Add `--require-text` to reject files without nonempty native SVG text. [Both pinned illustrations](https://github.com/alphadl/svg-verify-mcp/actions/runs/53157754093/job/164611129297) survived export. Neither contains native text, so a text replacement task would need a different source.
+- **[ComfyUI](integrations/comfyui/README.md)** — [Download five nodes](https://github.com/alphadl/svg-verify-mcp/releases/download/v0.1.1/ComfyUI-SVGVerify.zip), try the [canvas demo](integrations/comfyui/probe-demo.json), or connect the [Unlimited-SVG API workflow](integrations/comfyui/baidu-api.json). The [ComfyUI 0.50.0 CPU queue](https://github.com/alphadl/svg-verify-mcp/actions/runs/53157515063) passed three published model outputs, caught an outside change and blocked a failed edit downstream.
+
+To install the nodes, use ComfyUI’s Python for the package installation above, then run the following from outside the source tree. Restart ComfyUI and drag `probe-demo.json` from the installed folder onto the canvas.
+
+```sh
+python -m svg_verify.comfyui.install --custom-nodes /path/to/ComfyUI/custom_nodes
+```
+
+These independent integrations check existing output files. The tests use public examples without running model inference. They measure file behavior, not model quality.
 
 ## Check a file
 
@@ -83,7 +112,13 @@ The offline HTML report includes PNG previews. `report.json` records hashes, cha
 
 ## Use with an agent
 
-Install the package first. Use an existing, dedicated directory as the workspace. Replace the example absolute path and ensure the client can find both executables.
+After installation, run the following in a trusted project directory. Substitute `claude`, `cursor` or `vscode` for `codex` as needed. Existing config files stay intact. Add `--dry-run` for a preview.
+
+```sh
+svg-verify setup codex --launcher installed
+```
+
+The default server creates `~/svg-verify-workspace` and seeds it with `bolts.svg` if absent. For a custom workspace, use a dedicated existing folder. Replace the example absolute path below and ensure the client can find both the server and Inkscape.
 
 ```json
 {
