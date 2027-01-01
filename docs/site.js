@@ -90,6 +90,7 @@
 
   function translate() {
     one("#companion").search = zh ? "?lang=zh" : "";
+    for (const a of all(".verify-series a")) a.search = zh ? "?lang=zh" : "";
     for (const a of all("[data-picker]")) a.href = zh ? "./pick/?lang=zh" : "./pick/";
     showPrice(priceCase);
     document.documentElement.lang = zh ? "zh-CN" : "en";

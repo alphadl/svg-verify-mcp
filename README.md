@@ -170,6 +170,8 @@ The first command intentionally exits 1. By default, `verify` establishes **loca
 
 Inspect the input, edit a copy, compare the changes and reopen the export. Use the verdict for the requested operation. For a new output, check its path and export verification before delivery.
 
+For a shared [Asset Verification Report v0.1](https://liamding.cc/verify/report/v0.1/#svg-failed), download the optional [converter](https://liamding.cc/verify/report/v0.1/convert.py) and run `python convert.py svg report.json` on an SVG edit or apply report. A successful export alone cannot rule out changes outside the target. The converter reads the saved report locally and leaves the original unchanged.
+
 | Exit | Status | Meaning |
 |---:|---|---|
 | 0 | `ready` | The requested checks passed. For a saved probe or export, also require `export_verified: true`. |
@@ -256,5 +258,7 @@ The [historical v0.1.0 run](https://github.com/alphadl/svg-verify-mcp/tree/v0.1.
 [Contribute a test](CONTRIBUTING.md) · [MIT license](LICENSE)
 
 ## Related projects
+
+[**AlphaDL Verify**](https://liamding.cc/verify/) · [2D and 3D benchmarks](https://liamding.cc/verify/benchmarks/#svg-study) · [Report schema v0.1](https://liamding.cc/verify/report/v0.1/schema.json)
 
 **Working with a 3D model?** [Mesh Repair MCP](https://github.com/alphadl/mesh-repair-mcp) checks mesh defects, repairs a copy and reopens the export to verify its geometry. [Try the 3D demo](https://liamding.cc/mesh-repair-mcp/) · [Installation](https://github.com/alphadl/mesh-repair-mcp#connect-an-mcp-client)
