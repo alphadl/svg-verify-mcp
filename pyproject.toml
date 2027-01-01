@@ -4,9 +4,9 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "svg-verify-mcp"
-version = "0.1.0"
+version = "0.1.1"
 description = "Probe SVG edits, catch unintended changes, and verify Inkscape exports locally."
-readme = "README.md"
+readme = "PYPI.md"
 license = "MIT"
 requires-python = ">=3.10"
 authors = [{name = "Liang Ding"}]
@@ -21,9 +21,12 @@ Issues = "https://github.com/alphadl/svg-verify-mcp/issues"
 [project.scripts]
 svg-verify = "svg_verify.cli:main"
 svg-verify-mcp = "svg_verify.server:main"
+svg-verify-generated = "svg_verify.generators:main"
 
 [tool.setuptools]
-packages = ["svg_verify"]
+packages = ["svg_verify", "svg_verify.comfyui"]
+package-dir = {"svg_verify.comfyui" = "integrations/comfyui"}
 
 [tool.setuptools.package-data]
 svg_verify = ["bolts.svg"]
+"svg_verify.comfyui" = ["*.json", "requirements.txt", "README.md"]

@@ -1,0 +1,67 @@
+{
+  "manifest_version": "0.4",
+  "name": "svg-verify-mcp",
+  "display_name": "SVG Verify MCP",
+  "version": "0.1.1",
+  "description": "Test local SVG edits, detect unintended changes and verify saved Inkscape exports.",
+  "author": {
+    "name": "SVG Verify MCP contributors"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alphadl/svg-verify-mcp"
+  },
+  "documentation": "https://github.com/alphadl/svg-verify-mcp/blob/main/integrations/install/README.md",
+  "license": "MIT",
+  "server": {
+    "type": "uv",
+    "entry_point": "server.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "${__dirname}",
+        "server.py"
+      ],
+      "env": {
+        "SVG_VERIFY_WORKSPACE": "${user_config.project_dir}"
+      }
+    }
+  },
+  "compatibility": {
+    "runtimes": {
+      "python": ">=3.10"
+    }
+  },
+  "user_config": {
+    "project_dir": {
+      "type": "directory",
+      "title": "SVG workspace",
+      "description": "Select a dedicated folder for SVG inputs and new local reports. Install Inkscape for rendering.",
+      "required": true
+    }
+  },
+  "tools": [
+    {
+      "name": "svg_check",
+      "description": "Check the local static SVG profile."
+    },
+    {
+      "name": "svg_targets",
+      "description": "List existing drawable IDs and suggested edit boxes."
+    },
+    {
+      "name": "svg_test_editability",
+      "description": "Try a bounded edit on a copy and verify the saved result."
+    },
+    {
+      "name": "svg_verify_edit",
+      "description": "Check visible changes against an allowed box and optional reference."
+    },
+    {
+      "name": "svg_verify_export",
+      "description": "Check an Inkscape round trip in one or two renderers."
+    }
+  ]
+}

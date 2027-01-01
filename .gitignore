@@ -8,3 +8,7 @@ corpus/
 review/
 .coverage
 .pytest_cache/
+
+# Local release tools
+/mcp-publisher
+/.mcpregistry_*

@@ -8,6 +8,7 @@ from . import (__version__, svg_check, svg_targets, svg_test_editability,
                svg_verify_edit, svg_verify_export)
 from .core import run
 from .model import read_svg
+from .installer import CLIENTS, doctor, setup
 
 
 def _rect(arg):
@@ -39,6 +40,14 @@ def main(argv=None):
     parser=argparse.ArgumentParser(prog="svg-verify",description="Check local static SVG files.")
     parser.add_argument("--version",action="version",version=__version__)
     commands=parser.add_subparsers(dest="action",required=True)
+    health=commands.add_parser("doctor",help="Check renderers and run a real MCP edit on a temporary copy.")
+    health.add_argument("--cross",action="store_true",help="Also require librsvg")
+    config=commands.add_parser("setup",help="Create project MCP settings without replacing existing files.")
+    config.add_argument("client",choices=sorted(CLIENTS))
+    config.add_argument("--workspace",type=Path,help="Existing local SVG folder (default ~/svg-verify-workspace)")
+    config.add_argument("--dry-run",action="store_true",help="Preview configuration without writing files")
+    config.add_argument("--launcher",choices=("uvx","installed"),default="uvx",
+                        help="Pin a uvx command or use svg-verify-mcp already on PATH")
     for name,summary in [
         ("demo","Compare shared and isolated edits on the bundled plate."),
         ("check","Check the static SVG profile without rendering."),
@@ -69,7 +78,11 @@ def main(argv=None):
     a=vars(parser.parse_args(argv))
     action=a.pop("action")
     try:
-        if action=="demo":
+        if action=="setup":
+            result=setup(**a)
+        elif action=="doctor":
+            result=doctor(**a)
+        elif action=="demo":
             result=demo(**a)
         else:
             source=a.pop("source")

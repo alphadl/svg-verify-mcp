@@ -4,8 +4,6 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
-  release:
-    types: [published]
 
 permissions:
   contents: read
@@ -19,10 +17,10 @@ jobs:
       matrix:
         python: ["3.11", "3.12"]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: ${{ matrix.python }}
       - name: Install SVG engines
@@ -42,30 +40,63 @@ jobs:
           svg-verify demo --cross --out review
           test -s review/isolated/candidate.svg
           test -s review/shared/report.html
+          svg-verify doctor --cross
+          svg-verify-generated --source unlimited-svg review/isolated/candidate.svg --cross --out accepted
+          mkdir "$RUNNER_TEMP/custom_nodes"
+          python -m svg_verify.comfyui.install --custom-nodes "$RUNNER_TEMP/custom_nodes"
 
-  assets:
-    if: github.event_name == 'release'
-    needs: test
+  comfyui:
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[integrations]'))
     runs-on: ubuntu-24.04
-    permissions:
-      contents: write
+    timeout-minutes: 16
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: "3.12"
-      - name: Build distributions for the published tag
-        env:
-          TAG: ${{ github.event.release.tag_name }}
+      - name: Install both renderers
         run: |
-          python -m pip install build
-          python -c 'import os, tomllib; assert "v" + tomllib.load(open("pyproject.toml","rb"))["project"]["version"] == os.environ["TAG"]'
-          python -m build
-          (cd dist && sha256sum *.whl *.tar.gz > SHA256SUMS)
-      - name: Attach verified release files
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.event.release.tag_name }}
-        run: gh release upload "$TAG" dist/*.whl dist/*.tar.gz dist/SHA256SUMS
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends inkscape librsvg2-bin fonts-dejavu-core
+      - name: Install CPU ComfyUI from a checked revision
+        run: |
+          git clone --depth 1 --branch v0.50.0 https://github.com/Comfy-Org/ComfyUI.git "$RUNNER_TEMP/comfy"
+          test "$(git -C "$RUNNER_TEMP/comfy" rev-parse HEAD)" = "908b255d84823bcd8449ce149bdd1ef3706a6490"
+          python -m pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r "$RUNNER_TEMP/comfy/requirements.txt" .
+          (cd "$RUNNER_TEMP" && python -m svg_verify.comfyui.install --custom-nodes "$RUNNER_TEMP/comfy/custom_nodes")
+      - name: Run real prompts through the CPU queue
+        run: python integrations/comfyui/smoke.py --comfy "$RUNNER_TEMP/comfy" --tango
+
+  qwen:
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[integrations]'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Install both renderers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends inkscape librsvg2-bin fonts-dejavu-core
+      - name: Inspect the two pinned static examples when available
+        run: |
+          python -m pip install .
+          python integrations/generators/qwen_examples.py --out "$RUNNER_TEMP/qwen" || echo "::warning::Some signed example links were unavailable"
+          if ! compgen -G "$RUNNER_TEMP/qwen/*.svg" >/dev/null; then
+            echo "No samples downloaded. No real Qwen result." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          cd "$RUNNER_TEMP"
+          rc=0
+          svg-verify-generated --source qwen-svg qwen --out check --cross > local.json || rc=$?
+          test "$rc" = 0 || test "$rc" = 1 || test "$rc" = 3
+          jq '{total,ready,failed,needs_review,items:[.items[]|{file,status,features,export_verified,reasons}]}' check/summary.json
+          jq -e '.total > 0 and (.items | all((.status=="ready" and .export_verified and .candidate!=null) or (.status!="ready" and .candidate==null)))' check/summary.json
+          test "$(find check -name candidate.svg | wc -l)" = "$(jq .ready check/summary.json)"

@@ -1,0 +1,47 @@
+{
+  "last_node_id": 4,
+  "last_link_id": 4,
+  "nodes": [
+    {
+      "id": 1, "type": "SVGVerifyLoad", "pos": [20, 180], "size": [275, 90], "flags": {}, "order": 0, "mode": 0,
+      "inputs": [],
+      "outputs": [{"name": "svg", "type": "STRING", "links": [1, 2, 3], "slot_index": 0}],
+      "properties": {"Node name for S&R": "SVGVerifyLoad"}, "widgets_values": ["demo:bolts"]
+    },
+    {
+      "id": 2, "type": "SVGVerifyCheck", "pos": [360, 40], "size": [290, 90], "flags": {}, "order": 1, "mode": 0,
+      "inputs": [{"name": "svg", "type": "STRING", "link": 1}],
+      "outputs": [
+        {"name": "report_json", "type": "STRING", "links": null, "slot_index": 0},
+        {"name": "ready", "type": "BOOLEAN", "links": null, "slot_index": 1}
+      ],
+      "properties": {"Node name for S&R": "SVGVerifyCheck"}, "widgets_values": []
+    },
+    {
+      "id": 3, "type": "SVGVerifyProbe", "pos": [360, 210], "size": [310, 260], "flags": {}, "order": 2, "mode": 0,
+      "inputs": [{"name": "svg", "type": "STRING", "link": 2}],
+      "outputs": [
+        {"name": "report_json", "type": "STRING", "links": null, "slot_index": 0},
+        {"name": "ready", "type": "BOOLEAN", "links": null, "slot_index": 1},
+        {"name": "verified_svg", "type": "STRING", "links": [4], "slot_index": 2}
+      ],
+      "properties": {"Node name for S&R": "SVGVerifyProbe"},
+      "widgets_values": ["target", "fill", "#0568ff", "226,46,254,74", false, "#ad7d44"]
+    },
+    {
+      "id": 4, "type": "SVGVerifyCompare", "pos": [765, 110], "size": [315, 190], "flags": {}, "order": 3, "mode": 0,
+      "inputs": [
+        {"name": "before", "type": "STRING", "link": 3},
+        {"name": "after", "type": "STRING", "link": 4},
+        {"name": "expected", "type": "STRING", "link": null}
+      ],
+      "outputs": [
+        {"name": "report_json", "type": "STRING", "links": null, "slot_index": 0},
+        {"name": "ready", "type": "BOOLEAN", "links": null, "slot_index": 1}
+      ],
+      "properties": {"Node name for S&R": "SVGVerifyCompare"}, "widgets_values": ["226,46,254,74", false]
+    }
+  ],
+  "links": [[1,1,0,2,0,"STRING"], [2,1,0,3,0,"STRING"], [3,1,0,4,0,"STRING"], [4,3,2,4,1,"STRING"]],
+  "groups": [], "config": {}, "extra": {}, "version": 0.4
+}

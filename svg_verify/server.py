@@ -1,9 +1,10 @@
-"""Read local SVGs and write new review folders in an explicit workspace."""
+"""Read local SVGs and write new review folders in a dedicated workspace."""
 import argparse
 from pathlib import Path
 from typing import Literal
 from mcp.server.fastmcp import FastMCP
 from . import core, targets
+from .installer import workspace_dir
 
 
 def make_server(workspace):
@@ -81,8 +82,13 @@ def make_server(workspace):
 
 def main():
     parser=argparse.ArgumentParser(prog="svg-verify-mcp")
-    parser.add_argument("--workspace",type=Path,required=True,help="Existing local SVG directory")
-    make_server(parser.parse_args().workspace).run(transport="stdio")
+    parser.add_argument("--workspace",type=Path,help="Existing SVG directory (default ~/svg-verify-workspace)")
+    args=parser.parse_args()
+    try:
+        directory=workspace_dir(args.workspace, create=True)
+    except (ValueError, OSError) as exc:
+        parser.error(str(exc))
+    make_server(directory).run(transport="stdio")
 
 
 if __name__=="__main__":

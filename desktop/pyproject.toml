@@ -1,0 +1,5 @@
+[project]
+name = "svg-verify-desktop"
+version = "0.1.1"
+requires-python = ">=3.10"
+dependencies = ["svg-verify-mcp==0.1.1"]
