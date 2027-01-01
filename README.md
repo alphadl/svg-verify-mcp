@@ -1,8 +1,6 @@
+<img align="right" src="docs/mark.svg" width="60" height="60" alt="">
+
 # SVG Verify MCP
-
-**Edit one object in an SVG. Check that the change is visible, everything outside its box stayed the same, and the saved object can still be edited.**
-
-[Try the price picker](https://liamding.cc/svg-verify-mcp/pick/) · [中文](https://liamding.cc/svg-verify-mcp/?lang=zh) · [Install](#install) · [100 real SVGs](#100-real-svg-files) · [Agents](#use-with-an-agent) · [ComfyUI](#generated-svg-and-comfyui)
 
 [![Release](https://img.shields.io/github/v/release/alphadl/svg-verify-mcp)](https://github.com/alphadl/svg-verify-mcp/releases/latest)
 [![PyPI](https://img.shields.io/pypi/v/svg-verify-mcp?logo=pypi&logoColor=white)](https://pypi.org/project/svg-verify-mcp/)
@@ -12,7 +10,11 @@
 [![Python](https://img.shields.io/badge/Python-3.10%2B-225588)](pyproject.toml)
 [![Real SVGs](https://img.shields.io/badge/real_SVGs-100-006b6e)](benchmarks/manifest.json)
 
-A price can change from **$99** to **$1,299** in the XML while a clip hides the last digit. A blue rectangle can cover a red object and look correct until the next edit. [Compare three measured examples](https://liamding.cc/svg-verify-mcp/#price-test). SVG Verify checks the requested change on a copy, reopens it through Inkscape and makes a second, disposable edit to the same object.
+**Edit one object in an SVG. Check that the change is visible, everything outside its box stayed the same, and the saved object can still be edited.**
+
+[Try the price picker](https://liamding.cc/svg-verify-mcp/pick/) · [中文](https://liamding.cc/svg-verify-mcp/?lang=zh) · [Install](#install) · [100 real SVGs](#100-real-svg-files) · [Agents](#use-with-an-agent) · [ComfyUI](#generated-svg-and-comfyui)
+
+**AI generates. We verify.** A price can change from **$99** to **$1,299** in the XML while a clip hides the last digit. A blue rectangle can cover a red object and look correct until the next edit. [Compare three measured examples](https://liamding.cc/svg-verify-mcp/#price-test). SVG Verify checks the requested change on a copy, reopens it through Inkscape and makes a second, disposable edit to the same object.
 
 ## Install
 
@@ -166,6 +168,8 @@ The first command intentionally exits 1. By default, `verify` establishes **loca
 
 ## Read the evidence
 
+Inspect the input, edit a copy, compare the changes and reopen the export. Use the verdict for the requested operation. For a new output, check its path and export verification before delivery.
+
 | Exit | Status | Meaning |
 |---:|---|---|
 | 0 | `ready` | The requested checks passed. For a saved probe or export, also require `export_verified: true`. |
@@ -249,4 +253,8 @@ The [historical v0.1.0 run](https://github.com/alphadl/svg-verify-mcp/tree/v0.1.
 - A pass covers one requested operation. It cannot verify design intent, engineering dimensions, missing glyphs, hidden changes, every kind of clipping or editability in Figma, Illustrator or PowerPoint.
 - Use trusted inputs and current renderers. Input checks and subprocess limits do not provide system isolation. Use a locked-down environment without network access or secrets for untrusted files. Keep reports private when the art or text is confidential.
 
-[Contribute a test](CONTRIBUTING.md) · [MIT license](LICENSE) · [3D companion](https://github.com/alphadl/mesh-repair-mcp)
+[Contribute a test](CONTRIBUTING.md) · [MIT license](LICENSE)
+
+## Related projects
+
+**Working with a 3D model?** [Mesh Repair MCP](https://github.com/alphadl/mesh-repair-mcp) checks mesh defects, repairs a copy and reopens the export to verify its geometry. [Try the 3D demo](https://liamding.cc/mesh-repair-mcp/) · [Installation](https://github.com/alphadl/mesh-repair-mcp#connect-an-mcp-client)

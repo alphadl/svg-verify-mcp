@@ -50,6 +50,11 @@
       button.setAttribute("aria-pressed", String(mode === button.dataset.state));
     }
     const [heading, message] = captions[mode][Number(zh)];
+    const verdict = one("#edit-verdict");
+    verdict.hidden = mode === "original";
+    const status = mode === "isolated" ? "ready" : "failed";
+    verdict.className = "status-code " + status;
+    verdict.textContent = mode === "original" ? "" : status;
     one("#result").textContent = heading;
     one("#explanation").textContent = message;
   }
@@ -84,6 +89,7 @@
   }
 
   function translate() {
+    one("#companion").search = zh ? "?lang=zh" : "";
     for (const a of all("[data-picker]")) a.href = zh ? "./pick/?lang=zh" : "./pick/";
     showPrice(priceCase);
     document.documentElement.lang = zh ? "zh-CN" : "en";
