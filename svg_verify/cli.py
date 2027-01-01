@@ -1,0 +1,86 @@
+"""Command line interface for SVG Verify MCP."""
+import argparse
+import json
+from pathlib import Path
+import sys
+
+from . import (__version__, svg_check, svg_targets, svg_test_editability,
+               svg_verify_edit, svg_verify_export)
+from .core import run
+from .model import read_svg
+
+
+def _rect(arg):
+    try:
+        coords=[int(v) for v in arg.split(",")]
+        if len(coords)==4:
+            return coords
+    except ValueError:
+        pass
+    raise argparse.ArgumentTypeError("Expected x0,y0,x1,y1 in rendered pixels.")
+
+
+def demo(out,cross):
+    data=read_svg(Path(__file__).with_name("bolts.svg"))
+    box=[226,46,254,74]
+    if out:
+        out.mkdir(parents=True,exist_ok=False)
+    bad=run(data,operation="verify",candidate=data.replace(b"#ad7d44",b"#0568ff"),
+            box=box,cross=cross,out=out/"shared" if out else None)
+    good=run(data,operation="probe",target="target",op="fill",from_color="#ad7d44",
+             value="#0568ff",box=box,cross=cross,out=out/"isolated" if out else None)
+    passed=(good["status"]=="ready" and bad["status"]=="failed"
+            and len(bad["engines"])==1+int(cross)
+            and all(stats["outside"]>0 for stats in bad["engines"].values()))
+    return dict(status="ready" if passed else "needs_review",shared=bad,isolated=good)
+
+
+def main(argv=None):
+    parser=argparse.ArgumentParser(prog="svg-verify",description="Check local static SVG files.")
+    parser.add_argument("--version",action="version",version=__version__)
+    commands=parser.add_subparsers(dest="action",required=True)
+    for name,summary in [
+        ("demo","Compare shared and isolated edits on the bundled plate."),
+        ("check","Check the static SVG profile without rendering."),
+        ("targets","List existing target IDs and suggested edit boxes."),
+        ("export","Save a plain SVG copy and verify the reopened result."),
+        ("probe","Try a bounded edit on a copy and verify the saved file."),
+        ("verify","Compare a supplied pair with an optional approved rendering."),
+    ]:
+        p=commands.add_parser(name,help=summary,description=summary)
+        if name!="demo":
+            p.add_argument("source",type=Path)
+        if name=="targets":
+            p.add_argument("--limit",type=int,default=100)
+            p.add_argument("--offset",type=int,default=0)
+        if name=="verify":
+            p.add_argument("after",type=Path)
+            p.add_argument("--expect",type=Path,help="Approved reference SVG")
+        if name in ("verify","probe"):
+            p.add_argument("--box",type=_rect,required=True,help="x0,y0,x1,y1 in page pixels, exclusive right and bottom")
+        if name=="probe":
+            p.add_argument("--target",required=True,help="Existing SVG ID without #")
+            p.add_argument("--op",choices=["text","fill","stroke"],required=True)
+            p.add_argument("--from-color",help="Select a unique explicit paint on a use instance")
+            p.add_argument("--value",required=True,help="Replacement text or #rrggbb")
+        if name not in ("check","targets"):
+            p.add_argument("--out",type=Path,help="New folder for offline report and evidence")
+            p.add_argument("--cross",action="store_true",help="Require a second check with librsvg")
+    a=vars(parser.parse_args(argv))
+    action=a.pop("action")
+    try:
+        if action=="demo":
+            result=demo(**a)
+        else:
+            source=a.pop("source")
+            result={"check":svg_check,"targets":svg_targets,"export":svg_verify_export,
+                    "probe":svg_test_editability,"verify":svg_verify_edit}[action](source,**a)
+    except (OSError,ValueError) as exc:
+        print(json.dumps(dict(status="error",error=str(exc))),file=sys.stderr)
+        return 2
+    print(json.dumps(result,indent=2))
+    return {"ready":0,"failed":1,"needs_review":3}[result["status"]]
+
+
+if __name__=="__main__":
+    sys.exit(main())

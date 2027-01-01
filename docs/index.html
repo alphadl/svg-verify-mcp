@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SVG Verify MCP — Test local edits and reopened exports</title>
+  <meta name="description" content="Test a specific edit on a copy of a static SVG. Catch unintended changes outside a selected region and verify the file after export. Local CLI, Python and MCP tools.">
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./site.css">
+  <script defer src="./results.js"></script>
+  <script defer src="./site.js"></script>
+</head>
+<body>
+<header class="wrap mast">
+  <a class="brand" href="./"><img src="./mark.svg" width="36" height="36" alt="">SVG Verify <span>MCP</span></a>
+  <nav aria-label="Main">
+    <a href="#demo" data-zh="交互示例">Demo</a>
+    <a href="#benchmark" data-zh="实测数据">Benchmark</a>
+    <a href="#install" data-zh="安装">Install</a>
+  </nav>
+  <div class="tools">
+    <button type="button" id="language" lang="zh-CN">中文</button>
+    <a href="https://github.com/alphadl/svg-verify-mcp" class="repo" aria-label="GitHub">
+      <svg width="19" height="19" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.23.48-2.7-.95-2.7-.95-.36-.93-.89-1.18-.89-1.18-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.71 1.23 1.87.88 2.33.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.63 7.63 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.83 1.28.83 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.55.74.55 1.49v2.2c0 .21.15.45.55.38A8 8 0 0 0 8 0Z"/></svg>
+      <span>GitHub</span>
+    </a>
+  </div>
+</header>
+<main>
+  <section id="demo" class="wrap hero">
+    <div class="intro">
+      <div class="kicker"><a href="https://github.com/alphadl/svg-verify-mcp/releases/tag/v0.1.0">v0.1.0</a> <span data-zh="静态 SVG 验收">Static SVG verification</span></div>
+      <h1><span data-zh="改一颗螺栓，">Edit one bolt.</span><br><em data-zh="验证全部 21 颗。">Verify all 21.</em></h1>
+      <p data-zh="在 SVG 副本上试改。检查目标有没有变、其他区域有没有被误改，再重开 Inkscape 导出的文件复验。">Try an edit on a copy of your SVG. See what changed outside the target, then reopen the Inkscape export and check again.</p>
+      <div class="actions">
+        <a class="primary" href="#install"><span data-zh="本地运行">Run locally</span><span aria-hidden="true">↓</span></a>
+        <a class="text-link" href="#benchmark"><span data-zh="查看实测结果">See results</span> <span aria-hidden="true">↘</span></a>
+      </div>
+      <p class="aside" data-zh="命令行、Python 和 MCP 均在本地处理文件。">Run offline with the CLI, Python or MCP.</p>
+    </div>
+    <div class="experiment" data-state="shared">
+      <div class="label"><span class="cross" aria-hidden="true"></span><b data-zh="只把最上方的螺栓改成蓝色">Turn only the top bolt blue</b><button type="button" id="show-diff" aria-pressed="false" data-zh="差异图">Pixel diff</button></div>
+      <div class="board">
+        <div class="drawing">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="480" height="360" viewBox="0 0 480 360">
+  <title>Inspection plate with twenty fasteners and a spare</title>
+  <defs>
+    <g id="bolt">
+      <circle r="13" fill="#aab9bc" stroke="#657a82" stroke-width=".8"/>
+      <circle cx=".5" cy="1" r="11.7" fill="#485b60"/>
+      <path fill="#ad7d44" stroke="#403c32" stroke-width="1" d="M0-11.8 10.22-5.9V5.9L0 11.8-10.22 5.9V-5.9Z"/>
+      <path d="M-9 4.7V-5L0-10.4 8.8-5.4" stroke="#fff" stroke-width="1.1" stroke-opacity=".58" fill="none"/>
+      <path d="M-8 5.6L0 10.3 8.8 5.2V-4.6" stroke="#27302f" stroke-width="1.3" stroke-opacity=".45" fill="none"/>
+      <path d="M0-4.7 4.07-2.35V2.35L0 4.7-4.07 2.35V-2.35Z" fill="#342f27"/>
+      <path d="M-4 2.9L0 5.2 4 2.9" stroke="#fff" stroke-opacity=".72" fill="none"/>
+    </g>
+  </defs>
+  <g stroke="#8ba6aa" fill="none" stroke-width=".8">
+    <path d="M26 180H454M240 9V351" stroke-dasharray="12 4 2 4"/>
+    <path d="M12 27H29M20.5 18.5V35.5M451 27H468M459.5 18.5V35.5M12 333H29M20.5 324.5V341.5M451 333H468M459.5 324.5V341.5"/>
+    <path d="M93 34H56M93 326H56M64 34V326M60 38L68 30M60 330L68 322"/>
+    <path d="M384 180H424V261M401 286H385" stroke-dasharray="3 3"/>
+    <circle cx="424" cy="286" r="23" stroke-dasharray="4 3"/>
+    <circle cx="240" cy="180" r="151"/>
+  </g>
+  <g stroke="#263c46" stroke-width="1.4">
+    <circle cx="240" cy="184" r="145" fill="#536c72"/>
+    <circle cx="240" cy="180" r="146" fill="#91a7ac"/>
+    <circle cx="240" cy="180" r="142.5" fill="#dae4e3"/>
+    <circle cx="240" cy="180" r="139" fill="none" stroke="white" stroke-width="2"/>
+    <circle cx="240" cy="180" r="136.5" fill="none" stroke="#91a8aa" stroke-width=".65"/>
+    <circle cx="240" cy="180" r="120" fill="none" stroke="#8ca2a6" stroke-dasharray="5 3" stroke-width=".7"/>
+    <circle cx="240" cy="180" r="103" fill="none" stroke="#91a8aa" stroke-width=".65"/>
+    <circle cx="240" cy="180" r="99" fill="#57757b"/>
+    <circle cx="240" cy="177" r="97" fill="#e5ebea"/>
+    <circle cx="240" cy="177" r="94" fill="none" stroke="white" stroke-width="2"/>
+    <circle cx="240" cy="177" r="89" fill="#b4c5c9" stroke-width=".9"/>
+    <circle cx="240" cy="179" r="86" fill="#eff2ed" stroke-width=".8"/>
+    <circle cx="240" cy="179" r="82" fill="none" stroke="#96acb0" stroke-width=".7"/>
+    <path d="M223 153V132H257V153H292V207H257V228H223V207H188V153Z" fill="#acbfc1" stroke-width="1"/>
+    <circle cx="240" cy="183" r="44" fill="#57757b"/>
+    <circle cx="240" cy="179" r="44" fill="#d8e3e3"/>
+    <circle cx="240" cy="179" r="40" stroke="white" fill="none" stroke-width="1.5"/>
+    <path d="M231 148V140H249V148A32.3 32.3 0 1 1 231 148Z" fill="#536c72"/>
+    <path d="M231 152V145H249V152A30 30 0 1 1 231 152Z" fill="#fcfcf7" stroke-width=".8"/>
+  </g>
+  <g stroke="#8ca2a6" stroke-width=".7" fill="none">
+    <path d="M240 93V267M153 180H327" stroke-dasharray="14 4 2 4"/>
+    <circle cx="240" cy="180" r="70" stroke-dasharray="7 4"/>
+  </g>
+  <use id="target" xlink:href="#bolt" x="240" y="60"/>
+  <use xlink:href="#bolt" x="277.082" y="65.873"/>
+  <use xlink:href="#bolt" x="310.534" y="82.918"/>
+  <use xlink:href="#bolt" x="337.082" y="109.466"/>
+  <use xlink:href="#bolt" x="354.127" y="142.918"/>
+  <use xlink:href="#bolt" x="360" y="180"/>
+  <use xlink:href="#bolt" x="354.127" y="217.082"/>
+  <use xlink:href="#bolt" x="337.082" y="250.534"/>
+  <use xlink:href="#bolt" x="310.534" y="277.082"/>
+  <use xlink:href="#bolt" x="277.082" y="294.127"/>
+  <use xlink:href="#bolt" x="240" y="300"/>
+  <use xlink:href="#bolt" x="202.918" y="294.127"/>
+  <use xlink:href="#bolt" x="169.466" y="277.082"/>
+  <use xlink:href="#bolt" x="142.918" y="250.534"/>
+  <use xlink:href="#bolt" x="125.873" y="217.082"/>
+  <use xlink:href="#bolt" x="120" y="180"/>
+  <use xlink:href="#bolt" x="125.873" y="142.918"/>
+  <use xlink:href="#bolt" x="142.918" y="109.466"/>
+  <use xlink:href="#bolt" x="169.466" y="82.918"/>
+  <use xlink:href="#bolt" x="202.918" y="65.873"/>
+  <use xlink:href="#bolt" x="424" y="286"/>
+</svg>
+          <!-- Unmodified Inkscape difference maps from svg-verify demo. -->
+          <img class="mask shared" width="480" height="360" alt="" src="data:image/png;base64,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">
+          <img class="mask isolated" width="480" height="360" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeAAAAFoCAYAAACPNyggAAAGWklEQVR4nO3dy00jQRRAUYMIwJvJgRSQyMLBEAPBOAuyYUMGzGoWmJ88QN964pxdW5a6dlf1utq+2F/fPO8AgE1d1gsAgN9IgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAASu6gUAu93j8XbT+/05PGx6P+A1AYZFbBXFrWMPvE2AYaD98e7F9dPhPloJ8L8EGAY5De/p50IMcziEBUO8F99zvwOswQ4YFnduVO2GYQYBhkV9dTcrxLA2I2hY0HeOko2lYU0CDIv5iWCKMKxHgAEgIMAw1NPh3vNdGMwhLBjmNLr/ro2ZYRY7YBjkox2v3TDMIsAAEBBgAAgIMAAEBBgG+eiglUNYMItT0DDM6U9MCi/MJMAwlPDCbEbQABAQYFjMT7zP6x1hWI8Aw4K+M5jiC2vyDBgW9dVDVsILaxNgWNy5IRZemMEIGob4LKz+HQlmEWAY5L3ICi/MYwQNAwkuzCfAsIjH4229BGBDF/vrm+d6EQDw23gGDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABAQYAAICDAABAQYAAICDAABAQaAgAADQECAASAgwAAQEGAACAgwAAQEGAACAgwAAQEGgIAAA0BAgAEgIMAAEBBgAAgIMAAEBBgAAgIMAAEBBoCAAANAQIABICDAABD4C2YmVZkj56ZMAAAAAElFTkSuQmCC">
+          <svg class="overlay" viewBox="0 0 480 360" aria-hidden="true">
+            <path d="M226 55V46H235 M245 46H254V55 M254 65V74H245 M235 74H226V65" stroke="#131e33" stroke-width="2" fill="none"/>
+            <path d="M254 46L278 22H317" stroke="#131e33" stroke-width="1.1" fill="none"/>
+            <rect x="316" y="10" width="71" height="23" rx="3" fill="#131e33"/>
+            <text x="351.5" y="26" font-size="12" font-weight="bold" text-anchor="middle" fill="white" class="mono" data-zh="目标">TARGET</text>
+          </svg>
+          <div class="legend"><span data-zh="目标区域">Inside</span><span data-zh="误改区域">Outside</span></div>
+        </div>
+      </div>
+      <div class="controls" role="group" aria-label="Compare changes">
+        <button type="button" data-state="original" aria-pressed="false" data-zh="原图">Original</button>
+        <button type="button" data-state="shared" aria-pressed="true" data-zh="改共享定义">Edit shared</button>
+        <button type="button" data-state="isolated" aria-pressed="false" data-zh="只改单个">Edit one</button>
+      </div>
+      <div role="status" class="outcome">
+        <span class="symbol" aria-hidden="true"></span>
+        <div><strong id="result">21 linked bolts</strong><p id="explanation">The spare on the right uses the same shape.</p></div>
+      </div>
+    </div>
+  </section>
+  <section id="benchmark" class="band">
+    <div class="wrap section">
+      <div class="eyebrow" data-zh="真实文件测试">Benchmark</div>
+      <div class="row-title">
+        <h2 data-zh="100 份真实 SVG，三项检查">100 real SVGs. Three checks.</h2>
+        <a class="text-link" href="https://github.com/alphadl/svg-verify-mcp/blob/main/benchmarks/results.json"><span data-zh="查看逐项结果">Per-file results</span> <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="metrics">
+        <article>
+          <h3 data-zh="指定编辑通过">Edit verified</h3>
+          <p class="count" id="probe_ready">—</p>
+          <p data-zh="按全部样本统计验证通过的文件数。通过仅适用于本次指定操作。">Files with a verified edit, out of the full corpus. Each pass covers only the chosen edit.</p>
+        </article>
+        <article>
+          <h3 data-zh="检测到注入的误改">Unwanted edits caught</h3>
+          <p class="count" id="controls_detected">—</p>
+          <p data-zh="在目标框外插入醒目的色块。只有两套渲染器都检测到框外变化才算发现。">Tests where both renderers caught a bright square deliberately added outside the box.</p>
+        </article>
+        <article>
+          <h3 data-zh="导出复验通过">Export verified</h3>
+          <p class="count" id="export_ready">—</p>
+          <p data-zh="Inkscape 导出并重开后通过检查的文件数。检查画布、原生文字、ID、实例引用和像素。">Files that retained the page, text, IDs, use references and exact pixels after Inkscape export.</p>
+        </article>
+      </div>
+      <details id="sources">
+        <summary><span data-zh="样本来源与适用范围">Sources and limits</span></summary>
+        <ul id="source-list"></ul>
+        <p id="coverage"></p>
+        <p data-zh="两套渲染器分别对比各自的前后图像。每个像素只要有一个通道变化就计入差异。未通过的文件需要单独复核。这些结果无法衡量生成模型的整体表现。">Inkscape and librsvg each compare their own before and after images. A difference in any color or alpha channel counts as a changed pixel. Review cases that did not pass individually. These measurements do not estimate model performance.</p>
+        <p data-zh="网页顶部的法兰盘是独立制作的交互示例。页面仅演示两种改色方式，显示本地实测的 480 × 360 像素数据。">The interactive plate above is a separate example. It illustrates two edits with measurements from a local 480 × 360 render.</p>
+        <a class="text-link" href="https://github.com/alphadl/svg-verify-mcp/blob/main/benchmarks/manifest.json"><span data-zh="样本清单">Source manifest</span> <span aria-hidden="true">↗</span></a>
+      </details>
+    </div>
+  </section>
+  <section id="install" class="wrap section start">
+    <div>
+      <div class="eyebrow" data-zh="开始使用">Quick start</div>
+      <h2 data-zh="运行本地示例">Run the local demo</h2>
+      <p data-zh="先安装 Python 3.10 或更高版本、Git 和 Inkscape，确保能在终端运行 inkscape。使用全新的输出目录保存结果。">Install Python 3.10+, Git and Inkscape first. Make sure your terminal can run inkscape. Choose a fresh output directory for each run.</p>
+      <a class="text-link" href="https://github.com/alphadl/svg-verify-mcp#readme"><span data-zh="阅读使用说明">Read the guide</span> <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="commands">
+      <section class="command">
+        <div><b data-zh="安装并运行示例">Install and run</b><button type="button" data-zh="复制">Copy</button></div>
+        <pre><code>python -m pip install 'git+https://github.com/alphadl/svg-verify-mcp.git@v0.1.0'
+svg-verify demo --out review</code></pre>
+      </section>
+      <p class="reports" data-zh="分别打开 review/shared/report.html 和 review/isolated/report.html，对比两份离线报告。">Compare the offline reports in review/shared/report.html and review/isolated/report.html.</p>
+      <details>
+        <summary data-zh="查看并测试自己的文件">Inspect and export your own file</summary>
+        <section class="command">
+          <div><b data-zh="将 file.svg 替换为文件路径">Replace file.svg with a local path</b><button type="button" data-zh="复制">Copy</button></div>
+          <pre><code>svg-verify check file.svg
+svg-verify targets file.svg
+svg-verify export file.svg --out export-review</code></pre>
+        </section>
+      </details>
+      <details>
+        <summary data-zh="复现图中的局部改色">Reproduce the isolated edit</summary>
+        <p data-zh="在仓库根目录运行。坐标框使用渲染像素，顺序是左、上、右、下。">Run from the repository root. The box uses rendered pixels in left, top, right, bottom order.</p>
+        <section class="command">
+          <div><b><a href="https://github.com/alphadl/svg-verify-mcp/blob/main/examples/bolts.svg">examples/bolts.svg ↗</a></b><button type="button" data-zh="复制">Copy</button></div>
+          <pre><code>svg-verify probe examples/bolts.svg --target target --op fill --from-color '#ad7d44' --value '#0568ff' --box 226,46,254,74 --out bolt-review</code></pre>
+        </section>
+      </details>
+      <details>
+        <summary data-zh="接入 MCP 客户端">Connect an MCP client</summary>
+        <p data-zh="在客户端中指定启动命令，将 ./assets 换成允许访问的本地 SVG 目录的绝对路径。">Configure this command in your client, replacing ./assets with the absolute path of the SVG directory you want to share.</p>
+        <section class="command">
+          <div><b>MCP · stdio</b><button type="button" data-zh="复制">Copy</button></div>
+          <pre><code>svg-verify-mcp --workspace ./assets</code></pre>
+        </section>
+      </details>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <a class="brand" href="./"><img src="./mark.svg" width="26" height="26" alt="">SVG Verify <span>MCP</span></a>
+  <a href="https://github.com/alphadl/mesh-repair-mcp"><span data-zh="验证 3D 模型">Checking a 3D model?</span> <strong>Mesh Repair MCP ↗</strong></a>
+</footer>
+</body>
+</html>

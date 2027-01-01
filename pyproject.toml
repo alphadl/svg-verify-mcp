@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "svg-verify-mcp"
+version = "0.1.0"
+description = "Probe SVG edits, catch unintended changes, and verify Inkscape exports locally."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{name = "Liang Ding"}]
+dependencies = ["lxml>=5.3", "Pillow>=10.3", "mcp>=1.10,<2"]
+keywords = ["svg", "mcp", "inkscape", "editability", "verification"]
+
+[project.urls]
+Homepage = "https://liamding.cc/svg-verify-mcp/"
+Repository = "https://github.com/alphadl/svg-verify-mcp"
+Issues = "https://github.com/alphadl/svg-verify-mcp/issues"
+
+[project.scripts]
+svg-verify = "svg_verify.cli:main"
+svg-verify-mcp = "svg_verify.server:main"
+
+[tool.setuptools]
+packages = ["svg_verify"]
+
+[tool.setuptools.package-data]
+svg_verify = ["bolts.svg"]

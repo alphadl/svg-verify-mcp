@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="480" height="360" viewBox="0 0 480 360">
+  <title>Inspection plate with twenty fasteners and a spare</title>
+  <defs>
+    <g id="bolt">
+      <circle r="13" fill="#aab9bc" stroke="#657a82" stroke-width=".8"/>
+      <circle cx=".5" cy="1" r="11.7" fill="#485b60"/>
+      <path fill="#ad7d44" stroke="#403c32" stroke-width="1" d="M0-11.8 10.22-5.9V5.9L0 11.8-10.22 5.9V-5.9Z"/>
+      <path d="M-9 4.7V-5L0-10.4 8.8-5.4" stroke="#fff" stroke-width="1.1" stroke-opacity=".58" fill="none"/>
+      <path d="M-8 5.6L0 10.3 8.8 5.2V-4.6" stroke="#27302f" stroke-width="1.3" stroke-opacity=".45" fill="none"/>
+      <path d="M0-4.7 4.07-2.35V2.35L0 4.7-4.07 2.35V-2.35Z" fill="#342f27"/>
+      <path d="M-4 2.9L0 5.2 4 2.9" stroke="#fff" stroke-opacity=".72" fill="none"/>
+    </g>
+  </defs>
+  <g stroke="#8ba6aa" fill="none" stroke-width=".8">
+    <path d="M26 180H454M240 9V351" stroke-dasharray="12 4 2 4"/>
+    <path d="M12 27H29M20.5 18.5V35.5M451 27H468M459.5 18.5V35.5M12 333H29M20.5 324.5V341.5M451 333H468M459.5 324.5V341.5"/>
+    <path d="M93 34H56M93 326H56M64 34V326M60 38L68 30M60 330L68 322"/>
+    <path d="M384 180H424V261M401 286H385" stroke-dasharray="3 3"/>
+    <circle cx="424" cy="286" r="23" stroke-dasharray="4 3"/>
+    <circle cx="240" cy="180" r="151"/>
+  </g>
+  <g stroke="#263c46" stroke-width="1.4">
+    <circle cx="240" cy="184" r="145" fill="#536c72"/>
+    <circle cx="240" cy="180" r="146" fill="#91a7ac"/>
+    <circle cx="240" cy="180" r="142.5" fill="#dae4e3"/>
+    <circle cx="240" cy="180" r="139" fill="none" stroke="white" stroke-width="2"/>
+    <circle cx="240" cy="180" r="136.5" fill="none" stroke="#91a8aa" stroke-width=".65"/>
+    <circle cx="240" cy="180" r="120" fill="none" stroke="#8ca2a6" stroke-dasharray="5 3" stroke-width=".7"/>
+    <circle cx="240" cy="180" r="103" fill="none" stroke="#91a8aa" stroke-width=".65"/>
+    <circle cx="240" cy="180" r="99" fill="#57757b"/>
+    <circle cx="240" cy="177" r="97" fill="#e5ebea"/>
+    <circle cx="240" cy="177" r="94" fill="none" stroke="white" stroke-width="2"/>
+    <circle cx="240" cy="177" r="89" fill="#b4c5c9" stroke-width=".9"/>
+    <circle cx="240" cy="179" r="86" fill="#eff2ed" stroke-width=".8"/>
+    <circle cx="240" cy="179" r="82" fill="none" stroke="#96acb0" stroke-width=".7"/>
+    <path d="M223 153V132H257V153H292V207H257V228H223V207H188V153Z" fill="#acbfc1" stroke-width="1"/>
+    <circle cx="240" cy="183" r="44" fill="#57757b"/>
+    <circle cx="240" cy="179" r="44" fill="#d8e3e3"/>
+    <circle cx="240" cy="179" r="40" stroke="white" fill="none" stroke-width="1.5"/>
+    <path d="M231 148V140H249V148A32.3 32.3 0 1 1 231 148Z" fill="#536c72"/>
+    <path d="M231 152V145H249V152A30 30 0 1 1 231 152Z" fill="#fcfcf7" stroke-width=".8"/>
+  </g>
+  <g stroke="#8ca2a6" stroke-width=".7" fill="none">
+    <path d="M240 93V267M153 180H327" stroke-dasharray="14 4 2 4"/>
+    <circle cx="240" cy="180" r="70" stroke-dasharray="7 4"/>
+  </g>
+  <use id="target" xlink:href="#bolt" x="240" y="60"/>
+  <use xlink:href="#bolt" x="277.082" y="65.873"/>
+  <use xlink:href="#bolt" x="310.534" y="82.918"/>
+  <use xlink:href="#bolt" x="337.082" y="109.466"/>
+  <use xlink:href="#bolt" x="354.127" y="142.918"/>
+  <use xlink:href="#bolt" x="360" y="180"/>
+  <use xlink:href="#bolt" x="354.127" y="217.082"/>
+  <use xlink:href="#bolt" x="337.082" y="250.534"/>
+  <use xlink:href="#bolt" x="310.534" y="277.082"/>
+  <use xlink:href="#bolt" x="277.082" y="294.127"/>
+  <use xlink:href="#bolt" x="240" y="300"/>
+  <use xlink:href="#bolt" x="202.918" y="294.127"/>
+  <use xlink:href="#bolt" x="169.466" y="277.082"/>
+  <use xlink:href="#bolt" x="142.918" y="250.534"/>
+  <use xlink:href="#bolt" x="125.873" y="217.082"/>
+  <use xlink:href="#bolt" x="120" y="180"/>
+  <use xlink:href="#bolt" x="125.873" y="142.918"/>
+  <use xlink:href="#bolt" x="142.918" y="109.466"/>
+  <use xlink:href="#bolt" x="169.466" y="82.918"/>
+  <use xlink:href="#bolt" x="202.918" y="65.873"/>
+  <use xlink:href="#bolt" x="424" y="286"/>
+</svg>

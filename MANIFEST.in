@@ -1,0 +1,4 @@
+include LICENSE README.md CONTRIBUTING.md
+recursive-include examples *.svg
+recursive-include tests *.py
+recursive-include benchmarks *.py *.json *.md

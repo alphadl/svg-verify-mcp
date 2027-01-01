@@ -1,0 +1,139 @@
+# SVG Verify MCP
+
+**Try a real edit on a copy. Catch changes outside the target. Reopen the saved SVG and verify it.**
+
+[Interactive demo](https://liamding.cc/svg-verify-mcp/) · [中文](https://liamding.cc/svg-verify-mcp/?lang=zh) · [100-file benchmark](benchmarks/README.md) · [MCP setup](#use-with-an-agent) · [Mesh Repair MCP](https://github.com/alphadl/mesh-repair-mcp)
+
+[![Release](https://img.shields.io/github/v/release/alphadl/svg-verify-mcp)](https://github.com/alphadl/svg-verify-mcp/releases/latest)
+[![License](https://img.shields.io/badge/license-MIT-137466)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-225588)](pyproject.toml)
+[![Real SVGs](https://img.shields.io/badge/real_SVGs-100-006b6e)](benchmarks/manifest.json)
+
+### Turn only the top bolt blue
+
+Both edits change the same 363 pixels inside the target. Check the spare on the right.
+
+| Shared definition · 20 unintended edits | Isolated instance · only one bolt changes |
+|:---:|:---:|
+| [![All 21 bolts turn blue](examples/shared.svg)](https://liamding.cc/svg-verify-mcp/) | [![Only the top bolt turns blue](examples/isolated.svg)](https://liamding.cc/svg-verify-mcp/) |
+| **7,313 pixels changed outside** | **0 pixels changed outside** |
+
+The [source drawing](examples/bolts.svg) uses one definition 21 times. The probe copies the definition, changes a single paint and redirects only the chosen instance. Inkscape 1.4 and librsvg 2.60.0 agreed at 480 × 360. [Explore the difference map](https://liamding.cc/svg-verify-mcp/#demo).
+
+## Run it locally
+
+Install Python 3.10+, Git and **Inkscape**. Check that `inkscape --version` works in the same terminal. On Ubuntu, `sudo apt install inkscape librsvg2-bin` installs both engines. The CLI uses Inkscape by default. Add `--cross` to also require librsvg.
+
+```sh
+python -m pip install 'git+https://github.com/alphadl/svg-verify-mcp.git@v0.1.0'
+svg-verify demo --out review
+```
+
+Open `review/shared/report.html` and `review/isolated/report.html`. The demo succeeds when it **rejects** the shared edit and **accepts** the isolated one. It runs offline with the bundled drawing. No account, GPU or model required.
+
+Every `--out` folder must be new. Without it, results go to stdout as JSON and the working files are discarded. The original stays untouched.
+
+## Check a file
+
+```sh
+svg-verify check drawing.svg
+svg-verify targets drawing.svg
+svg-verify export drawing.svg --out export-review --cross
+```
+
+- **check** inspects the supported static profile, page dimensions, duplicate IDs, local links and use cycles. This step does not render the drawing.
+- **targets** lists existing drawable IDs and approximate Inkscape bounds. Review the box before approving it. If the input lacks IDs, try `targets` on a verified plain export.
+- **export** saves a plain SVG with Inkscape, reopens the bytes and checks the page, native text, original IDs, ordered use references and every rendered pixel.
+
+### Try a specific edit
+
+From a repository checkout, these commands exercise the two bundled drawings.
+
+```sh
+svg-verify probe examples/bolts.svg --target target --op fill \
+  --from-color '#ad7d44' --value '#0568ff' --box 226,46,254,74 --out bolt-review --cross
+
+svg-verify probe examples/price.svg --target price --op text \
+  --value '$1,299' --box 15,45,270,124 --out price-review
+```
+
+A box is **left, top, right, bottom** in page pixels at 96 dpi, with the right and bottom edges excluded. Coordinates start at the upper left. Leave room for the replacement. A whole-page box provides no protection outside the target.
+
+Paint probes support `fill` and `stroke` using six-digit hex values. On a shared `use`, select one explicit paint with `--from-color`. Ambiguous paints and nested IDs require an explicit edit. A pass requires changed pixels showing the requested RGB within two levels per channel. Blends can require review. Text probes require an editable leaf `text` or `tspan`, retained characters and measurable bounds inside the page.
+
+### Review an agent's output
+
+```sh
+svg-verify verify examples/bolts.svg examples/shared.svg --box 226,46,254,74 --out rejected
+svg-verify verify examples/bolts.svg examples/isolated.svg --box 226,46,254,74 --out accepted
+```
+
+The first command intentionally exits 1. By default, `verify` establishes **locality**. It requires a visible change inside the box and zero changes outside. A wrong number inside the box can pass this test. Supply `--expect approved.svg` to also require the approved appearance and native text. Use `export` separately to check the edited file after saving.
+
+## Read the evidence
+
+| Exit | Status | Meaning |
+|---:|---|---|
+| 0 | `ready` | The requested checks passed. For a saved probe or export, also require `export_verified: true`. |
+| 1 | `failed` | A requirement failed or the file is outside the supported profile. Inspect the reasons. |
+| 2 | `error` | Check the arguments, input path or output folder. |
+| 3 | `needs_review` | The available evidence is inconclusive or a required renderer was unavailable. |
+
+The offline HTML report includes PNG previews. `report.json` records hashes, changed pixel counts, bounding boxes, versions and reasons. In edit diffs, green means changed inside, red means changed outside and yellow outlines the box. A candidate may be saved for diagnosis even when it fails. **Never use file existence as a pass.**
+
+## Use with an agent
+
+Install the package first. Use an existing, dedicated directory as the workspace. Replace the example absolute path and ensure the client can find both executables.
+
+```json
+{
+  "mcpServers": {
+    "svg-verify": {
+      "command": "svg-verify-mcp",
+      "args": ["--workspace", "/absolute/path/to/assets"]
+    }
+  }
+}
+```
+
+The stdio server exposes `svg_check`, `svg_targets`, `svg_test_editability`, `svg_verify_edit` and `svg_verify_export`. File paths must be relative to the workspace. The server rejects traversal, symbolic links and existing output folders. Omit `out` for an in-memory result. Set `cross` to true to require both engines.
+
+> In bolts.svg, recolor only the top bolt with ID target from #ad7d44 to #0568ff. Keep changes within [226, 46, 254, 74]. Test a copy, save evidence in bolt-review and report any changes outside the box. Only deliver the candidate if the task and the saved export both pass.
+
+## Python
+
+```python
+from svg_verify import svg_test_editability
+
+result = svg_test_editability(
+    "examples/bolts.svg", target="target", op="fill", value="#0568ff",
+    from_color="#ad7d44", box=[226, 46, 254, 74], cross=True, out="python-review",
+)
+if result["status"] == "ready" and result["export_verified"] is True:
+    print("python-review/candidate.svg")
+else:
+    print(result["reasons"])
+```
+
+## 100 real SVG files
+
+| Check | Result |
+|---|---:|
+| Static profile passed | 96 / 100 |
+| Inkscape export verified by both renderers | 91 / 100 |
+| Selected edit verified | 76 / 95 attempted · 76 / 100 total |
+| Allowed-only control accepted | 95 / 95 |
+| Injected outside edit detected by both engines | 95 / 95 |
+
+Four files failed input checks and one had no eligible bounded target. Among the 95 attempted edits, 12 failed and 7 lacked enough visible paint evidence. [Read the method and limitations](benchmarks/README.md).
+
+The [pinned inputs](benchmarks/manifest.json) include 60 public examples from Baidu's Unlimited-SVG gallery and 40 files from Observable Plot, Tabler Icons, OpenMoji and flag-icons. The [per-file results](benchmarks/results.json) include every blocked case. The edit targets are selected by a fixed rule. The injected controls are synthetic changes to real documents. These counts do not estimate general model accuracy or performance on arbitrary user edits.
+
+## Limits and safe use
+
+- This version covers static UTF-8 SVG up to 8 MiB, 8,192 px per side and 16 megapixels. Scripts, animation, external references, embedded images, DTDs, foreign objects and some CSS are outside the profile.
+- Each engine compares its own before and after renders at the selected page resolution. Cross-checks do not require different engines to produce identical images. Fonts, renderer versions and anti-aliasing can affect results. A single changed channel counts.
+- A pass covers one requested operation. It cannot verify design intent, engineering dimensions, missing glyphs, hidden changes, every kind of clipping or editability in Figma, Illustrator or PowerPoint.
+- Use trusted inputs and current renderers. Input checks and subprocess limits do not provide system isolation. Use a locked-down environment without network access or secrets for untrusted files. Keep reports private when the art or text is confidential.
+
+[Contribute a test](CONTRIBUTING.md) · [MIT license](LICENSE) · [3D companion](https://github.com/alphadl/mesh-repair-mcp)
