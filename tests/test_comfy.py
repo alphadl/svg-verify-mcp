@@ -43,13 +43,16 @@ class NodeTests(unittest.TestCase):
         graph = json.loads((DIR/"probe-demo.json").read_text("utf-8"))
         nodes = {node["id"]:node for node in graph["nodes"]}
         for node in graph["nodes"]:
+            if node["type"] == "PreviewAny":  # Built into ComfyUI
+                self.assertEqual(node["inputs"][0]["name"], "source")
+                continue
             cls = pack.NODE_CLASS_MAPPINGS[node["type"]]
             self.assertEqual(cls.RETURN_TYPES,tuple(i["type"] for i in node["outputs"]))
             self.assertTrue(callable(getattr(cls(),cls.FUNCTION)))
         for idx, src, slot, dst, port, kind in graph["links"]:
             self.assertEqual(nodes[dst]["inputs"][port]["link"], idx)
             self.assertIn(idx, nodes[src]["outputs"][slot]["links"])
-            self.assertEqual(nodes[dst]["inputs"][port]["type"], kind)
+            self.assertIn(nodes[dst]["inputs"][port]["type"], (kind, "*"))
             self.assertEqual(nodes[src]["outputs"][slot]["type"], kind)
         api = json.loads((DIR/"baidu-api.json").read_text("utf-8"))
         self.assertEqual(api["4"]["inputs"]["svg"], ["3",0])

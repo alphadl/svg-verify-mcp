@@ -15,7 +15,7 @@ XLINK = "{http://www.w3.org/1999/xlink}href"
 MAX = 8 * 1024 * 1024
 SHAPES = {"path", "rect", "ellipse", "circle", "polygon", "polyline", "line"}
 TAGS = SHAPES | set("""
-svg g title desc defs text tspan textPath use symbol switch style
+svg g title desc metadata defs text tspan textPath use symbol switch style
 linearGradient radialGradient stop clipPath mask marker pattern filter
 feGaussianBlur feOffset feColorMatrix feComposite feMerge feMergeNode feFlood
 feBlend feDropShadow feTurbulence feDisplacementMap feMorphology
@@ -126,6 +126,8 @@ def parse(data: bytes) -> Document:
         tag = name(el)
         if el.tag != SVG+tag or tag not in TAGS:
             raise SVGError(f"Unsupported static element: {tag}")
+        if tag == "metadata" and (len(el) or el.getparent() is not root):
+            raise SVGError("Only top-level, plain text metadata is supported.")
         if "id" in el.attrib:
             key = el.get("id")
             if not ID.fullmatch(key) or key in ids:

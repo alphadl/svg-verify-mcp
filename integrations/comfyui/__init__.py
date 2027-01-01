@@ -76,7 +76,7 @@ def _output(report, candidate=None, gate=False):
     if gate and ready and (report.get("export_verified") is not True or not candidate):
         report = _failure("The verified export was not available.")
         ready = False
-    payload = json.dumps(report, ensure_ascii=True, sort_keys=True)
+    payload = json.dumps(report, ensure_ascii=True, sort_keys=True, indent=2)
     result = (payload, ready)
     if gate:
         result += (candidate if ready else _blocked(),)

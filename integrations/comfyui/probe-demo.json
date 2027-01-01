@@ -1,6 +1,6 @@
 {
-  "last_node_id": 4,
-  "last_link_id": 4,
+  "last_node_id": 5,
+  "last_link_id": 5,
   "nodes": [
     {
       "id": 1, "type": "SVGVerifyLoad", "pos": [20, 180], "size": [275, 90], "flags": {}, "order": 0, "mode": 0,
@@ -36,12 +36,18 @@
         {"name": "expected", "type": "STRING", "link": null}
       ],
       "outputs": [
-        {"name": "report_json", "type": "STRING", "links": null, "slot_index": 0},
+        {"name": "report_json", "type": "STRING", "links": [5], "slot_index": 0},
         {"name": "ready", "type": "BOOLEAN", "links": null, "slot_index": 1}
       ],
       "properties": {"Node name for S&R": "SVGVerifyCompare"}, "widgets_values": ["226,46,254,74", false]
+    },
+    {
+      "id": 5, "type": "PreviewAny", "pos": [1140, 55], "size": [465, 455], "flags": {}, "order": 4, "mode": 0,
+      "inputs": [{"name": "source", "type": "*", "link": 5}],
+      "outputs": [{"name": "STRING", "type": "STRING", "links": null, "slot_index": 0}],
+      "properties": {"Node name for S&R": "PreviewAny"}, "widgets_values": []
     }
   ],
-  "links": [[1,1,0,2,0,"STRING"], [2,1,0,3,0,"STRING"], [3,1,0,4,0,"STRING"], [4,3,2,4,1,"STRING"]],
+  "links": [[1,1,0,2,0,"STRING"], [2,1,0,3,0,"STRING"], [3,1,0,4,0,"STRING"], [4,3,2,4,1,"STRING"], [5,4,0,5,0,"STRING"]],
   "groups": [], "config": {}, "extra": {}, "version": 0.4
 }

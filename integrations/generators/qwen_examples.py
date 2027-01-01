@@ -21,6 +21,10 @@ PATHS = {
     "lilac.svg": "/qwen-svg/add-project-page/97da417-20261208T181654Z/assets/lilac.svg",
     "04spring.svg": "/qwen-svg/github/main/2ab3fa0-20261209T101332Z/assets/04spring.svg",
 }
+DIGESTS = {
+    "lilac.svg": "a509dfef016d74542774ea48b4adc6faa8d1a075f801cb8ead850c0905f3b193",
+    "04spring.svg": "a684358ae6db0f08ad7dbb3bb66b27b45a2ab79e7a2564c38186f73ba68c5012",
+}
 MAX_SIZE = 8 * 1024 * 1024
 
 
@@ -58,6 +62,8 @@ def download(out: Path) -> dict:
             data = fetch(image_url(readme, name), MAX_SIZE)
             if not re.search(br"<svg(?:\s|>)", data[:4096]):
                 raise ValueError("Response does not start with SVG")
+            if hashlib.sha256(data).hexdigest() != DIGESTS[name]:
+                raise ValueError("Unexpected example digest")
             with (out / name).open("xb") as stream:
                 stream.write(data)
             item.update(downloaded=True, sha256=hashlib.sha256(data).hexdigest(), bytes=len(data))

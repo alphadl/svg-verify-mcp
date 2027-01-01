@@ -11,7 +11,7 @@ python -m pip install svg-verify-mcp==0.1.1
 python -m svg_verify.comfyui.install --custom-nodes /path/to/ComfyUI/custom_nodes
 ```
 
-Restart ComfyUI. Drag `ComfyUI/custom_nodes/ComfyUI-SVG-Verify/probe-demo.json` onto the canvas and run it. The bundled diagram loads from `demo:bolts`. The probe isolates the top bolt and the comparison checks that the rest of the page stayed unchanged. Connect a text viewer to `report_json` or inspect the node's `text` in prompt history. Enable `cross` to require librsvg as well.
+Restart ComfyUI. Drag `ComfyUI/custom_nodes/ComfyUI-SVG-Verify/probe-demo.json` onto the canvas and run it. The bundled diagram loads from `demo:bolts`. The probe isolates the top bolt and the comparison checks that the rest of the page stayed unchanged. The built-in Preview as Text node shows the comparison report. Connect it to another node's `report_json` to inspect that step. Enable `cross` to require librsvg as well.
 
 From a checkout, install the core with `python -m pip install .`, then run `python integrations/comfyui/install.py --custom-nodes /path/to/ComfyUI/custom_nodes`. Alternatively copy this directory to `ComfyUI/custom_nodes/ComfyUI-SVG-Verify` and install its requirements in the same environment. Only install one copy. The installer refuses to overwrite an existing directory.
 

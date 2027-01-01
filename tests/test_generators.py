@@ -26,6 +26,22 @@ class AdapterTest(unittest.TestCase):
         self.input.mkdir()
         self.out = self.root / "output"
 
+    def test_metadata_is_static_and_preserved(self):
+        from svg_verify.core import check, run
+        plain = CARD.replace(PREFIX, PREFIX+b"<metadata>diagram 1</metadata>")
+        self.assertEqual(check(plain)["status"], "ready")
+        for attrs, body in [(b"", b"<script/>"), (b"", b"<g/>"),
+                            (b' href="https://example.org/"', b"remote"),
+                            (b' onload="alert(0)"', b"event")]:
+            doc = PREFIX + b"<metadata" + attrs + b">" + body + b"</metadata></svg>"
+            self.assertEqual(check(doc)["status"], "failed")
+        if shutil.which("inkscape"):
+            self.assertTrue(run(plain, operation="export")["export_verified"])
+            with patch("svg_verify.core.export_plain", return_value=CARD):
+                result = run(plain, operation="export")
+            self.assertFalse(result["export_verified"])
+            self.assertIn("Plain text metadata changed during export.", result["reasons"])
+
     def test_baidu_raw_or_fenced(self):
         for prefix in (b"", b"<image> SVG: ", b"SVG:\n"):
             for response in (CARD, b"```svg\n" + CARD + b"\n```"):
@@ -105,7 +121,7 @@ class AdapterTest(unittest.TestCase):
         wrong_host = text.replace(qwen_examples.ORIGIN, "example.org")
         with self.assertRaises(ValueError):
             qwen_examples.image_url(wrong_host, "lilac.svg")
-        with patch.object(qwen_examples, "fetch",
+        with patch.dict(qwen_examples.DIGESTS, {"04spring.svg": sha(OUTLINE)}), patch.object(qwen_examples, "fetch",
                           side_effect=[text.encode(), OSError("secret"), OUTLINE]):
             result = qwen_examples.download(self.out)
         self.assertFalse(result["samples"][0]["downloaded"])

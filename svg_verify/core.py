@@ -80,6 +80,8 @@ def _structural(a,b,r):
 
 
 def _retention(a,b,r):
+    if [n.text for n in a.root.iter(SVG+"metadata")] != [n.text for n in b.root.iter(SVG+"metadata")]:
+        _issue(r,"Plain text metadata changed during export.")
     if a.texts()!=b.texts():
         _issue(r,"Native text changed during export.")
     missing=sorted(a.ids.keys()-b.ids.keys())

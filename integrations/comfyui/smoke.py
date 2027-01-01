@@ -95,6 +95,7 @@ def run(proc, port, tango):
             "box": box, "cross": False, "from_color": "#ad7d44"}},
         "9": {"class_type": "SVGVerifyCheck", "inputs": {"svg": ["8",2]}},
     }
+    graph["16"] = {"class_type": "PreviewAny", "inputs": {"source": ["4", 0]}}
     tango_nodes = {}
     if tango:
         for idx, name in enumerate(TANGO):
@@ -116,6 +117,7 @@ def run(proc, port, tango):
     outputs = entry["outputs"]
     reports = {key:json.loads(outputs[key]["text"][0]) for key in ("2","3","4","5","7","8")}
     assert all(reports[key]["status"]=="ready" for key in ("2","3","4","5")), reports
+    assert json.loads(outputs["16"]["text"][0]) == reports["4"]
     assert reports["5"]["export_verified"] is True
     assert reports["7"]["status"]=="failed" and reports["8"]["status"]=="failed"
     assert all(v["outside"]>0 for v in reports["7"]["engines"].values())
