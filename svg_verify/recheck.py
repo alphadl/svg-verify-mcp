@@ -12,6 +12,9 @@ from .render import render
 def _trial(edit):
     """Change the same attribute again, without simply restoring the input."""
     value = edit["value"]
+    if edit["attr"] == "insert":
+        # The geometry already exists in the repaired copy. Exercise its stroke.
+        return _trial(dict(edit, attr="stroke", old=None, value=value["stroke"]))
     if edit["attr"] == "transform":
         # Change the leading displacement only. Preserve any existing
         # transform list and stay between the original and repaired positions.

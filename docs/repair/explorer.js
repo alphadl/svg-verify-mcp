@@ -116,9 +116,21 @@
     permalink.href = direct.href;
     links.append(permalink);
     td.append(links);
+    if (row.chart) {
+      td.append(node("b",t("Chart checks · internal consistency only","图表检查 · 只检查内部一致性")));
+      for (const check of row.chart) {
+        td.append(node("p", (check.status === "pass" ? "✓ " : "⚠ ") + check.code + " · " + check.message));
+      }
+    }
     for (const [id, label] of [["inkscape","Inkscape"],["librsvg","librsvg"]]) {
       const e = row.engines?.[id];
       if (!e?.before) continue;
+      const paired = row.paired?.[id];
+      if (paired) {
+        const result = {win:t("lower","降低"), tie:t("unchanged","持平"), loss:t("higher","升高")};
+        td.append(node("strong", label + " · v0.3.1 → v0.4 · " + num(paired.baseline) + " → " +
+          num(paired.candidate) + t(" RGB error · "," RGB 误差 · ") + result[paired.result]));
+      }
       const local = num(e.before.abs_error) + " → " + num(e.after?.abs_error);
       td.append(node("p",label + t(" · RGB error sum "," · RGB 绝对误差总和 ") + local
                      + t(" · Outside "," · 框外变化 ") + num(e.outside) + " px"));
@@ -141,11 +153,11 @@
     }
     if (Array.isArray(row.patches) && row.patches.length) {
       const list = node("details");
-      list.append(node("summary", t("Changed attributes","修改的属性")));
+      list.append(node("summary", t("Native edits and new paths","原生对象修改与新增路径")));
       for (const [i, edit] of row.patches.entries()) {
         const entry = node("p");
-        entry.append(node("code", "#" + edit.index + " · " + edit.attr + " · " +
-          (edit.old ?? "—") + " → " + edit.value + " · [" + edit.box.join(", ") + "]"));
+        entry.append(node("code", "#" + edit.index + " · " + edit.kind + " · " + edit.attr + " · " +
+          (edit.old ?? "—") + " → " + (edit.attr === "insert" ? JSON.stringify(edit.value) : edit.value) + " · [" + edit.box.join(", ") + "]"));
         if (row.second_edit) {
           entry.append(node("small", t(" · Second edit, Inkscape / librsvg · ", " · 二次编辑，Inkscape / librsvg · ")
             + num(row.second_edit.inkscape[i]) + " / " + num(row.second_edit.librsvg[i]) + " px"));

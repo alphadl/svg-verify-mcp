@@ -19,72 +19,14 @@ def _read_reference(path):
         return stream.read(MAX_REFERENCE_BYTES + 1)
 
 
-def _solve(data, doc, ref, initial, targets, result, area, protected, limit, frames):
-    from . import guard, moves, paints
-    from .recheck import verify_followup
-    from .reference import rgb, heatmap
-
-    # Proposals use only the source and reference. No change can widen the
-    # predeclared regions, even on subsequent passes.
-    base = rgb(initial["inkscape"])
-    proposals = (paints.propose(data, ref, base, targets, limit=96)
-                 + moves.propose(data, ref, base, targets, limit=96))
-    result["proposed"] = len(proposals)
-    text_mask = guard.mask_for(doc.size,guard.text_boxes(doc,targets))
-    pool = proposals
-    changes = guard.select(doc,targets,pool,area,protected,limit)
-    result["attempts"] = []
-    for attempt in range(4):
-        if not changes:
-            break
-        candidate = guard.patch(data,changes)
-        kept = set(range(len(changes)))
-        staged, reports, region_stats = {}, {}, {}
-        for engine, before in initial.items():
-            staged[engine]=render(candidate,*doc.size,engine)
-            stats,details = guard.inspect(ref,before,staged[engine],changes,text_mask)
-            reports[engine]=stats
-            region_stats[engine]=details
-            if stats["outside"]:
-                raise SVGError(f"{engine}: changes escaped the proposed regions. No file released.")
-            kept.intersection_update(i for i,x in enumerate(details) if x["passed"])
-        result["attempts"].append(dict(tested=len(changes), passed=len(kept)))
-        if len(kept)==len(changes):
-            evidence={k:{**result["engines"][k],**reports[k]} for k in initial}
-            proof = guard.verify(data,candidate,changes,initial,staged,ref,evidence)
-            for i,e in enumerate(changes):
-                e["evidence"]={k:stats[i] for k,stats in region_stats.items()}
-            threshold = result.get("max_mae")
-            if threshold is not None and any(v["after"]["mae"]>threshold for v in evidence.values()):
-                result["proposed_mae"]={k:v["after"]["mae"] for k,v in evidence.items()}
-                raise SVGError("The candidate exceeds the requested maximum RGB MAE. Hold delivery.")
-            proof["followup"] = verify_followup(candidate, changes, staged, text_mask)
-            result.update(proof, engines=evidence, edits=changes, outcome="improved",
-                          candidate_sha256=sha(candidate), deliverable=True)
-            if frames is not None:
-                frames["after"]=rgb(staged["inkscape"])
-                frames["residual"]=heatmap(ref,frames["after"])
-            return candidate
-        # Reject individual regressions, then render the reduced set again.
-        # Only disjoint, independently improving objects can proceed.
-        bad = {c["index"] for i,c in enumerate(changes) if i not in kept}
-        pool = [p for p in pool if p["index"] not in bad]
-        if attempt < 2:
-            changes = guard.select(doc,targets,pool,area,protected,limit)
-        else:
-            changes = [c for i,c in enumerate(changes) if i in kept]
-        del staged
-    result.update(status="needs_review",outcome="withheld")
-    result["reasons"].append("No safe gain confirmed. Inspect the difference map and protected regions.")
-    return None
-
-
 def run_reference(data:bytes, reference:bytes, *, operation="repair", align="strict", cross=True, box=None,
-                  protect=None, limit=24, max_mae=None, out=None):
+                  protect=None, limit=24, max_mae=None, out=None, chart=None):
     """Compare, localize, repair, or deliver with a user-specified absolute tolerance."""
     from .reference import heatmap, load_reference, locate, metrics, rgb
     if operation not in ("compare","diagnose","repair","deliver"):
         raise ValueError("Unknown reference operation.")
+    if operation == "compare" and chart is not None:
+        raise ValueError("Use diagnose, repair or deliver to check chart facts.")
     fixing = operation in ("repair","deliver")
     if type(cross) is not bool or (fixing and not cross):
         raise ValueError("Repair and delivery require both renderers.")
@@ -131,7 +73,7 @@ def run_reference(data:bytes, reference:bytes, *, operation="repair", align="str
             frames.update(reference=ref,before=primary,heatmap=heatmap(ref,primary))
         exact=all(v["before"]["abs_error"]==0 for v in r["engines"].values())
         targets=[]
-        if operation!="compare" and not exact:
+        if operation!="compare" and (not exact or operation=="deliver" or chart is not None):
             phase="diagnose"
             _,d = prepare(data,cross=cross)
             if d["status"]=="ready":
@@ -141,7 +83,22 @@ def run_reference(data:bytes, reference:bytes, *, operation="repair", align="str
                 r.update(status="needs_review",outcome="withheld")
             r["object_count"]=len(targets)
         r["regions"]=locate(ref,primary,targets)
-        if exact:
+        if operation != "compare" and targets:
+            from . import charts
+            phase = "chart"
+            r["chart"] = charts.analyze(data, targets, chart)
+            if operation == "diagnose" and not exact:
+                from .solver import additions
+                r["suggestions"] = additions(doc, ref, primary, targets, advisory=True)[:48]
+            findings = r["chart"]["checks"]
+            mismatch = any(c["code"].startswith("contract") and c["status"]=="review"
+                           for c in findings)
+            if (chart is not None and mismatch) or (
+                    operation == "deliver" and r["chart"]["status"] == "review"):
+                raise SVGError("Review chart labels or values before delivery. See chart checks.")
+        if chart is not None and not targets:
+            raise SVGError("The supplied chart contract could not be verified.")
+        if exact and r["status"] == "ready":
             r.update(outcome="matched")
             r["scope"]="Exact RGB match at the tested page size on white. No repair needed."
             if operation=="deliver":
@@ -153,7 +110,11 @@ def run_reference(data:bytes, reference:bytes, *, operation="repair", align="str
                 saved=data
         elif fixing and targets:
             phase="repair"
-            saved=_solve(data,doc,ref,initial,targets,r,area,protected,limit,frames)
+            from .solver import solve
+            saved=solve(doc,ref,initial,targets,r,area,protected,limit,frames,chart)
+            if saved and r["chart"]["status"] == "review":
+                r["deliverable"] = False
+                r["reasons"].append("Only visual changes were accepted. Review the unresolved chart checks.")
     except (SVGError,RenderError) as exc:
         hard = phase=="input" or (phase=="reference" and "aspect ratio" not in str(exc))
         r.update(status="failed" if hard else "needs_review", outcome="blocked" if hard else "withheld",
@@ -177,17 +138,17 @@ def svg_compare(path,reference,*,align="strict",cross=False,out=None):
     return _run(path,reference,align=align,operation="compare",cross=cross,out=out)
 
 
-def svg_diagnose(path,reference,*,align="strict",cross=False,out=None):
+def svg_diagnose(path,reference,*,align="strict",cross=False,out=None,chart=None):
     """Locate residuals and nearby editable object handles."""
-    return _run(path,reference,align=align,operation="diagnose",cross=cross,out=out)
+    return _run(path,reference,align=align,operation="diagnose",cross=cross,out=out,chart=chart)
 
 
-def svg_repair(path,reference,*,align="strict",box=None,protect=None,limit=24,out=None):
-    """Return reversible, dual-renderer local improvements where supported."""
-    return _run(path,reference,align=align,operation="repair",box=box,protect=protect,limit=limit,out=out)
+def svg_repair(path,reference,*,align="strict",box=None,protect=None,limit=24,out=None,chart=None):
+    """Recover missing rules, align native labels and repair local paint and positions."""
+    return _run(path,reference,align=align,operation="repair",box=box,protect=protect,limit=limit,out=out,chart=chart)
 
 
-def svg_deliver(path,reference,*,align="strict",max_mae,box=None,protect=None,limit=24,out=None):
+def svg_deliver(path,reference,*,align="strict",max_mae,box=None,protect=None,limit=24,out=None,chart=None):
     """Also enforce a specified upper bound on the post-repair mean RGB error."""
     return _run(path,reference,align=align,operation="deliver",box=box,protect=protect,limit=limit,
-                max_mae=max_mae,out=out)
+                max_mae=max_mae,out=out,chart=chart)

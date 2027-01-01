@@ -1,5 +1,6 @@
 """Build the static gallery data from recorded measurements, without network access."""
 import json
+from hashlib import sha256
 from pathlib import Path
 
 from benchmarks.repair import pairs, summary
@@ -13,6 +14,11 @@ def build():
     rows = run["rows"]
     if summary(rows) != run["summary"]:
         raise ValueError("Recorded totals do not match the measurements.")
+    paired = json.loads((ROOT / "benchmarks/versus-031.json").read_bytes())
+    digest = sha256((ROOT / "benchmarks/repairs.json").read_bytes()).hexdigest()
+    if paired["candidate_sha256"] != digest:
+        raise ValueError("Regenerate the v0.3.1 comparison after updating the measurements.")
+    comparisons = {r["id"]: r["engines"] for r in paired["rows"]}
     gallery = []
     for row, (source, ref) in zip(rows, pairs(), strict=True):
         if (row["id"], row["source_sha256"], row["reference_sha256"]) != (
@@ -20,6 +26,10 @@ def build():
         ):
             raise ValueError("Gallery sources differ from the pinned inputs.")
         item = {k: row[k] for k in ("id", "category", "status", "outcome", "edits", "reasons", "patches")}
+        item["paired"] = {k: {z: v[z] for z in ("baseline", "candidate", "result")}
+                          for k,v in comparisons[row["id"]].items()}
+        if row.get("chart", {}).get("detected"):
+            item["chart"] = row.get("chart_after", row["chart"])["checks"]
         item.update(svg=source["url"], reference=ref["reference"])
         item["engines"] = {}
         for name, engine in row["engines"].items():

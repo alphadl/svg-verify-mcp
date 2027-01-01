@@ -30,7 +30,7 @@ def contains(a, b):
     return a[0] <= b[0] and a[1] <= b[1] and a[2] >= b[2] and a[3] >= b[3]
 
 
-def text_boxes(doc, targets):
+def text_boxes(doc, targets, moved=()):
     """Include indirect text reached via use, groups and nested symbols."""
     nodes=list(doc.root.iter())
     seen={}
@@ -58,7 +58,7 @@ def text_boxes(doc, targets):
         if (i not in measured and name(n) in ("text", "use") and has_text(n)
                 and not any(name(a) in _NON_DRAWING for a in n.iterancestors())):
             raise SVGError("Cannot establish bounds for all text instances. No file released.")
-    return [t["box"] for t in targets if has_text(nodes[t["index"]])]
+    return [t["box"] for t in targets if t["index"] not in moved and has_text(nodes[t["index"]])]
 
 
 def _covers_neighbor(t, union, targets):
@@ -69,6 +69,22 @@ def _covers_neighbor(t, union, targets):
     landing=(a+dx,b+dy,c+dx,d+dy)
     return any(other["index"]!=t["index"] and contains(landing,other["box"])
                and not contains(t["box"],other["box"]) for other in targets)
+
+
+def _validate_line(value):
+    """Only an independent straight path with a finite, solid stroke may be added."""
+    if not isinstance(value, dict) or set(value) != {
+            "d", "stroke", "fill", "stroke-linecap", "stroke-width"}:
+        raise SVGError("Unsupported geometry patch.")
+    if (not all(isinstance(v, str) for v in value.values()) or
+            value["fill"] != "none" or value["stroke-linecap"] != "butt" or
+            not HEX.fullmatch(value["stroke"]) or
+            not re.fullmatch(NUMBER, value["stroke-width"]) or
+            not 0 < float(value["stroke-width"]) < 1e7):
+        raise SVGError("Invalid geometry paint.")
+    line = re.fullmatch(rf"M\s*({NUMBER})[\s,]+({NUMBER})\s*[HV]\s*({NUMBER})\s*", value["d"])
+    if not line or not all(abs(float(v)) < 1e9 for v in line.groups()):
+        raise SVGError("Invalid geometry coordinates.")
 
 
 def select(doc, targets, proposals, allowed, protected, limit):
@@ -82,20 +98,37 @@ def select(doc, targets, proposals, allowed, protected, limit):
     result, total = [], 0
     page = math.prod(doc.size)
     for q in sorted(proposals, key=lambda s: (-s["score"], s["index"], s["attr"])):
+        b = _box(q["box"], doc.size)
+        if not contains(allowed,b) or any(overlaps(b,p) for p in protected):
+            continue
+        if area(b)*3 > page or (total+area(b))*5 > page*2:
+            continue
+        if any(q["index"]==j["index"] or overlaps(b,j["box"]) for j in result):
+            continue
+        if not math.isfinite(q["score"]) or q["score"] <= 0:
+            continue
+        attr, value = q["attr"], q["value"]
+        if attr == "insert":
+            _validate_line(value)
+            if (q["id"] in doc.ids or q["index"] < len(nodes)
+                    or any(contains(b, t["box"]) for t in targets)):
+                continue
+            result.append(dict(index=q["index"], id=q["id"], kind="path", box=list(b),
+                               attr=attr, old=None, value=value, reason=q["reason"]))
+            total += area(b)
+            if len(result) >= limit:
+                break
+            continue
         t = mapping.get(q["index"])
-        if not t or t["id"] != q["id"] or t["kind"] not in SHAPES | {"use"}:
+        if not t or t["id"] != q["id"] or t["kind"] not in SHAPES | {"use","text"}:
+            continue
+        if t["kind"] == "text" and attr != "transform":
             continue
         n = nodes[t["index"]]
         if len(n) or any(s.get("id") in linked for s in (n,*n.iterancestors())):
             continue
-        b = _box(q["box"], doc.size)
-        if not contains(allowed,b) or any(overlaps(b,p) for p in protected):
+        if not overlaps(b,t["box"]):
             continue
-        if not overlaps(b,t["box"]) or area(b)*3 > page or (total+area(b))*5 > page*2:
-            continue
-        if any(t["index"]==j["index"] or overlaps(b,j["box"]) for j in result):
-            continue
-        attr, value = q["attr"], q["value"]
         old = n.get(attr)
         if attr in ("fill","stroke"):
             if t["kind"] == "use" or not HEX.fullmatch(value):
@@ -109,7 +142,7 @@ def select(doc, targets, proposals, allowed, protected, limit):
                 continue
         else:
             continue
-        if value == old or not math.isfinite(q["score"]) or q["score"] <= 0:
+        if value == old:
             continue
         result.append(dict(index=t["index"], id=t["id"], kind=t["kind"], box=list(b),
                            attr=attr, old=old, value=value, reason=q["reason"]))
@@ -120,13 +153,31 @@ def select(doc, targets, proposals, allowed, protected, limit):
 
 
 def patch(data, changes, reverse=False):
-    """Only touch listed attributes. Keep comments and the document hierarchy."""
+    """Replay the precise attribute edits and append or remove validated paths."""
     doc = parse(data)
     parser = ET.XMLParser(resolve_entities=False, load_dtd=False, no_network=True,
                           strip_cdata=False, encoding="UTF-8")
     root = ET.fromstring(data,parser)
     nodes = [n for n in root.iter() if isinstance(n.tag,str)]
+    expected_ids = list(doc.ids)
     for edit in changes:
+        if edit["attr"] == "insert":
+            _validate_line(edit["value"])
+            attrs = {"id": edit["id"], **edit["value"]}
+            if reverse:
+                n = doc.ids.get(edit["id"])
+                if (n is None or n.tag != SVG+"path" or dict(n.attrib) != attrs or len(n)
+                        or n.getparent() is not doc.root or edit["index"] >= len(nodes)
+                        or nodes[edit["index"]].get("id") != edit["id"]):
+                    raise SVGError("The recovered path no longer matches the patch.")
+                root.remove(nodes[edit["index"]])
+                expected_ids.remove(edit["id"])
+            else:
+                if edit["index"] != len(nodes) or edit["id"] in expected_ids:
+                    raise SVGError("Invalid new path index or ID.")
+                nodes.append(ET.SubElement(root, SVG+"path", attrs))
+                expected_ids.append(edit["id"])
+            continue
         n = nodes[edit["index"]]
         key = edit["attr"]
         old, new = edit["old"], edit["value"]
@@ -141,7 +192,7 @@ def patch(data, changes, reverse=False):
     result = ET.tostring(root.getroottree(), encoding="UTF-8")
     other = parse(result)
     if (doc.viewport != other.viewport or doc.texts() != other.texts()
-            or list(doc.ids) != list(other.ids)):
+            or expected_ids != list(other.ids)):
         raise SVGError("The patch altered page geometry, original IDs or native text.")
     return result
 

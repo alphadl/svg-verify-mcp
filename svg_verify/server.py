@@ -117,29 +117,34 @@ def make_server(workspace):
         return repair.svg_compare(resolve(path),resolve(reference),align=align,cross=cross,out=folder(out))
 
     @app.tool()
-    def svg_diagnose(path:str, reference:str, cross:StrictBool=False, align:Literal["strict","contain"]="strict", out:str|None=None) -> dict:
-        """Find differing regions and nearby SVG object IDs. These are hypotheses.
+    def svg_diagnose(path:str, reference:str, cross:StrictBool=False, align:Literal["strict","contain"]="strict", out:str|None=None,
+                     chart:dict|None=None) -> dict:
+        """Locate differences and proposed lines or native label shifts. Optional chart checks original IDs.
         Use svg_repair with an explicit box or protected areas for a local attempt."""
-        return repair.svg_diagnose(resolve(path),resolve(reference),align=align,cross=cross,out=folder(out))
+        return repair.svg_diagnose(resolve(path),resolve(reference),align=align,cross=cross,out=folder(out),chart=chart)
 
     @app.tool()
     def svg_repair(path:str, reference:str, box:list[StrictInt]|None=None,
-                   protect:list[list[StrictInt]]|None=None, limit:StrictInt=24, align:Literal["strict","contain"]="strict", out:str|None=None) -> dict:
-        """Try reversible local paint and position repairs against an aligned image.
+                   protect:list[list[StrictInt]]|None=None, limit:StrictInt=24, align:Literal["strict","contain"]="strict", out:str|None=None,
+                     chart:dict|None=None) -> dict:
+        """Try reversible geometry, native label, paint and position repairs.
+        Optional chart contract uses labels {ID: text} or bars {ID: value} with
+        zero_y and pixels_per_unit in rendered page pixels. Never guess values.
         Page pixel boxes are left,top,right,bottom, exclusive at right and bottom.
         Protect is a list of regions to leave untouched. Both renderers required.
         With out, save a candidate only after all checks pass. Inspect residuals."""
         return repair.svg_repair(resolve(path),resolve(reference),align=align,box=box,protect=protect,
-                                 limit=limit,out=folder(out))
+                                 limit=limit,out=folder(out),chart=chart)
 
     @app.tool()
     def svg_deliver(path:str, reference:str, max_mae:StrictFloat, box:list[StrictInt]|None=None,
-                    protect:list[list[StrictInt]]|None=None, limit:StrictInt=24, align:Literal["strict","contain"]="strict", out:str|None=None) -> dict:
+                    protect:list[list[StrictInt]]|None=None, limit:StrictInt=24, align:Literal["strict","contain"]="strict", out:str|None=None,
+                     chart:dict|None=None) -> dict:
         """Apply the same repair and require a user-specified mean absolute RGB error
         ceiling (0 to 255) in BOTH engines. Never relax a user's acceptance threshold.
-        This checks visual similarity only, not meaning or correctness of values."""
+        Check optional chart labels and calibrated vertical bars. Unresolved chart findings block delivery."""
         return repair.svg_deliver(resolve(path),resolve(reference),align=align,max_mae=max_mae,
-                                  box=box,protect=protect,limit=limit,out=folder(out))
+                                  box=box,protect=protect,limit=limit,out=folder(out),chart=chart)
 
     return app
 

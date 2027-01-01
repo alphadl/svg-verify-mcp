@@ -25,7 +25,10 @@ def build(out):
     assert "ComfyUI-SVG-Verify/__init__.py" in nodes
     nodes["ComfyUI-SVG-Verify/LICENSE"] = ROOT/"LICENSE"
     bundle(out / "ComfyUI-SVGVerify.zip", nodes)
-    bundle(out / "svg-verify-examples.zip", {p.name: p for p in (ROOT/"examples").iterdir() if p.suffix in (".svg",".png")})
+    examples = {p.name: p for p in (ROOT/"examples").iterdir() if p.suffix in (".svg",".png",".json")}
+    examples.update({p.name: p for p in (ROOT/"docs"/"repair").glob("daily*")
+                     if p.name in {"daily.svg", "daily.png", "daily.json", "daily-fixed.svg"}})
+    bundle(out / "svg-verify-examples.zip", examples)
 
 
 if __name__ == "__main__":

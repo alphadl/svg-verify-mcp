@@ -1,17 +1,17 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.alphadl/svg-verify-mcp",
-  "description": "Compare SVGs with source images, locate differences and verify reversible local repairs.",
+  "description": "Repair missing SVG lines, align live text and check chart values against reference data.",
   "repository": {
     "url": "https://github.com/alphadl/svg-verify-mcp",
     "source": "github"
   },
-  "version": "0.3.1",
+  "version": "0.4.0",
   "packages": [
     {
       "registryType": "pypi",
       "identifier": "svg-verify-mcp",
-      "version": "0.3.1",
+      "version": "0.4.0",
       "transport": {
         "type": "stdio"
       }

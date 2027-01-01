@@ -1,0 +1,13 @@
+{
+  "bars": {
+    "current-01": 68,
+    "current-02": 106,
+    "current-03": 79,
+    "current-04": 128,
+    "current-05": 115,
+    "current-06": 159
+  },
+  "zero_y": 264,
+  "pixels_per_unit": 1,
+  "tolerance_px": 1
+}

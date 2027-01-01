@@ -1,5 +1,12 @@
 # SVG Verify MCP
 
+## v0.4.0 · 2027-01-02
+
+- Recover high-confidence missing straight rules on light backgrounds and realign isolated native labels with dual-engine visibility checks. Try smaller solid-paint adjustments when the first estimate fails.
+- Check chart structure, protect data marks and keep legend swatches tied to series. Supply optional `chart` facts through Python and MCP or `--chart` through the CLI. Unresolved chart warnings block delivery.
+- Expose diagnosis suggestions, checks and review reasons in local reports. Keep the ten MCP tool names and existing command defaults.
+- Replay 60 reference pairs against v0.3.1. Both engines recorded 24 wins, 31 ties and one regression, with four invalid inputs. Publish an individual edit audit and a [paired breakdown](benchmarks/versus-031.json).
+
 ## v0.3.1 · 2027-01-02
 
 - Withhold repairs if bounds are unavailable for text that may be visible inside hidden groups or repeated through linked paint and clipping resources.

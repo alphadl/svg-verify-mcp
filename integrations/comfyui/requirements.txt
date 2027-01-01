@@ -1,1 +1,1 @@
-svg-verify-mcp==0.3.1
+svg-verify-mcp==0.4.0

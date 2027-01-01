@@ -1,5 +1,5 @@
 include LICENSE README.md CONTRIBUTING.md
-recursive-include examples *.svg *.png
+recursive-include examples *.svg *.png *.json
 recursive-include tests *.py
 recursive-include benchmarks *.py *.json *.md
 include PYPI.md server.json
@@ -9,3 +9,4 @@ recursive-include scripts *.py *.sh
 
 include svg_verify/picker.html
 include docs/repair/results.js
+include docs/repair/daily.svg docs/repair/daily-fixed.svg docs/repair/daily.png docs/repair/daily.json

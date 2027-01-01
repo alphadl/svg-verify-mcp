@@ -10,30 +10,50 @@
 [![Python](https://img.shields.io/badge/Python-3.10%2B-225588)](pyproject.toml)
 [![Real SVGs](https://img.shields.io/badge/real_SVGs-100-006b6e)](benchmarks/manifest.json)
 
-**Repair a generated SVG against its reference image. Keep it editable.** Find the differences, correct local colors and positions, then check the exported copy in Inkscape and librsvg. Every accepted repair gets a second edit on a disposable copy.
+**Repair a generated SVG against its reference image. Keep it editable.** Recover missing lines, reposition native text and check chart values. Inkscape and librsvg verify each local change, the export and another edit on a copy.
 
-[Try the repair demo](https://liamding.cc/svg-verify-mcp/repair/) · [中文](https://liamding.cc/svg-verify-mcp/?lang=zh) · [Install](#install) · [60 image pairs](#60-image-pairs) · [Pick an object](https://liamding.cc/svg-verify-mcp/pick/) · [Agents](#use-with-an-agent) · [ComfyUI](#generated-svg-and-comfyui)
+[Try the repair](https://liamding.cc/svg-verify-mcp/repair/#daily) · [中文](https://liamding.cc/svg-verify-mcp/?lang=zh) · [Install](#install) · [v0.4 vs v0.3.1](#60-image-pairs) · [Pick an object](https://liamding.cc/svg-verify-mcp/pick/) · [Agents](#use-with-an-agent) · [ComfyUI](#generated-svg-and-comfyui)
 
-| Before · wrong color and position | After · repaired editable SVG |
+| Before · missing baseline and misplaced label | After · one new path and two edited objects |
 |:---:|:---:|
-| [![A chart with an orange April bar and a shifted June marker](examples/repair.svg)](https://liamding.cc/svg-verify-mcp/repair/) | [![The April bar is blue and the June marker lines up with its bar](docs/repair/candidate.svg)](https://liamding.cc/svg-verify-mcp/repair/) |
+| [![Thursday's value is too high and the bar is orange](docs/repair/daily.svg)](https://liamding.cc/svg-verify-mcp/repair/#daily) | [![The baseline is restored and Thursday's label is aligned above its blue bar](docs/repair/daily-fixed.svg)](https://liamding.cc/svg-verify-mcp/repair/#daily) |
 
-On this **synthetic chart** ([reference PNG](examples/reference.png)), SVG Verify changed one fill and moved the June marker 6 px left. At 640 × 320, both renderers went from **3,388 different pixels to zero**. All changes stayed inside two small regions. The output remains an SVG with separately editable objects.
+On this **synthetic chart**, v0.4 restored the baseline, moved Thursday’s 120 down 16 px and restored the blue fill. Six bar heights and six labels matched the [supplied values](docs/repair/daily.json). No pixels changed outside the repair boxes. Inkscape matched the [reference](docs/repair/daily.png) exactly. librsvg retained small differences around the text.
 
 ## Install
 
 Use Python 3.10+ with [Inkscape](https://inkscape.org/release/) and librsvg on PATH as `inkscape` and `rsvg-convert`. On Ubuntu, run `sudo apt install inkscape librsvg2-bin`.
 
 ```sh
-python -m pip install svg-verify-mcp==0.3.1
+python -m pip install svg-verify-mcp==0.4.0
 svg-verify doctor --cross
 ```
 
 Doctor starts the MCP server, checks that all ten tools are present and tests a temporary drawing. Comparison and diagnosis use Inkscape by default. Add `--cross` to measure with both renderers. **Repair and delivery always require both.**
 
+## Repair with chart data
+
+Download [daily.svg](https://liamding.cc/svg-verify-mcp/repair/daily.svg), [daily.png](https://liamding.cc/svg-verify-mcp/repair/daily.png) and [daily.json](https://liamding.cc/svg-verify-mcp/repair/daily.json) into one folder.
+
+```sh
+svg-verify diagnose daily.svg --reference daily.png --chart daily.json --out findings
+svg-verify repair daily.svg --reference daily.png --chart daily.json --out daily-review
+```
+
+Use `--chart` on `diagnose`, `repair` or `deliver`. In Python and MCP, pass the same object as `chart`. A minimal example for the Thursday bar follows.
+
+```json
+{"labels":{"thu-value":"120"},"bars":{"thu":120},"zero_y":250,"pixels_per_unit":1,"tolerance_px":1}
+```
+
+- **Geometry.** Strong, continuous evidence on a light background can add a separate horizontal or vertical path. Curves, inferred connections and missing words remain manual.
+- **Text.** A simple, unlinked text element can move up to 18 page pixels per axis when reference ink identifies a clear destination. The verifier tests whether its ink remains visible in both engines. It preserves the string and font. Outlined lettering, multi-span reflow and OCR are outside this scope.
+- **Charts.** Supply original SVG IDs for exact label strings, calibrated vertical rectangle bars or both. Positive values extend up from `zero_y`. Scale uses page pixels per unit. The default tolerance is 1 px, adjustable from 0 to 8. Unsupported marks and conflicting supplied values block the repair. The tool never rewrites a number to fit an image.
+- **Without supplied data**, the verifier checks recognizable tick order and spacing, value ordering and legend links where possible. It locks identified marks against movement. `unknown` means insufficient evidence. `pass` covers only the recorded checks. A structural warning can leave a visual preview with `deliverable: false` and blocks `deliver`. Inspect `chart.checks`, `chart_after` and the residual image.
+
 ## Repair the chart
 
-Run in a fresh directory. Only the two downloads need a network connection.
+The separate six-month example below exercises color and position changes. Pass [orders.json](examples/orders.json) with `--chart` to check its six current-year bars.
 
 ```sh
 curl -fL https://liamding.cc/svg-verify-mcp/repair/repair.svg -o repair.svg
@@ -47,7 +67,7 @@ Open `review/report.html` for the original, reference, repaired rendering and re
 |---|---|---|
 | `compare` | `svg_compare` | Measure the difference and draw a heatmap. A completed comparison can still show errors. |
 | `diagnose` | `svg_diagnose` | Locate differences and suggest nearby SVG objects to inspect. Several objects can share a region. |
-| `repair` | `svg_repair` | Try solid fill or stroke adjustments and small translations on a copy. Check each patch and the full page. |
+| `repair` | `svg_repair` | Recover straight strokes, move labels or shapes and adjust solid paints on a copy. Check each patch and the full page. |
 | `deliver` | `svg_deliver` | Apply the same checks and enforce your maximum mean absolute RGB error in both renderers. |
 
 ```sh
@@ -65,36 +85,39 @@ The third command permits only the April fix and protects the June marker. The f
 - **Acceptance.** Each accepted region and the entire page must improve in both renderers. Pixels outside the selected regions and previously exact matches must stay unchanged. The verifier also guards close matches, preserves native text, checks the exported rendering and tests undo on a separate copy. It never embeds the reference as the result.
 - **Interpretation.** `improved` means less visual error. `matched` means an exact RGB match at the tested resolution on white. A matching input needs no repair. Use `deliver` to request a checked copy. RGB MAE averages absolute differences across all pixels and three channels on a 0–255 scale. A small error can still hide a wrong digit or disconnected line.
 
-**Try another edit.** Version 0.3.1 tests a new color for each repaired fill or stroke and half of each displacement. It makes these changes together on a temporary copy. Both engines must see a change inside every repair box, with none outside the boxes or on protected text. The trial is discarded. See `followup.changed_per_box` in the JSON report. Unmeasured text in hidden groups or linked patterns can block repair.
+**Try another edit.** Version 0.4.0 tests a new color for each repaired fill or stroke and half of each displacement. It makes these changes together on a temporary copy. Both engines must see a change inside every repair box, with none outside the boxes or on protected text. The trial is discarded. See `followup.changed_per_box` in the JSON report. Unmeasured text in hidden groups or linked patterns can block repair.
 
 Inspect residuals before using a result. The automatic repair tools leave words, dimensions and drawing semantics to the reviewer. Use [a specific edit request](#change-the-price-in-one-line) when you know the intended text.
 
 ## 60 image pairs
 
-We started from all **60 original image and SVG pairs** in the pinned Unlimited-SVG gallery. **38 improved** in both renderers. We kept the original for 18 more and blocked four SVGs with invalid IDs or references. Of the 56 comparable pairs, 15 reduced full-page error by at least 1% in both engines.
+We replayed all **60 Unlimited-SVG pairs** against the published v0.3.1 package and v0.4.0. Both renderers found **24 lower errors, 31 ties and 1 higher error** across 56 comparable files. Each version improved 38 files. v0.4 kept 18 originals unchanged and rejected four invalid SVGs. Seventeen pages improved by at least 1% in both engines, up from 15.
 
-| Renderer | Full-page RGB MAE before → after | Full-page reduction | Reduction inside accepted boxes | Pixels changed outside |
+| Renderer | Original RGB MAE | v0.3.1 | v0.4.0 | Full-page error reduction, old → new |
 |---|---:|---:|---:|---:|
-| Inkscape | 8.4326 → 8.3590 | 0.87% | 9.66% | 0 |
-| librsvg | 8.5669 → 8.4933 | 0.86% | 9.54% | 0 |
+| Inkscape | 8.4326 | 8.3590 | 8.3501 | 0.873% → 0.979% |
+| librsvg | 8.5669 | 8.4933 | 8.4844 | 0.860% → 0.963% |
 
-The 277 accepted edits changed 142 fills, 85 strokes and 50 positions. All 38 copies passed export and undo checks. Both engines detected the follow-up edit in all 277 boxes with zero changes outside them. The page score weights all comparable pixels equally, counting withheld repairs as unchanged. Local scores cover only the accepted boxes. No corrected copy was pixel-perfect across the whole page.
+We sum absolute RGB error on white over all comparable pixels. A withheld repair keeps the original error. The additional gain was about **0.10 percentage points**. No repaired page matched its reference exactly in both engines.
 
-Look closely at [chart 03](https://liamding.cc/svg-verify-mcp/repair/?sample=usvg-charts-03#files). Its full-page error fell by over 8% in both renderers while its edge error rose slightly. On [chart 02](https://liamding.cc/svg-verify-mcp/repair/?sample=usvg-charts-02#files) only a fill changed. The reversed tick marks still need review. The report flags higher edge error and increases in the number of pixels with a channel error above 16.
+- **336 local edits**, up from 277. The new run added 9 paths, moved 17 native labels and 50 other objects, and changed 165 fills and 95 strokes. All 38 files passed export and undo checks. All 336 edits were exercised individually in both renderers. No pixels changed outside the assigned boxes.
+- [Chart 03](https://liamding.cc/svg-verify-mcp/repair/?sample=usvg-charts-03#files) recovered two vertical axes. Its page error fell 11.45% and 11.53% from the original, up from 8.12% and 8.18%. [Architecture 04](https://liamding.cc/svg-verify-mcp/repair/?sample=usvg-architecture-04#files) gained three native label corrections.
+- [Chart 02](https://liamding.cc/svg-verify-mcp/repair/?sample=usvg-charts-02#files) was the only loss. Keeping the swatch linked to nine bars cost 3,995 units of summed RGB error in each engine. Only 3 of 12 chart files had enough recognizable structure for internal checks. No external data tables were supplied for this run.
+- Edge MAE rose on 6 of 38 improved pages and high-error pixel counts rose on 3, down from 9 and 4 respectively. These gallery cases informed development. The results measure this corpus and rendering setup.
 
-[Explore all 60 results](https://liamding.cc/svg-verify-mcp/repair/#evidence) · [Method and limitations](https://github.com/alphadl/svg-verify-mcp/tree/v0.3.1/benchmarks) · [Per-file evidence](https://github.com/alphadl/svg-verify-mcp/blob/v0.3.1/benchmarks/repairs.json)
+[Explore all 60 results](https://liamding.cc/svg-verify-mcp/repair/#evidence) · [Method](https://github.com/alphadl/svg-verify-mcp/tree/v0.4.0/benchmarks) · [Paired comparison](https://github.com/alphadl/svg-verify-mcp/blob/v0.4.0/benchmarks/versus-031.json) · [Individual probes](https://github.com/alphadl/svg-verify-mcp/blob/v0.4.0/benchmarks/individual.json)
 
 ## Connect an editor
 
-If your package mirror is still updating, install the [release wheel](https://github.com/alphadl/svg-verify-mcp/releases/download/v0.3.1/svg_verify_mcp-0.3.1-py3-none-any.whl) and follow [the installed launcher instructions](#use-with-an-agent). The one-click launchers use the pinned release on PyPI.
+If your package mirror is still updating, install the [release wheel](https://github.com/alphadl/svg-verify-mcp/releases/download/v0.4.0/svg_verify_mcp-0.4.0-py3-none-any.whl) and follow [the installed launcher instructions](#use-with-an-agent). The one-click launchers use the pinned release on PyPI.
 
-[Open in Cursor](https://cursor.com/install-mcp?name=svg-verify&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyItLWZyb20iLCJzdmctdmVyaWZ5LW1jcD09MC4zLjEiLCJzdmctdmVyaWZ5LW1jcCJdfQ%3D%3D) · [Open in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522svg-verify%2522%252C%2522type%2522%253A%2522stdio%2522%252C%2522command%2522%253A%2522uvx%2522%252C%2522args%2522%253A%255B%2522--from%2522%252C%2522svg-verify-mcp%253D%253D0.3.1%2522%252C%2522svg-verify-mcp%2522%255D%257D) · [Claude Desktop](https://github.com/alphadl/svg-verify-mcp/releases/download/v0.3.1/svg-verify-mcp.mcpb) · [Install guide](integrations/install/README.md) · [ComfyUI nodes](integrations/comfyui/README.md) · [Examples](https://github.com/alphadl/svg-verify-mcp/releases/download/v0.3.1/svg-verify-examples.zip)
+[Open in Cursor](https://cursor.com/install-mcp?name=svg-verify&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyItLWZyb20iLCJzdmctdmVyaWZ5LW1jcD09MC40LjAiLCJzdmctdmVyaWZ5LW1jcCJdfQ%3D%3D) · [Open in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522svg-verify%2522%252C%2522type%2522%253A%2522stdio%2522%252C%2522command%2522%253A%2522uvx%2522%252C%2522args%2522%253A%255B%2522--from%2522%252C%2522svg-verify-mcp%253D%253D0.4.0%2522%252C%2522svg-verify-mcp%2522%255D%257D) · [Claude Desktop](https://github.com/alphadl/svg-verify-mcp/releases/download/v0.4.0/svg-verify-mcp.mcpb) · [Install guide](integrations/install/README.md) · [ComfyUI nodes](integrations/comfyui/README.md) · [Examples](https://github.com/alphadl/svg-verify-mcp/releases/download/v0.4.0/svg-verify-examples.zip)
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/) in addition to the renderers above. The editor links open a confirmation prompt. For Codex or Claude Code, run **one** command inside a trusted project. Setup runs an MCP self-test and preserves existing settings.
 
 ```sh
-uvx --from svg-verify-mcp==0.3.1 svg-verify setup codex
-uvx --from svg-verify-mcp==0.3.1 svg-verify setup claude
+uvx --from svg-verify-mcp==0.4.0 svg-verify setup codex
+uvx --from svg-verify-mcp==0.4.0 svg-verify setup claude
 ```
 
 The default server starts with a drawing in `~/svg-verify-workspace`. For a different folder, pass `--workspace ./assets` to setup. The Claude Desktop extension asks you to select a folder. [Try a prompt](#use-with-an-agent).
@@ -177,7 +200,7 @@ svg-verify-generated --source qwen-svg lilac.svg --out qwen-check --cross
 
 - **[Baidu Unlimited-SVG](integrations/generators/README.md#baidu-unlimited-svg)** — In the [v0.1.0 benchmark](https://github.com/alphadl/svg-verify-mcp/tree/v0.1.0/benchmarks), 51 of 60 published gallery files passed the two-renderer round trip. Four failed input checks. Five changed during export. These are the same 60 files included in the benchmark below.
 - **[Qwen-SVG](integrations/generators/README.md#qwen-svg)** — Verify static artwork. Add `--require-text` to reject files without nonempty native SVG text. [Both pinned illustrations](https://github.com/alphadl/svg-verify-mcp/actions/runs/53157754093/job/164611129297) survived export. Neither contains native text, so a text replacement task would need a different source.
-- **[ComfyUI](integrations/comfyui/README.md)** — [Download five nodes](https://github.com/alphadl/svg-verify-mcp/releases/download/v0.3.1/ComfyUI-SVGVerify.zip), try the [canvas demo](integrations/comfyui/probe-demo.json), or connect the [Unlimited-SVG API workflow](integrations/comfyui/baidu-api.json). The [ComfyUI 0.50.0 CPU queue](https://github.com/alphadl/svg-verify-mcp/actions/runs/53157515063) passed three published model outputs, caught an outside change and blocked a failed edit downstream.
+- **[ComfyUI](integrations/comfyui/README.md)** — [Download five nodes](https://github.com/alphadl/svg-verify-mcp/releases/download/v0.4.0/ComfyUI-SVGVerify.zip), try the [canvas demo](integrations/comfyui/probe-demo.json), or connect the [Unlimited-SVG API workflow](integrations/comfyui/baidu-api.json). The [ComfyUI 0.50.0 CPU queue](https://github.com/alphadl/svg-verify-mcp/actions/runs/53157515063) passed three published model outputs, caught an outside change and blocked a failed edit downstream.
 
 To install the nodes, use ComfyUI’s Python for the package installation above, then run the following from outside the source tree. Restart ComfyUI and drag `probe-demo.json` from the installed folder onto the canvas.
 

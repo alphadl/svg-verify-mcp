@@ -129,21 +129,113 @@ def _crops(frames, box):
     return '<div class="local">' + "".join(result) + "</div>" if result else ""
 
 
+def _chart(r):
+    chart = r.get("chart")
+    if not chart:
+        return ""
+    after = r.get("chart_after")
+    statuses = {"pass": "Passed", "review": "Review needed", "unknown": "No applicable checks"}
+    facts = _field("Original", statuses.get(chart.get("status"), "Unknown"))
+    if after:
+        facts += _field("Repaired", statuses.get(after.get("status"), "Unknown"))
+    facts += _field("Movement locks", len(chart.get("protected") or []))
+    facts += _field("Linked color groups", len(chart.get("paint_links") or []))
+    scope = chart.get("scope") or "Internal structure and supplied facts only."
+    out = (f'<h2>Chart consistency</h2><article><dl>{facts}</dl>'
+           f'<p class="note">{_t(scope)} Unchecked values still require comparison with the source data.</p>')
+    stages = [("Original", chart)]
+    if after and after.get("checks") != chart.get("checks"):
+        stages.append(("Repaired", after))
+    for title, stage in stages:
+        checks = stage.get("checks") or []
+        if not checks:
+            continue
+        title = "Original and repaired" if after and len(stages) == 1 else title
+        unit = "check" if len(checks) == 1 else "checks"
+        out += f"<h3>{title} · {len(checks)} {unit}</h3><ul>"
+        # Keep contract failures visible even when there are many passing rows.
+        for item in sorted(checks, key=lambda c: c.get("status") != "review")[:12]:
+            status = statuses.get(item.get("status"), "Unknown")
+            row = f'<b>{status}</b> · {_t(item.get("message"))}'
+            if item.get("id"):
+                row += f' <code>{_t(item["id"])}</code>'
+            if "expected_y" in item:
+                measured = item.get("measured_y")
+                row += f' · Expected Y {_t(item["expected_y"])} px'
+                row += f' · Measured Y {_t(measured)} px' if measured else ' · No reliable measurement'
+            out += f"<li>{row}</li>"
+        out += "</ul>"
+        if len(checks) > 12:
+            out += '<p class="note">See the JSON for all checks.</p>'
+    return out + "</article>"
+
+
+def _proposals(r):
+    counts = r.get("proposals_by_type") or {}
+    suggestions = r.get("suggestions") or []
+    if not (counts or suggestions or "proposed" in r or r.get("fallback_reason") or r.get("proposed_mae")):
+        return ""
+    out = "<h2>Repair proposals</h2>"
+    fields = _field("Considered", r["proposed"]) if "proposed" in r else ""
+    fields += "".join(_field(f"{engine} proposed MAE", value)
+                      for engine, value in (r.get("proposed_mae") or {}).items())
+    fields += "".join(_field(label, counts[key]) for key, label in (
+        ("geometry", "Missing strokes"), ("layout", "Label moves"),
+        ("data_moves_held", "Data moves held")) if key in counts)
+    if fields:
+        out += f"<dl>{fields}</dl>"
+    if counts.get("data_moves_held"):
+        out += '<p class="note">Moving a chart mark could change its encoded value. These moves were excluded.</p>'
+    if r.get("fallback_reason"):
+        out += f'<p><b>Reason for retry</b> · {_t(r["fallback_reason"])}</p>'
+    if suggestions:
+        out += '<p class="note">Suggestions only. No changes were applied.</p>'
+        for e in suggestions[:8]:
+            out += _object(e, {}, proposed=True)
+        if len(suggestions) > 8:
+            out += '<p class="note">See the JSON for all suggestions.</p>'
+    return out
+
+
+def _object(e, frames, *, proposed=False):
+    attr = e.get("attr")
+    kind = ("New path" if attr == "insert" else
+            "Native label position" if attr == "transform" and e.get("kind") == "text" else
+            "Object position" if attr == "transform" else "Paint")
+    fields = "".join(_field(label, e[key]) for key, label in (
+        ("id","Object"), ("attr","Attribute"), ("old","Original value"), ("box","Local region"))
+        if key in e)
+    value = e.get("value")
+    if attr == "insert" and isinstance(value, dict):
+        fields += "".join(_field(label, value.get(key)) for key, label in (
+            ("d","Path"), ("stroke","Stroke"), ("stroke-width","Stroke width")))
+    elif "value" in e:
+        fields += _field("Proposed value" if proposed else "New value", value)
+    out = f'<article><h3>{kind} · {_t(e.get("reason", "Proposed change"))}</h3><dl>{fields}</dl>'
+    if proposed and e.get("advisory"):
+        out += '<p class="note">Manual review only. This move risks disturbing matching pixels.</p>'
+    if e.get("evidence") and not proposed:
+        out += "<details><summary>Local RGB error and pixel checks</summary>"
+        for engine, metrics in e["evidence"].items():
+            fields = "".join(_field(label, metrics[key]) for key, label in (
+                ("before","Error before"), ("after","Error after"), ("changed","Changed pixels"),
+                ("matched_regressions","Exact match losses"), ("near_regressions","Near match losses"),
+                ("text_touched","Protected text touched"), ("passed","Passed")) if key in metrics)
+            out += f"<h3>{_t(engine)}</h3><dl>{fields}</dl>"
+        out += "</details>"
+    if e.get("box") and frames:
+        out += '<details><summary>Inspect this object</summary>' + _crops(frames, e["box"]) + '</details>'
+    return out + '</article>'
+
+
 def _details(r, frames):
-    html = ""
+    html = _proposals(r)
     edits = r.get("edits") or []
     if edits:
         html += "<h2>Object changes</h2>"
-        for e in edits[:16]:
-            fields = "".join(_field(label, e[key]) for key, label in (
-                ("id","Object"), ("attr","Attribute"), ("old", "Original value"),
-                ("value","New value"), ("box","Local region"))
-                if key in e)
-            html += f'<article><h3>{_t(e.get("reason","Proposed change"))}</h3><dl>{fields}</dl>'
-            if e.get("box") and frames:
-                html += ('<details><summary>Inspect this object</summary>'
-                         + _crops(frames, e["box"]) + '</details>')
-            html += '</article>'
+        # Surface structural edits even when the first 16 changes are all paint.
+        ordered = sorted(edits, key=lambda e: e.get("attr") != "insert" and e.get("kind") != "text")
+        html += "".join(_object(e, frames) for e in ordered[:16])
         if len(edits) > 16:
             html += '<p class="note">See the JSON for all changes.</p>'
     regions = r.get("regions") or []
@@ -183,6 +275,8 @@ def write(out: Path, r: dict, frames: dict[str, Image.Image], saved: bytes | Non
     if r.get("operation") in ("repair","deliver"):
         facts += _field("Verified export", r.get("export_verified"))
         facts += _field("Accepted edits", len(r.get("edits") or []))
+        if "deliverable" in r:
+            facts += _field("Delivery", "Allowed" if r["deliverable"] else "Held")
         if r.get("followup"):
             facts += _field("Regions changed in a second edit", len(r["followup"]["values"]))
     if "max_mae" in r:
@@ -204,6 +298,7 @@ def write(out: Path, r: dict, frames: dict[str, Image.Image], saved: bytes | Non
 <p>{scope}</p><dl>{facts}</dl></section>"""]
     if reasons:
         parts.append(f"<h2>Findings</h2><ul>{reasons}</ul>")
+    parts.append(_chart(r))
     if r.get("followup"):
         parts.append('<p class="note">A temporary copy received a different color or a half-step translation '
                      'for each repaired object. Both renderers saw a change in every repair box and none '

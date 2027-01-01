@@ -2,23 +2,29 @@
 
 <!-- mcp-name: io.github.alphadl/svg-verify-mcp -->
 
-Compare an editable SVG with its source image. Locate mismatches, correct local colors and positions on a copy, and inspect the remaining differences. Version 0.3.1 runs locally through a CLI, Python and ten MCP tools. Five optional ComfyUI nodes check edits and exports.
+Compare an editable SVG with its source image. Recover missing straight strokes, align native labels and repair local colors on a copy. Verify the export, undo and another edit with two renderers. Version 0.4.0 runs locally through a CLI, Python and ten MCP tools. Five optional ComfyUI nodes check edits and exports.
 
-[Repair demo](https://liamding.cc/svg-verify-mcp/repair/) · [Try the picker](https://liamding.cc/svg-verify-mcp/pick/) · [中文](https://liamding.cc/svg-verify-mcp/?lang=zh) · [Install guide](https://github.com/alphadl/svg-verify-mcp/blob/v0.3.1/integrations/install/README.md) · [Source](https://github.com/alphadl/svg-verify-mcp)
+[Repair demo](https://liamding.cc/svg-verify-mcp/repair/) · [Try the picker](https://liamding.cc/svg-verify-mcp/pick/) · [中文](https://liamding.cc/svg-verify-mcp/?lang=zh) · [Install guide](https://github.com/alphadl/svg-verify-mcp/blob/v0.4.0/integrations/install/README.md) · [Source](https://github.com/alphadl/svg-verify-mcp)
+
+## Verify the chart data
+
+[Try the daily orders example](https://liamding.cc/svg-verify-mcp/repair/#daily). With its three inputs in one folder, run `svg-verify repair daily.svg --reference daily.png --chart daily.json --out daily-review`. The optional JSON checks native text and calibrated vertical bars by ID. Without external facts, checks are limited to recognizable internal relationships. No OCR or inferred data values are used.
+
+On [60 Unlimited-SVG pairs](https://liamding.cc/svg-verify-mcp/repair/#evidence), 24 files improved over v0.3.1, 31 tied and one lost a small pixel gain to protect a legend. Four invalid inputs had no score. Both renderers confirmed all 336 changes stayed inside the repair boxes.
 
 ## Repair a chart
 
 Use Python 3.10+ with Inkscape and librsvg on PATH as `inkscape` and `rsvg-convert`. On Ubuntu, run `sudo apt install inkscape librsvg2-bin`.
 
 ```sh
-python -m pip install svg-verify-mcp==0.3.1
+python -m pip install svg-verify-mcp==0.4.0
 svg-verify doctor --cross
 curl -fL https://liamding.cc/svg-verify-mcp/repair/repair.svg -o repair.svg
 curl -fL https://liamding.cc/svg-verify-mcp/repair/reference.png -o reference.png
 svg-verify repair repair.svg --reference reference.png --out repaired
 ```
 
-If your package mirror is still updating, install the [release wheel](https://github.com/alphadl/svg-verify-mcp/releases/download/v0.3.1/svg_verify_mcp-0.3.1-py3-none-any.whl).
+If your package mirror is still updating, install the [release wheel](https://github.com/alphadl/svg-verify-mcp/releases/download/v0.4.0/svg_verify_mcp-0.4.0-py3-none-any.whl).
 
 Open `repaired/report.html`. In this **synthetic example**, an April bar needs a different fill and the June marker needs to move 6 px left. A verified improvement writes `repaired/candidate.svg` after both renderers check the changes, the untouched regions and the export. The original stays intact. Both engines also test a new edit in every repaired box on a temporary copy. A repair is withheld if the checker cannot protect visible text.
 

@@ -48,7 +48,7 @@ class PublishedRepairTests(unittest.TestCase):
                     self.assertTrue(all(n > 0 for n in counts))
                 for edit, trial in zip(row["patches"], probe["values"], strict=True):
                     self.assertNotIn(trial, (edit["old"], edit["value"]))
-                    self.assertIn(edit["attr"], ("transform", "fill", "stroke"))
+                    self.assertIn(edit["attr"], ("transform", "fill", "stroke", "insert"))
                     self.assertNotEqual(edit["old"], edit["value"])
                 for engine in row["engines"].values():
                     for key in ("outside", "matched_regressions", "near_regressions",
@@ -58,6 +58,26 @@ class PublishedRepairTests(unittest.TestCase):
                     delta = engine["before"]["abs_error"] - engine["after"]["abs_error"]
                     self.assertGreater(delta, 0)
                     self.assertEqual(delta, engine["local_before"] - engine["local_after"])
+
+    def test_individual_followups_and_chart_links(self):
+        from svg_verify.charts import regressions
+        data = json.loads((ROOT / "benchmarks/repairs.json").read_bytes())
+        records = json.loads((ROOT / "benchmarks/individual.json").read_bytes())
+        self.assertEqual(len(records), data["summary"]["edits"])
+        trials = iter(records)
+        for row in data["rows"]:
+            if row["edits"] and row["chart"]["detected"]:
+                self.assertFalse(regressions(row["chart"], row["chart_after"]))
+            for i, edit in enumerate(row["patches"]):
+                trial = next(trials)
+                self.assertEqual(row["id"], trial["id"])
+                self.assertEqual(edit["index"], trial["index"])
+                self.assertEqual(edit["box"], trial["box"])
+                self.assertEqual(edit["attr"], trial["attribute"])
+                self.assertEqual(row["followup"]["values"][i], trial["value"])
+                for name in row["engines"]:
+                    self.assertEqual(0, trial[name]["outside"])
+                    self.assertEqual(row["followup"]["changed_per_box"][name][i], trial[name]["inside"])
 
     def test_website_is_derived_from_the_evidence(self):
         self.assertEqual(build(), OUTPUT.read_text(encoding="utf-8"))

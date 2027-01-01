@@ -60,6 +60,8 @@ def main(argv=None):
                        help="Reject aspect mismatch or center the reference on white without cropping")
         p.add_argument("--reference",type=Path,required=True,help="Aligned PNG, JPEG or WebP")
         p.add_argument("--out",type=Path,help="New local evidence folder")
+        if key != "compare":
+            p.add_argument("--chart", type=Path, help="JSON contract with expected native labels or vertical bars")
         if key in ("repair","deliver"):
             p.add_argument("--box",type=_rect,help="Restrict changes to left,top,right,bottom")
             p.add_argument("--protect",type=_rect,action="append",help="Protected box, repeat as needed")
@@ -118,6 +120,19 @@ def main(argv=None):
         elif action in reference_commands:
             if action in ("repair","deliver"):
                 a.pop("cross")
+            if a.get("chart") is not None:
+                with a["chart"].open("rb") as stream:
+                    raw = stream.read(65537)
+                if len(raw)>65536:
+                    raise ValueError("Chart contract exceeds 64 KiB.")
+                def unique(items):
+                    obj = dict(items)
+                    if len(obj) != len(items):
+                        raise ValueError("Duplicate chart keys could hide a conflicting value.")
+                    return obj
+                a["chart"] = json.loads(raw, object_pairs_hook=unique)
+                if not isinstance(a["chart"],dict):
+                    raise ValueError("Provide a chart contract object.")
             result=reference_commands[action](a.pop("source"),**a)
         elif action=="doctor":
             result=doctor(**a)

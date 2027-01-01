@@ -1,0 +1,21 @@
+{
+  "labels": {
+    "mon-value": "64",
+    "tue-value": "98",
+    "wed-value": "73",
+    "thu-value": "120",
+    "fri-value": "92",
+    "sat-value": "138"
+  },
+  "bars": {
+    "mon": 64,
+    "tue": 98,
+    "wed": 73,
+    "thu": 120,
+    "fri": 92,
+    "sat": 138
+  },
+  "zero_y": 250,
+  "pixels_per_unit": 1,
+  "tolerance_px": 1
+}

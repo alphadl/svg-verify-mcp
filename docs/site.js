@@ -97,7 +97,7 @@
 
   function translate() {
     for (const a of all("[data-repair]")) a.search = zh ? "?lang=zh" : "";
-    one("#repair-art").alt = zh ? "六个月的图表，关注四月柱子和六月标记" : "Six-month chart with the April bar and June marker";
+    one("#repair-art").alt = zh ? "每日订单图，关注基线和周四的柱子与数值" : "Daily orders chart. Inspect the baseline and Thursday’s bar and label.";
     one("#companion").search = zh ? "?lang=zh" : "";
     for (const a of all(".verify-series a")) a.search = zh ? "?lang=zh" : "";
     for (const a of all("[data-picker]")) a.href = zh ? "./pick/?lang=zh" : "./pick/";

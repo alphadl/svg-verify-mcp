@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320">
+  <title>Orders per day, in units</title>
+  <rect width="640" height="320" fill="#ffffff"/>
+  <rect width="640" height="66" fill="#102739"/>
+  <g font-family="DejaVu Sans" fill="#ffffff">
+    <text x="36" y="43" font-size="27" font-weight="bold">Orders</text>
+    <text x="147" y="42" font-size="15" fill="#89e5cf">/  daily volume</text>
+    <text x="604" y="41" font-size="16" text-anchor="end">Week 24</text>
+  </g>
+  <g fill="#dce5ef">
+    <path d="M36 131H604 M36 191H604" stroke="#dce5ef" stroke-width="1"/>
+  </g>
+  <g id="bars" fill="#114fcf">
+    <rect id="mon" x="71" y="186" width="48" height="64" fill="#114fcf"/>
+    <rect id="tue" x="161" y="152" width="48" height="98" fill="#114fcf"/>
+    <rect id="wed" x="251" y="177" width="48" height="73" fill="#114fcf"/>
+    <rect id="thu" x="341" y="130" width="48" height="120" fill="#f17a42"/>
+    <rect id="fri" x="431" y="158" width="48" height="92" fill="#114fcf"/>
+    <rect id="sat" x="521" y="112" width="48" height="138" fill="#114fcf"/>
+  </g>
+  <g text-anchor="middle" font-family="DejaVu Sans" font-size="16">
+    <text x="95" y="290" fill="#55687b">Mon</text>
+    <text id="mon-value" x="95" y="176" font-weight="bold" fill="#102739">64</text>
+    <text x="185" y="290" fill="#55687b">Tue</text>
+    <text id="tue-value" x="185" y="142" font-weight="bold" fill="#102739">98</text>
+    <text x="275" y="290" fill="#55687b">Wed</text>
+    <text id="wed-value" x="275" y="167" font-weight="bold" fill="#102739">73</text>
+    <text x="365" y="290" fill="#55687b">Thu</text>
+    <text id="thu-value" x="365" y="104" font-weight="bold" fill="#102739">120</text>
+    <text x="455" y="290" fill="#55687b">Fri</text>
+    <text id="fri-value" x="455" y="148" font-weight="bold" fill="#102739">92</text>
+    <text x="545" y="290" fill="#55687b">Sat</text>
+    <text id="sat-value" x="545" y="102" font-weight="bold" fill="#102739">138</text>
+  </g>
+</svg>
