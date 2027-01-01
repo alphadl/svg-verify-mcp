@@ -120,8 +120,28 @@ class ProofTests(TestCase):
 
     def test_inline_span_keeps_surrounding_text_layout(self):
         original = PRICE.replace(b'id="price"', b"").replace(b"$99", b'X<tspan id="price">$99</tspan>!')
-        r = core.run(original, operation="probe", cross=self.cross, **PRICE_ARGS)
+        # Keep the advance of the inline run fixed. A longer run can move
+        # the trailing exclamation mark outside the approved price region.
+        original = original.replace(b'font-family="sans-serif"', b'font-family="DejaVu Sans Mono"')
+        args = dict(PRICE_ARGS, value="$79")
+        r = core.run(original, operation="probe", cross=self.cross, **args)
         self.assertTrue(r["deliverable"], r)
+        for stats in r["engines"].values():
+            self.assertEqual(stats["outside"], 0)
+            self.assertEqual(stats["visibility"]["missing_pixels"], 0)
+            self.assertGreater(stats["reedit_inside"], 0)
+
+    def test_inline_span_cannot_push_punctuation_outside_region(self):
+        original = PRICE.replace(b'id="price"', b"").replace(b"$99", b'X<tspan id="price">$99</tspan>!')
+        original = original.replace(b'font-family="sans-serif"', b'font-family="DejaVu Sans Mono"')
+        # The replacement fits inside this box. The following punctuation moves
+        # past its right edge. The first frame must be rejected on both engines.
+        args = dict(PRICE_ARGS, box=[15,45,249,124])
+        r = core.run(original, operation="probe", cross=self.cross, **args)
+        self.assertEqual(r["checks"]["locality"], "failed", r)
+        self.assertFalse(r["deliverable"])
+        for stats in r["engines"].values():
+            self.assertGreater(stats["outside"], 0)
 
     def test_appearance_identical_overlay_cannot_be_handed_off(self):
         with TemporaryDirectory() as folder:
