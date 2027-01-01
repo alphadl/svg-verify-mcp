@@ -1,17 +1,17 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.alphadl/svg-verify-mcp",
-  "description": "Recover SVG curves, reflow native text and match objects with verified local repairs.",
+  "description": "Repair editable SVGs, check label visibility and compare optimized files across four renderers.",
   "repository": {
     "url": "https://github.com/alphadl/svg-verify-mcp",
     "source": "github"
   },
-  "version": "0.5.0",
+  "version": "0.6.0",
   "packages": [
     {
       "registryType": "pypi",
       "identifier": "svg-verify-mcp",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "transport": {
         "type": "stdio"
       }

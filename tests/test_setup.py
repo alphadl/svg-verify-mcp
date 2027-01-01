@@ -123,7 +123,7 @@ class SetupTests(unittest.TestCase):
     def test_real_doctor(self):
         r = doctor()
         self.assertEqual(r["status"],"ready",r)
-        self.assertEqual(len(r["tools"]),10)
+        self.assertEqual(len(r["tools"]),13)
         self.assertEqual(r["engines"]["inkscape"]["outside"],0)
         self.assertEqual(list(self.home.iterdir()),[])
 

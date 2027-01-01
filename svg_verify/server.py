@@ -4,7 +4,7 @@ from pathlib import Path
 from typing import Literal
 from mcp.server.fastmcp import FastMCP
 from pydantic import StrictBool, StrictFloat, StrictInt
-from . import core, targets, repair
+from . import core, targets, repair, audit
 from .installer import workspace_dir
 from .picker import svg_pick
 from .workflow import svg_edit as edit_file, load_plan
@@ -14,7 +14,7 @@ class VerifyServer(FastMCP):
     async def call_tool(self, name, arguments):
         # FastMCP may silently drop misspelled options such as "protected".
         # Check the advertised schema before any path or write is attempted.
-        if name in {"svg_compare", "svg_diagnose", "svg_repair", "svg_deliver"}:
+        if name in {"svg_visibility", "svg_repair_links", "svg_verify_optimization", "svg_compare", "svg_diagnose", "svg_repair", "svg_deliver"}:
             schema = next(t.inputSchema for t in await self.list_tools() if t.name == name)
             unknown = set(arguments or {}) - set(schema["properties"])
             if unknown:
@@ -145,6 +145,24 @@ def make_server(workspace):
         Check optional chart labels and calibrated vertical bars. Unresolved chart findings block delivery."""
         return repair.svg_deliver(resolve(path),resolve(reference),align=align,max_mae=max_mae,
                                   box=box,protect=protect,limit=limit,out=folder(out),chart=chart)
+
+    @app.tool()
+    def svg_visibility(path:str, ids:list[str], out:str|None=None) -> dict:
+        """Test specific original IDs on white in Inkscape and librsvg. Reports ink,
+        occlusion and contrast evidence. Readability still needs human judgment."""
+        return audit.svg_visibility(resolve(path), ids, out=folder(out))
+
+    @app.tool()
+    def svg_repair_links(path:str, out:str|None=None) -> dict:
+        """Check local references. Repair only unambiguous duplicate IDs on a copy.
+        With out, save a candidate only after both renderers verify it and its export."""
+        return audit.svg_repair_links(resolve(path), out=folder(out))
+
+    @app.tool()
+    def svg_verify_optimization(before:str, after:str, four:StrictBool=False, out:str|None=None) -> dict:
+        """Verify a supplied optimization. Require retained editing and accessibility
+        hooks and exact same-engine pixels. Four also requires resvg and Chromium."""
+        return audit.svg_verify_optimization(resolve(before), resolve(after), four=four, out=folder(out))
 
     return app
 

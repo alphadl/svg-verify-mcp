@@ -1,0 +1,86 @@
+{
+  "real_inputs": 1000,
+  "paired": 960,
+  "source": {
+    "ready": 960,
+    "failed": 40
+  },
+  "output": {
+    "ready": 963,
+    "failed": 37
+  },
+  "statuses": {
+    "needs_review": 910,
+    "failed": 40,
+    "ready": 50
+  },
+  "original_links": {
+    "clean": 960,
+    "withheld": 3,
+    "repaired": 1,
+    "failed": 36
+  },
+  "exact_two": 549,
+  "exact_four": 284,
+  "extra_render_flags": 265,
+  "structure_only": 234,
+  "structure": {
+    "ids": 431,
+    "links": 104,
+    "text_runs": 13,
+    "classes": 1,
+    "attributes": 220,
+    "labels": 7,
+    "native_text": 12
+  },
+  "changed": {
+    "inkscape": 411,
+    "librsvg": 399,
+    "resvg": 339,
+    "chromium": 660
+  },
+  "over_16_at_least_one_percent": {
+    "inkscape": 28,
+    "librsvg": 13,
+    "resvg": 7,
+    "chromium": 30
+  },
+  "retried": {
+    "chromium": 102
+  },
+  "by_family": {
+    "Unlimited-SVG": {
+      "needs_review": 56,
+      "failed": 4
+    },
+    "emoji": {
+      "needs_review": 210
+    },
+    "flag": {
+      "needs_review": 158
+    },
+    "icon": {
+      "needs_review": 229,
+      "ready": 31
+    },
+    "plot": {
+      "needs_review": 257,
+      "failed": 36,
+      "ready": 19
+    }
+  },
+  "engines": {
+    "inkscape": [
+      "Inkscape 1.4 (e7c3feb100, 2024-10-09)"
+    ],
+    "librsvg": [
+      "librsvg 2.60.0"
+    ],
+    "resvg": [
+      "resvg 0.51.0 (resvg-py 0.6.0)"
+    ],
+    "chromium": [
+      "Chromium 143.0.7499.0"
+    ]
+  }
+}

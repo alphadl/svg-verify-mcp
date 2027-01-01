@@ -2,31 +2,37 @@
 
 <!-- mcp-name: io.github.alphadl/svg-verify-mcp -->
 
-Recover open curves, align multiline SVG text and match misplaced objects using contours, colors and declared SVG roles. Each local change must survive two renderers, export, undo and a second edit. Local CLI, Python, ten MCP tools and five optional ComfyUI nodes.
+Recover open curves, align multiline SVG text and match misplaced objects using contours, colors and declared SVG roles. Each local change must survive two renderers, export, undo and a second edit. Local CLI, Python, thirteen MCP tools and five optional ComfyUI nodes.
 
 [Try the route map](https://liamding.cc/svg-verify-mcp/repair/#map). Download map.svg and map.png, then run `svg-verify repair map.svg --reference map.png --out route-review`. Check the residual image. The tool preserves native text and cannot infer missing words or recover arbitrary paths.
 
-[Repair demo](https://liamding.cc/svg-verify-mcp/repair/) · [Try the picker](https://liamding.cc/svg-verify-mcp/pick/) · [中文](https://liamding.cc/svg-verify-mcp/?lang=zh) · [Install guide](https://github.com/alphadl/svg-verify-mcp/blob/v0.5.0/integrations/install/README.md) · [Source](https://github.com/alphadl/svg-verify-mcp)
+[Repair demo](https://liamding.cc/svg-verify-mcp/repair/) · [Try the picker](https://liamding.cc/svg-verify-mcp/pick/) · [中文](https://liamding.cc/svg-verify-mcp/?lang=zh) · [Install guide](https://github.com/alphadl/svg-verify-mcp/blob/v0.6.0/integrations/install/README.md) · [Source](https://github.com/alphadl/svg-verify-mcp)
+
+## Check optimized copies
+
+Compare two files with `svg-verify optimize-check before.svg after.svg --out audit`. Check named objects with `svg-verify visibility daily.svg --id mon-value`. Run `svg-verify links drawing.svg --out refs` to check local targets. Only a verified duplicate-ID repair produces a candidate copy.
+
+The [1,000-file study](https://liamding.cc/svg-verify-mcp/audit/) found 234 pairs with identical pixels in four renderers and changes to editing or accessibility hooks. The optional four-engine mode needs `python -m pip install 'svg-verify-mcp[renderers]==0.6.0'` and `python -m playwright install chromium`. Add `--four` to the optimization command. Repair still requires Inkscape and librsvg.
 
 ## Verify the chart data
 
 [Try the daily orders example](https://liamding.cc/svg-verify-mcp/repair/#daily). With its three inputs in one folder, run `svg-verify repair daily.svg --reference daily.png --chart daily.json --out daily-review`. The optional JSON checks native text and calibrated vertical bars by ID. Without external facts, checks are limited to recognizable internal relationships. No OCR or inferred data values are used.
 
-On [60 Unlimited-SVG pairs](https://liamding.cc/svg-verify-mcp/repair/#evidence), 33 improved over v0.4.0, 20 tied and 3 scored worse. Four invalid inputs had no score. Full-page RGB error fell 1.401% in Inkscape and 1.378% in librsvg from the original SVGs. Both renderers verified all 473 edits individually. Most additional edits were paint adjustments. The [controlled tests](https://liamding.cc/svg-verify-mcp/repair/#controls) measure induced faults separately.
+The direct v0.6 repair replay matched v0.5 byte for byte. On [60 Unlimited-SVG pairs](https://liamding.cc/svg-verify-mcp/repair/#evidence), 33 improved over v0.4.0, 20 tied and 3 scored worse. Four invalid inputs had no score. Full-page RGB error fell 1.401% in Inkscape and 1.378% in librsvg from the original SVGs. Both renderers verified all 473 edits individually. Most additional edits were paint adjustments. The [controlled tests](https://liamding.cc/svg-verify-mcp/repair/#controls) measure induced faults separately.
 
 ## Repair a chart
 
 Use Python 3.10+ with Inkscape and librsvg on PATH as `inkscape` and `rsvg-convert`. On Ubuntu, run `sudo apt install inkscape librsvg2-bin`.
 
 ```sh
-python -m pip install svg-verify-mcp==0.5.0
+python -m pip install svg-verify-mcp==0.6.0
 svg-verify doctor --cross
 curl -fL https://liamding.cc/svg-verify-mcp/repair/repair.svg -o repair.svg
 curl -fL https://liamding.cc/svg-verify-mcp/repair/reference.png -o reference.png
 svg-verify repair repair.svg --reference reference.png --out repaired
 ```
 
-If your package mirror is still updating, install the [release wheel](https://github.com/alphadl/svg-verify-mcp/releases/download/v0.5.0/svg_verify_mcp-0.5.0-py3-none-any.whl).
+If your package mirror is still updating, install the [release wheel](https://github.com/alphadl/svg-verify-mcp/releases/download/v0.6.0/svg_verify_mcp-0.6.0-py3-none-any.whl).
 
 Open `repaired/report.html`. In this **synthetic example**, an April bar needs a different fill and the June marker needs to move 6 px left. A verified improvement writes `repaired/candidate.svg` after both renderers check the changes, the untouched regions and the export. The original stays intact. Both engines also test a new edit in every repaired box on a temporary copy. A repair is withheld if the checker cannot protect visible text.
 

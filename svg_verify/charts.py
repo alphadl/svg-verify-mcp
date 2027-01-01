@@ -230,15 +230,27 @@ def _paint(t, doc):
     return key, "#%02x%02x%02x" % c if c else None
 
 
-def analyze(data: bytes, targets: list, contract=None) -> dict:
-    """Report chart evidence and transformation locks on the current document."""
+def analyze(data: bytes, targets: list, contract=None, *, frames=None) -> dict:
+    """Report structural evidence. Reference operations supply frames to verify required ink."""
     if contract is not None:
         _check_contract(contract)
     doc = parse(data)
     nodes = list(doc.root.iter())
     checks, protected, links = [], set(), []
+    visibility = None
     if contract is not None:
         checks.extend(_contract_checks(doc, targets, contract, protected))
+        if frames is not None:
+            from .visibility import measure_visibility
+            required = list(dict.fromkeys(c["id"] for c in checks))
+            visibility = measure_visibility(doc, required, ("inkscape", "librsvg"), frames)
+            by_id = {row["id"]: row for row in visibility["measurements"]}
+            for fact in list(checks):
+                item = by_id.get(fact["id"])
+                ok = item is not None and item["status"] == "ready"
+                why = item["reasons"] if item else visibility["reasons"]
+                message = "Visible in both renderers." if ok else "Visibility not verified. " + why[0]
+                checks.append(_check("contract_visibility", ok, message, fact["indices"], id=fact["id"]))
     # Analyze native text and simple aligned bars. A plain diagram with
     # arbitrary labels should not be mistaken for a quantitative plot.
     shapes = [t for t in targets if t["kind"] not in ("text","tspan")]
@@ -281,8 +293,12 @@ def analyze(data: bytes, targets: list, contract=None) -> dict:
                                  sorted(i for link in links for i in link["indices"])))
     status = ("review" if any(c["status"] == "review" for c in checks)
               else "pass" if checks else "unknown")
-    return dict(detected=detected, checks=checks, protected=sorted(protected), status=status,
-                paint_links=links, scope="Internal structure and supplied facts only. No OCR or inferred data.")
+    report = dict(detected=detected, checks=checks, protected=sorted(protected), status=status,
+                  paint_links=links, scope="Internal structure and supplied facts only. No OCR or inferred data.")
+    if visibility is not None:
+        report["visibility"] = visibility
+        report["scope"] += " " + visibility["scope"]
+    return report
 
 
 def filter_paints(analysis, edits):

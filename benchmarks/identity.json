@@ -1,0 +1,112 @@
+[
+  {
+    "id": "usvg-nature-01",
+    "source": "b78098370a34099d99f7687ca70e8148e8744fc7cf209928e47838a0d09879a7",
+    "status": "ready",
+    "changed": {
+      "inkscape": 0,
+      "librsvg": 0,
+      "resvg": 0,
+      "chromium": 0
+    }
+  },
+  {
+    "id": "usvg-nature-02",
+    "source": "a29fde219a56581f53b1430ba6dff05e7d01c55db0d9ae1e5a786b5de3a99bfb",
+    "status": "ready",
+    "changed": {
+      "inkscape": 0,
+      "librsvg": 0,
+      "resvg": 0,
+      "chromium": 0
+    }
+  },
+  {
+    "id": "plot-aaplcandlestick",
+    "source": "fc71f3d304e5056d3ec6f38bd824b52304695e6e714e3b2961be8b6d220afecc",
+    "status": "ready",
+    "changed": {
+      "inkscape": 0,
+      "librsvg": 0,
+      "resvg": 0,
+      "chromium": 0
+    }
+  },
+  {
+    "id": "plot-anscombequartet",
+    "source": "0b99bb46ca9ee720b0de69a3c741385a025da78a6110a63670664603ee75fc95",
+    "status": "ready",
+    "changed": {
+      "inkscape": 0,
+      "librsvg": 0,
+      "resvg": 0,
+      "chromium": 0
+    }
+  },
+  {
+    "id": "tabler-alarm",
+    "source": "403930bdafc44dd650696e74dfe351690139d098bc2aa3c2038b86d0e4f2f124",
+    "status": "ready",
+    "changed": {
+      "inkscape": 0,
+      "librsvg": 0,
+      "resvg": 0,
+      "chromium": 0
+    }
+  },
+  {
+    "id": "tabler-backpack",
+    "source": "b5e8fc7d4c2a97a7809379d4225d4467250cf8c54a6f650bd20972f1d291cccf",
+    "status": "ready",
+    "changed": {
+      "inkscape": 0,
+      "librsvg": 0,
+      "resvg": 0,
+      "chromium": 0
+    }
+  },
+  {
+    "id": "openmoji-1f30d",
+    "source": "0a68747c6c59b68024885df41a1dd46fef36f4d7db014c27c9713558a56a40ac",
+    "status": "ready",
+    "changed": {
+      "inkscape": 0,
+      "librsvg": 0,
+      "resvg": 0,
+      "chromium": 0
+    }
+  },
+  {
+    "id": "openmoji-1f331",
+    "source": "5f7b280dd0435ea429e6086f18f11a4e02ce46b2497c2231a115feca40634513",
+    "status": "ready",
+    "changed": {
+      "inkscape": 0,
+      "librsvg": 0,
+      "resvg": 0,
+      "chromium": 0
+    }
+  },
+  {
+    "id": "flag-au",
+    "source": "cc283bca048783fa28ce73bef2ce12144fcbfea5bfb79dd0c3b4044df7d20a4d",
+    "status": "ready",
+    "changed": {
+      "inkscape": 0,
+      "librsvg": 0,
+      "resvg": 0,
+      "chromium": 0
+    }
+  },
+  {
+    "id": "flag-br",
+    "source": "96657626b52d7171acd8a2bc5d479bdab3b26a36dffe9c82b2ca131131812904",
+    "status": "ready",
+    "changed": {
+      "inkscape": 0,
+      "librsvg": 0,
+      "resvg": 0,
+      "chromium": 0
+    }
+  }
+]

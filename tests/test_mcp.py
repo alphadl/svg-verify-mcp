@@ -22,6 +22,9 @@ BOX = [3, 3, 21, 21]
 PROBE = dict(path="in.svg", target="left", op="fill", value="#f02953", box=BOX)
 VERIFY = dict(before="in.svg", after="edited.svg", box=BOX)
 REQUIRED = {
+    "svg_visibility": {"path", "ids"},
+    "svg_repair_links": {"path"},
+    "svg_verify_optimization": {"before", "after"},
     "svg_compare": {"path","reference"},
     "svg_diagnose": {"path","reference"},
     "svg_repair": {"path","reference"},
@@ -82,7 +85,7 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
     async def test_schema_and_check(self):
         async with connected(self.workspace) as client:
             tools = (await client.list_tools()).tools
-            self.assertEqual(len(tools), 10)
+            self.assertEqual(len(tools), 13)
             self.assertEqual({tool.name for tool in tools}, set(REQUIRED))
             for tool in tools:
                 schema = tool.inputSchema
@@ -92,6 +95,9 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                 for arg in REQUIRED[tool.name]:
                     if arg == "max_mae":
                         self.assertEqual(properties[arg]["type"], "number")
+                    elif arg == "ids":
+                        self.assertEqual(properties[arg]["type"], "array")
+                        self.assertEqual(properties[arg]["items"]["type"], "string")
                     elif arg == "box":
                         self.assertEqual(properties[arg]["type"], "array")
                         self.assertEqual(properties[arg]["items"]["type"], "integer")
@@ -99,6 +105,12 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                         self.assertEqual(properties[arg]["type"], "string")
                 if "op" in properties:
                     self.assertEqual(set(properties["op"]["enum"]), {"text", "fill", "stroke"})
+            clean = await self.call(client, "svg_repair_links", path="in.svg")
+            self.assertEqual(clean["outcome"], "clean")
+            for tool, args in [("svg_verify_optimization", {"before":"in.svg", "after":"../bad.svg"}),
+                               ("svg_visibility", {"path":"in.svg", "ids":["left"], "out":"../out"}),
+                               ("svg_repair_links", {"path":"in.svg", "force":True})]:
+                self.assertTrue((await client.call_tool(tool, arguments=args)).isError)
             checked = await self.call(client, "svg_check", path="in.svg")
             self.assertEqual(checked["status"], "ready")
             self.assertEqual(checked["input"]["sha256"], hashlib.sha256(SOURCE).hexdigest())

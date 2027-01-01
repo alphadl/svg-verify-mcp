@@ -19,6 +19,9 @@ _VERDICTS = {
     "needs_review": ("Needs review", "Hold delivery. Resolve the findings or repeat the check with more evidence."),
 }
 _OPERATIONS = {
+    "links": "Local reference audit",
+    "visibility": "Object visibility",
+    "optimization": "Optimization audit",
     "probe": "Editability probe",
     "edit": "Checked edit",
     "handoff": "External edit acceptance",
@@ -89,6 +92,13 @@ def _engine(name: str, values: dict) -> str:
         ("changed", "Changed"), ("inside", "Inside"), ("outside", "Outside"),
         ("bbox", "Changed bounds"),
     ))
+    for key, label in (("version","Renderer"), ("error","Unavailable"),
+                       ("over_16","Pixels over 16 on white"), ("max_rgb_delta","Max RGB delta on white"),
+                       ("reedit_drift","Second rename drift")):
+        if key in values:
+            stats += _field(label, values[key])
+    if "export_drift" in values and "reedit_inside" not in values:
+        stats += _field("Export drift", values["export_drift"])
     if "reedit_inside" in values:
         stats += _field("Edit 2 inside", values["reedit_inside"])
         stats += _field("Edit 2 outside", values.get("reedit_outside"))
@@ -166,6 +176,22 @@ text pixels with alpha at least 128 that did not contribute visibly. These check
 <p class="hint">Each row compares two renders from the same engine.
 Outside counts changes beyond the approved box when one is set.
 A dash indicates unavailable data. Zero changes can mean an edit had no visible effect.</p></section>"""
+    if "structural_checks" in result:
+        checks = "".join(_field(k.replace("_", " ").capitalize(), "Pass" if v else "Review")
+                         for k, v in result["structural_checks"].items())
+        checklist += f"<section><h2>Editing and accessibility</h2><dl>{checks}</dl></section>"
+    if result.get("operation") == "links":
+        facts += _field("Outcome", result["outcome"])
+        for edit in result["edits"]:
+            facts += _field(edit["tag"] + " · proposed ID", edit["old"] + " → " + edit["value"])
+    if result.get("operation") == "visibility":
+        rows = []
+        for item in result["measurements"]:
+            for engine, m in item["engines"].items():
+                fields = _field("Ink", m["ink_pixels"]) + _field("Visible", m["visible_pixels"])
+                fields += _field("Coverage", f"{m['coverage']:.2%}") + _field("Bounds", m["box"])
+                rows.append(f'<div class="result"><h3>#{_text(item["id"])} · {_text(engine)}</h3><dl>{fields}</dl></div>')
+        pixels = "<section><h2>Contribution on white</h2>" + "".join(rows) + "</section>" if rows else ""
     views = ""
     if previews:
         views = f"""<section><h2>Primary renderer</h2><div class="views">{previews}</div>

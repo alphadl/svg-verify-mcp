@@ -4,14 +4,17 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "svg-verify-mcp"
-version = "0.5.0"
-description = "Recover SVG curves, reflow native text and match objects with verified local repairs."
+version = "0.6.0"
+description = "Repair editable SVGs, check label visibility and compare optimized files across four renderers."
 readme = "PYPI.md"
 license = "MIT"
 requires-python = ">=3.10"
 authors = [{name = "Liang Ding"}]
 dependencies = ["pydantic>=2.7,<3", "numpy>=1.24", "lxml>=5.3", "Pillow>=10.3", "mcp>=1.10,<2"]
 keywords = ["svg", "mcp", "inkscape", "editability", "verification"]
+
+[project.optional-dependencies]
+renderers = ["playwright>=1.45,<2", "resvg-py>=0.6,<1"]
 
 [project.urls]
 Homepage = "https://liamding.cc/svg-verify-mcp/"

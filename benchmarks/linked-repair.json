@@ -1,0 +1,161 @@
+{
+  "case": "usvg-people-03",
+  "protocol": "Separate two-step run. Check references, then repair the verified copy against the original photo with contain alignment. Excluded from direct repair and optimization totals.",
+  "links": {
+    "operation": "links",
+    "scope": "Static audit of local IDs, href, URL and ARIA references. Duplicate ID repair requires zero pixel changes in Inkscape and librsvg after rename, a second rename and plain SVG export.",
+    "status": "ready",
+    "reasons": [],
+    "engines": {
+      "inkscape": {
+        "changed": 0,
+        "inside": 0,
+        "outside": 0,
+        "bbox": null,
+        "version": "Inkscape 1.4 (e7c3feb100, 2024-10-09)",
+        "reedit_drift": 0,
+        "export_drift": 0
+      },
+      "librsvg": {
+        "changed": 0,
+        "inside": 0,
+        "outside": 0,
+        "bbox": null,
+        "version": "librsvg 2.60.0",
+        "reedit_drift": 0,
+        "export_drift": 0
+      }
+    },
+    "export_verified": true,
+    "outcome": "repaired",
+    "edits": [
+      {
+        "index": 219,
+        "tag": "g",
+        "attr": "id",
+        "old": "ground",
+        "value": "ground-svgv-1",
+        "retained_index": 15,
+        "roles": [
+          "fill"
+        ],
+        "source_offset": 16246,
+        "original": "ground",
+        "candidate_offset": 16246
+      }
+    ],
+    "duplicates": [
+      "ground"
+    ],
+    "missing": [],
+    "wrong_targets": [],
+    "reversible": true,
+    "source_sha256": "3dedec9c6406dc2c78ad686bf25d1633c52d5d9e04f6b37879c786964bd05ef0",
+    "input": {
+      "sha256": "3dedec9c6406dc2c78ad686bf25d1633c52d5d9e04f6b37879c786964bd05ef0",
+      "size": [
+        1920,
+        1080
+      ],
+      "ids": 40,
+      "text_elements": 0,
+      "uses": 79,
+      "elements": 506
+    },
+    "output": {
+      "sha256": "b491f42958101ccd4d7f6c2b46e898b6eadeb458bb1eee3791b865a417b02875",
+      "size": [
+        1920,
+        1080
+      ],
+      "ids": 41,
+      "text_elements": 0,
+      "uses": 79,
+      "elements": 506
+    },
+    "export_sha256": "15b2f9f0093d82825bfdccc907d9bdf322fcf188e40a0d737e014d6957fed0d0",
+    "probe_sha256": "557bd371682c5f94c48ff9043379354fd302b3929a982be4ef9fd652d2452484",
+    "candidate_sha256": "b491f42958101ccd4d7f6c2b46e898b6eadeb458bb1eee3791b865a417b02875"
+  },
+  "repair": {
+    "operation": "repair",
+    "status": "ready",
+    "outcome": "improved",
+    "source_sha256": "b491f42958101ccd4d7f6c2b46e898b6eadeb458bb1eee3791b865a417b02875",
+    "reference_sha256": "630efc707f040512884d48714b3994bc6f1f8e63b9a8807349b54409364c0540",
+    "export_sha256": "c7972f59cf3a00c42e284999738fd3d5689115a2bb43827d20674fd020fbd0d1",
+    "candidate_sha256": "e4cbd95e4f37afd7ee23791c366783b906a9a3c2465ef5231fb6aedea2b36d91",
+    "reedit_sha256": "b491f42958101ccd4d7f6c2b46e898b6eadeb458bb1eee3791b865a417b02875",
+    "alignment": {
+      "source_size": [
+        1920,
+        1080
+      ],
+      "resized": false,
+      "format": "JPEG",
+      "matte": "white",
+      "mode": "contain"
+    },
+    "size": [
+      1920,
+      1080
+    ],
+    "engines": {
+      "inkscape": {
+        "version": "Inkscape 1.4 (e7c3feb100, 2024-10-09)",
+        "before": {
+          "abs_error": 228332975,
+          "mae": 36.70476064171811,
+          "changed_pixels": 2073597,
+          "significant_pixels": 1645646,
+          "edge_mae": 4.333693595868925
+        },
+        "changed": 101824,
+        "outside": 0,
+        "local_before": 42581398,
+        "local_after": 35990159,
+        "matched_regressions": 0,
+        "near_regressions": 0,
+        "export_drift": 0,
+        "reedit_drift": 0,
+        "after": {
+          "abs_error": 221741736,
+          "mae": 35.64521219135803,
+          "changed_pixels": 2073589,
+          "significant_pixels": 1627963,
+          "edge_mae": 4.345762270160707
+        }
+      },
+      "librsvg": {
+        "version": "librsvg 2.60.0",
+        "before": {
+          "abs_error": 228593038,
+          "mae": 36.74656603652264,
+          "changed_pixels": 2073599,
+          "significant_pixels": 1647111,
+          "edge_mae": 4.162525939867767
+        },
+        "changed": 101823,
+        "outside": 0,
+        "local_before": 42590605,
+        "local_after": 35999385,
+        "matched_regressions": 0,
+        "near_regressions": 0,
+        "export_drift": 0,
+        "reedit_drift": 0,
+        "after": {
+          "abs_error": 222001818,
+          "mae": 35.687020640432095,
+          "changed_pixels": 2073591,
+          "significant_pixels": 1629433,
+          "edge_mae": 4.174603300998987
+        }
+      }
+    },
+    "export_verified": true,
+    "reversible": true,
+    "edits": 24,
+    "restored": true,
+    "followup_outside": 0
+  }
+}

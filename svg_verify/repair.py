@@ -41,6 +41,7 @@ def run_reference(data:bytes, reference:bytes, *, operation="repair", align="str
         raise ValueError("Specify up to 128 protected boxes.")
     if out is not None and Path(out).exists():
         raise FileExistsError("Choose a new output folder.")
+    cross = cross or chart is not None
     engines=("inkscape","librsvg") if cross else ("inkscape",)
     r=dict(operation=operation, status="ready", outcome="measured", reasons=[], engines={},
            source_sha256=sha(data),reference_sha256=sha(reference),regions=[],edits=[],
@@ -86,7 +87,7 @@ def run_reference(data:bytes, reference:bytes, *, operation="repair", align="str
         if operation != "compare" and targets:
             from . import charts
             phase = "chart"
-            r["chart"] = charts.analyze(data, targets, chart)
+            r["chart"] = charts.analyze(data, targets, chart, frames=initial)
             if operation == "diagnose" and not exact:
                 from .solver import additions
                 r["suggestions"] = additions(doc, ref, primary, targets, advisory=True)[:48]
@@ -95,7 +96,9 @@ def run_reference(data:bytes, reference:bytes, *, operation="repair", align="str
                            for c in findings)
             if (chart is not None and mismatch) or (
                     operation == "deliver" and r["chart"]["status"] == "review"):
-                raise SVGError("Review chart labels or values before delivery. See chart checks.")
+                reasons = r["chart"].get("visibility", {}).get("reasons", [])
+                detail = reasons[0] if reasons else "See chart checks."
+                raise SVGError("Review chart labels or values before delivery. " + detail)
         if chart is not None and not targets:
             raise SVGError("The supplied chart contract could not be verified.")
         if exact and r["status"] == "ready":

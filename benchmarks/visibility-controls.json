@@ -1,0 +1,417 @@
+{
+  "method": "Synthetic delivery controls, excluded from the real SVG corpus. Each supplied PNG reproduces the final scene, even when it hides a required chart object. Both renderers must match it exactly before the contract check. No repair is requested or needed.",
+  "scope": "These cases exercise occlusion and local contrast. They do not measure OCR or readability.",
+  "reproduction": "Seven synthetic delivery controls, separate from the real SVG benchmark.\n\nRun from the v0.6 checkout with both native renderers on PATH or librsvg\navailable as a library. Set PY05 to the Python executable of a separate\nenvironment containing svg-verify-mcp==0.5.0. Use Bash to run sequentially.\n\n    BASE=$(\"$PY05\" -I benchmarks/visibility_controls.py --baseline)\n    python -m benchmarks.visibility_controls --output replay.json <<< \"$BASE\"",
+  "operation": "deliver",
+  "max_mae": 0,
+  "size": [
+    120,
+    80
+  ],
+  "renderers": {
+    "inkscape": "Inkscape 1.4 (e7c3feb100, 2024-10-09)",
+    "librsvg": "librsvg 2.60.0"
+  },
+  "pillow": {
+    "0.5.0": "13.0.0",
+    "0.6.0": "13.0.0"
+  },
+  "cases": 7,
+  "expected_delivery": 3,
+  "expected_hold": 4,
+  "counts": {
+    "0.5.0": {
+      "false_deliveries": 4,
+      "visible_delivered": 3
+    },
+    "0.6.0": {
+      "false_deliveries": 0,
+      "visible_delivered": 3
+    }
+  },
+  "rows": [
+    {
+      "id": "hidden-price",
+      "expected_delivery": false,
+      "rationale": "An opaque white page covers the required 75% label.",
+      "contract": {
+        "labels": {
+          "price": "75%"
+        }
+      },
+      "source_sha256": "d42acdac49dff31bb01d4b5bc03d67e7b0850c563359609f5c1df2ad391cc347",
+      "reference_sha256": "8abfc9f7c88d34c9c38689f2f2bb14f96e20453d43afe20affb1cca08a63aad8",
+      "results": {
+        "0.5.0": {
+          "deliverable": true,
+          "status": "ready",
+          "outcome": "matched",
+          "export_verified": true,
+          "checks": {
+            "contract_label": "pass"
+          },
+          "abs_error": {
+            "inkscape": 0,
+            "librsvg": 0
+          }
+        },
+        "0.6.0": {
+          "deliverable": false,
+          "status": "needs_review",
+          "outcome": "withheld",
+          "export_verified": false,
+          "checks": {
+            "contract_label": "pass",
+            "contract_visibility": "review"
+          },
+          "abs_error": {
+            "inkscape": 0,
+            "librsvg": 0
+          },
+          "visibility": {
+            "inkscape": {
+              "ink_pixels": 94,
+              "visible_pixels": 0,
+              "coverage": 0.0
+            },
+            "librsvg": {
+              "ink_pixels": 68,
+              "visible_pixels": 0,
+              "coverage": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "dark-on-white",
+      "expected_delivery": true,
+      "rationale": "Unobstructed dark bar.",
+      "contract": {
+        "bars": {
+          "bar": 20
+        },
+        "zero_y": 60,
+        "pixels_per_unit": 1
+      },
+      "source_sha256": "8051420db1f7ec473845e0011ceed3327b185a071aa5dda6162cf3a9457fe28f",
+      "reference_sha256": "4716ef5b1f086f84fb4b9332756f4d368c9fd428f2f7c0a33d867b9e1645e98e",
+      "results": {
+        "0.5.0": {
+          "deliverable": true,
+          "status": "ready",
+          "outcome": "matched",
+          "export_verified": true,
+          "checks": {
+            "contract_bar": "pass"
+          },
+          "abs_error": {
+            "inkscape": 0,
+            "librsvg": 0
+          }
+        },
+        "0.6.0": {
+          "deliverable": true,
+          "status": "ready",
+          "outcome": "matched",
+          "export_verified": true,
+          "checks": {
+            "contract_bar": "pass",
+            "contract_visibility": "pass"
+          },
+          "abs_error": {
+            "inkscape": 0,
+            "librsvg": 0
+          },
+          "visibility": {
+            "inkscape": {
+              "ink_pixels": 400,
+              "visible_pixels": 400,
+              "coverage": 1.0
+            },
+            "librsvg": {
+              "ink_pixels": 400,
+              "visible_pixels": 400,
+              "coverage": 1.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "white-on-black",
+      "expected_delivery": true,
+      "rationale": "Unobstructed white bar.",
+      "contract": {
+        "bars": {
+          "bar": 20
+        },
+        "zero_y": 60,
+        "pixels_per_unit": 1
+      },
+      "source_sha256": "876a3ba884d996231c5fa3d7dece211008c7b6002545dc57f39eb7fb518ed3f8",
+      "reference_sha256": "4c68993cdb13edaa4f68c7e35b3aeab9b732fa04db70ce00164bdb1eee27164a",
+      "results": {
+        "0.5.0": {
+          "deliverable": true,
+          "status": "ready",
+          "outcome": "matched",
+          "export_verified": true,
+          "checks": {
+            "contract_bar": "pass"
+          },
+          "abs_error": {
+            "inkscape": 0,
+            "librsvg": 0
+          }
+        },
+        "0.6.0": {
+          "deliverable": true,
+          "status": "ready",
+          "outcome": "matched",
+          "export_verified": true,
+          "checks": {
+            "contract_bar": "pass",
+            "contract_visibility": "pass"
+          },
+          "abs_error": {
+            "inkscape": 0,
+            "librsvg": 0
+          },
+          "visibility": {
+            "inkscape": {
+              "ink_pixels": 400,
+              "visible_pixels": 400,
+              "coverage": 1.0
+            },
+            "librsvg": {
+              "ink_pixels": 400,
+              "visible_pixels": 400,
+              "coverage": 1.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "adjacent",
+      "expected_delivery": true,
+      "rationale": "Cover starts at the right edge of the bar.",
+      "contract": {
+        "bars": {
+          "bar": 20
+        },
+        "zero_y": 60,
+        "pixels_per_unit": 1
+      },
+      "source_sha256": "dbb4422a2704d7a7329d0448d27898e936f1604ef665a37a75d231d35b7e33e0",
+      "reference_sha256": "9aeda520a604c63230b3c5ebc48fc7848d8278474bb8dfe94ea37f46fcb5bc47",
+      "results": {
+        "0.5.0": {
+          "deliverable": true,
+          "status": "ready",
+          "outcome": "matched",
+          "export_verified": true,
+          "checks": {
+            "contract_bar": "pass"
+          },
+          "abs_error": {
+            "inkscape": 0,
+            "librsvg": 0
+          }
+        },
+        "0.6.0": {
+          "deliverable": true,
+          "status": "ready",
+          "outcome": "matched",
+          "export_verified": true,
+          "checks": {
+            "contract_bar": "pass",
+            "contract_visibility": "pass"
+          },
+          "abs_error": {
+            "inkscape": 0,
+            "librsvg": 0
+          },
+          "visibility": {
+            "inkscape": {
+              "ink_pixels": 400,
+              "visible_pixels": 400,
+              "coverage": 1.0
+            },
+            "librsvg": {
+              "ink_pixels": 400,
+              "visible_pixels": 400,
+              "coverage": 1.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "covered",
+      "expected_delivery": false,
+      "rationale": "Opaque rectangle covers the entire bar.",
+      "contract": {
+        "bars": {
+          "bar": 20
+        },
+        "zero_y": 60,
+        "pixels_per_unit": 1
+      },
+      "source_sha256": "701a4e7a72bb79bc1f5b25b5271a1646eb02856b9ed112d58e7c287d92e6e0ba",
+      "reference_sha256": "8abfc9f7c88d34c9c38689f2f2bb14f96e20453d43afe20affb1cca08a63aad8",
+      "results": {
+        "0.5.0": {
+          "deliverable": true,
+          "status": "ready",
+          "outcome": "matched",
+          "export_verified": true,
+          "checks": {
+            "contract_bar": "pass"
+          },
+          "abs_error": {
+            "inkscape": 0,
+            "librsvg": 0
+          }
+        },
+        "0.6.0": {
+          "deliverable": false,
+          "status": "needs_review",
+          "outcome": "withheld",
+          "export_verified": false,
+          "checks": {
+            "contract_bar": "pass",
+            "contract_visibility": "review"
+          },
+          "abs_error": {
+            "inkscape": 0,
+            "librsvg": 0
+          },
+          "visibility": {
+            "inkscape": {
+              "ink_pixels": 400,
+              "visible_pixels": 0,
+              "coverage": 0.0
+            },
+            "librsvg": {
+              "ink_pixels": 400,
+              "visible_pixels": 0,
+              "coverage": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "half-covered",
+      "expected_delivery": false,
+      "rationale": "Only the right half remains visible.",
+      "contract": {
+        "bars": {
+          "bar": 20
+        },
+        "zero_y": 60,
+        "pixels_per_unit": 1
+      },
+      "source_sha256": "c60a6fa73c736e4eee0d231c07c3ff06730b1c73666988599e2038b0aba7e1fe",
+      "reference_sha256": "eefb7941f123f1ee47c0773fee4060d06df5eb1aca12e22fd6b5fb98e8b7becd",
+      "results": {
+        "0.5.0": {
+          "deliverable": true,
+          "status": "ready",
+          "outcome": "matched",
+          "export_verified": true,
+          "checks": {
+            "contract_bar": "pass"
+          },
+          "abs_error": {
+            "inkscape": 0,
+            "librsvg": 0
+          }
+        },
+        "0.6.0": {
+          "deliverable": false,
+          "status": "needs_review",
+          "outcome": "withheld",
+          "export_verified": false,
+          "checks": {
+            "contract_bar": "pass",
+            "contract_visibility": "review"
+          },
+          "abs_error": {
+            "inkscape": 0,
+            "librsvg": 0
+          },
+          "visibility": {
+            "inkscape": {
+              "ink_pixels": 400,
+              "visible_pixels": 200,
+              "coverage": 0.5
+            },
+            "librsvg": {
+              "ink_pixels": 400,
+              "visible_pixels": 200,
+              "coverage": 0.5
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "low-contrast",
+      "expected_delivery": false,
+      "rationale": "The bar differs from white by only 12 RGB levels.",
+      "contract": {
+        "bars": {
+          "bar": 20
+        },
+        "zero_y": 60,
+        "pixels_per_unit": 1
+      },
+      "source_sha256": "016af9897630fd01aacaa438eae745ca1bb9cf2d01369af2f1086541d260e1fc",
+      "reference_sha256": "6b5148d70fc3a4a61c016a32efeed1ba3db404ab1e039c320700a2b3513cd7f8",
+      "results": {
+        "0.5.0": {
+          "deliverable": true,
+          "status": "ready",
+          "outcome": "matched",
+          "export_verified": true,
+          "checks": {
+            "contract_bar": "pass"
+          },
+          "abs_error": {
+            "inkscape": 0,
+            "librsvg": 0
+          }
+        },
+        "0.6.0": {
+          "deliverable": false,
+          "status": "needs_review",
+          "outcome": "withheld",
+          "export_verified": false,
+          "checks": {
+            "contract_bar": "pass",
+            "contract_visibility": "review"
+          },
+          "abs_error": {
+            "inkscape": 0,
+            "librsvg": 0
+          },
+          "visibility": {
+            "inkscape": {
+              "ink_pixels": 400,
+              "visible_pixels": 0,
+              "coverage": 0.0
+            },
+            "librsvg": {
+              "ink_pixels": 400,
+              "visible_pixels": 0,
+              "coverage": 0.0
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -8,11 +8,11 @@
 [![CI](https://github.com/alphadl/svg-verify-mcp/actions/workflows/test.yml/badge.svg)](https://github.com/alphadl/svg-verify-mcp/actions/workflows/test.yml)
 [![License](https://img.shields.io/badge/license-MIT-137466)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-225588)](pyproject.toml)
-[![Real SVGs](https://img.shields.io/badge/real_SVGs-100-006b6e)](benchmarks/manifest.json)
+[![Real SVGs](https://img.shields.io/badge/real_SVGs-1000-006b6e)](benchmarks/SCALE.md)
 
-**Repair a generated SVG against its reference image. Keep it editable.** Restore missing strokes, reposition text rows and find misplaced objects by appearance and SVG role. Inkscape and librsvg independently test the result.
+**Repair a generated SVG against its reference image. Keep it editable.** Restore missing strokes, reposition text rows and find misplaced objects by appearance and SVG role. Check that the labels are visible, repair duplicate IDs when the target is clear and [compare optimized files in four renderers](#check-a-file-before-and-after-optimization).
 
-[Try the route map](https://liamding.cc/svg-verify-mcp/repair/#map) · [中文](https://liamding.cc/svg-verify-mcp/?lang=zh) · [Install](#install) · [v0.5 vs v0.4](#60-image-pairs) · [Agents](#use-with-an-agent) · [ComfyUI](#generated-svg-and-comfyui)
+[Try the route map](https://liamding.cc/svg-verify-mcp/repair/#map) · [中文](https://liamding.cc/svg-verify-mcp/?lang=zh) · [Install](#install) · [1,000 real files · v0.6 vs v0.5](#svg-1000) · [Agents](#use-with-an-agent) · [ComfyUI](#generated-svg-and-comfyui)
 
 | Before · a missing curve and shifted objects | After · four independent edits |
 |:---:|:---:|
@@ -25,11 +25,11 @@ In this **authored example**, SVG Verify fitted a cubic Bézier path, adjusted t
 Use Python 3.10+ with [Inkscape](https://inkscape.org/release/) and librsvg on PATH as `inkscape` and `rsvg-convert`. On Ubuntu, run `sudo apt install inkscape librsvg2-bin`.
 
 ```sh
-python -m pip install svg-verify-mcp==0.5.0
+python -m pip install svg-verify-mcp==0.6.0
 svg-verify doctor --cross
 ```
 
-Doctor starts the MCP server, checks that all ten tools are present and tests a temporary drawing. Comparison and diagnosis use Inkscape by default. Add `--cross` to measure with both renderers. **Repair and delivery always require both.**
+Doctor starts the MCP server, checks that all thirteen tools are present and tests a temporary drawing. Comparison and diagnosis use Inkscape by default. Add `--cross` to measure with both renderers. **Repair and delivery always require both.**
 
 ## Repair missing strokes and misplaced objects
 
@@ -43,7 +43,7 @@ svg-verify repair map.svg --reference map.png --out route-review
 
 Inspect `route-review/report.html`, the residual map and `candidate.svg`. Use the same arguments with `svg_repair` in MCP or Python. No model download, API key or new dependency is required.
 
-| Evidence | What v0.5 can edit | Where it stops |
+| Evidence | What v0.6 can edit | Where it stops |
 |---|---|---|
 | A continuous stroke on light paper | Fit a straight segment or an open chain of up to 12 cubic Béziers. Each path has a new ID. | No closed or self-crossing contours, extrapolation across gaps, or tracing near labels and duplicate strokes. |
 | Related rows of native text | Align sibling text rows and simple `tspan` rows. Adjust independent x, y or dy values within a 32 px search radius, preserving order, words and fonts. | No word wrapping, OCR, splitting strings or converting text to outlines. Ambiguous and dependent lines stay in place. |
@@ -86,6 +86,9 @@ Open `review/report.html` for the original, reference, repaired rendering and re
 
 | CLI | MCP tool | What it does |
 |---|---|---|
+| `visibility` | `svg_visibility` | Verify visible contributions from the named objects on white. |
+| `links` | `svg_repair_links` | Audit references and verify a reversible duplicate-ID repair. |
+| `optimize-check` | `svg_verify_optimization` | Inspect a supplied pair in two or four renderers. |
 | `compare` | `svg_compare` | Measure the difference and draw a heatmap. A completed comparison can still show errors. |
 | `diagnose` | `svg_diagnose` | Locate differences and suggest nearby SVG objects to inspect. Several objects can share a region. |
 | `repair` | `svg_repair` | Recover strokes, realign rows, match objects and adjust native paint on a copy. Check each patch and the full page. |
@@ -106,9 +109,53 @@ The third command permits only the April fix and protects the June marker. The f
 - **Acceptance.** Each accepted region and the entire page must improve in both renderers. Pixels outside the selected regions and previously exact matches must stay unchanged. The verifier also guards close matches, preserves native text, checks the exported rendering and tests undo on a separate copy. It never embeds the reference as the result.
 - **Interpretation.** `improved` means less visual error. `matched` means an exact RGB match at the tested resolution on white. A matching input needs no repair. Use `deliver` to request a checked copy. RGB MAE averages absolute differences across all pixels and three channels on a 0–255 scale. A small error can still hide a wrong digit or disconnected line.
 
-**Try another edit.** Version 0.5.0 tests a new color for each edited paint or recovered stroke and half of each displacement. It makes these changes together on a temporary copy. Both engines must see a change inside every repair box, with none outside the boxes or on protected text. The trial is discarded. See `followup.changed_per_box` in the JSON report. Unmeasured text in hidden groups or linked patterns can block repair.
+**Try another edit.** Version 0.6.0 tests a new color for each edited paint or recovered stroke and half of each displacement. It makes these changes together on a temporary copy. Both engines must see a change inside every repair box, with none outside the boxes or on protected text. The trial is discarded. See `followup.changed_per_box` in the JSON report. Unmeasured text in hidden groups or linked patterns can block repair.
 
 Inspect residuals before using a result. The automatic repair tools leave words, dimensions and drawing semantics to the reviewer. Use [a specific edit request](#change-the-price-in-one-line) when you know the intended text.
+
+## Check a file before and after optimization
+
+Run your optimizer separately. Supply the original and the saved output. Each engine compares its own pair at the source page size. Even one changed RGBA pixel triggers review. The tool also checks native text and runs, IDs, class hooks, titles and descriptions, references, language, ARIA and data attributes. External CSS, JavaScript consumers and every possible future edit are outside the check.
+
+```sh
+svg-verify optimize-check original.svg optimized.svg --out diff
+svg-verify visibility daily.svg --id mon-value --id mon --out visible
+svg-verify links drawing.svg --out references
+```
+
+Use [daily.svg](docs/repair/daily.svg) for the visibility example. With a chart contract, verification also checks required labels and bars before and after repair. The test compares each isolated object with its contribution to the page on white. It requires at least four visible ink pixels and 98% coverage under the [contrast rules](svg_verify/visibility.py). Edge contact, uncertain isolation and unsupported effects trigger review. It does not read or recognize the text. Use up to 32 original IDs within a combined 67,108,864 page-pixel budget.
+
+The links command checks fragment references and explicit paint, clip, marker, mask and filter target types. It changes only duplicate ID values whose intended target is unique by type. Ambiguous links and missing targets need human inspection. Check external consumers separately. Only an approved repair creates `candidate.svg`. Check `outcome` for `clean`, `repaired`, `withheld` or `failed`. The source is never overwritten.
+
+### Add resvg and Chromium
+
+The default optimization check requires Inkscape and librsvg. To require all four engines, run the following in the same Python environment. Use a local Chromium executable via `SVG_VERIFY_CHROMIUM` if already installed. Chromium needs a working sandbox. A missing engine holds the result for review. The four-engine option applies to optimization. Reference repairs retain the two original renderers.
+
+```sh
+python -m pip install 'svg-verify-mcp[renderers]==0.6.0'
+python -m playwright install chromium
+svg-verify optimize-check original.svg optimized.svg --four --out four-way
+```
+
+In Python, import `svg_visibility`, `svg_repair_links` and `svg_verify_optimization` from `svg_verify`. In MCP, use workspace-relative paths. For the four-engine check pass `{"before":"original.svg","after":"optimized.svg","four":true,"out":"audit"}`. Install the optional dependencies in the environment running the server. Standard one-click launchers use the base package.
+
+## SVG 1000
+
+We ran the default SVGO preset on [1,000 real SVGs](https://liamding.cc/svg-verify-mcp/audit/). The v0.5.0 wheel and v0.6.0 agreed on all 1,000 static input checks and on exact pixel counts in both shared renderers for all 960 comparable pairs. The other 40 originals included 36 charts outside the static profile, three duplicate-ID documents and one unresolved reference. All remain in the results.
+
+| Check on the same 960 pairs | Pairs passing |
+|---|---:|
+| v0.5 and v0.6 · exact Inkscape and librsvg pixels | 549 |
+| v0.6 · also exact in resvg and Chromium | 284 |
+| v0.6 · also retain the checked editing and accessibility hooks | 50 |
+
+The extra renderers flagged **265** differences that the first two missed. None of those extra differences crossed the 1% screen described in the method. In **[234 more cases](https://liamding.cc/svg-verify-mcp/audit/?signal=invisible#files)**, all four renders matched, yet the document structure changed. A removed ID might break your editor or be an intentional optimization. Check the affected hooks before accepting the result. The 910 reviews include tiny raster differences and intentional edits. Do not use the review count to estimate SVGO defects.
+
+We used v0.5's render and diff functions as a baseline. The dedicated optimization command is new in v0.6. [Method, licenses and replay](benchmarks/SCALE.md) · [Summary JSON](benchmarks/scale.json) · [Raw records](docs/audit/)
+
+**Reference repair held steady.** The direct rerun on the same 60 Unlimited-SVG pairs matched the v0.5 result file byte for byte. Both runs improved 43 files, left 13 unchanged and blocked 4. The 473 accepted edits changed zero pixels outside their approved boxes in either renderer. In a [separate two-step run](benchmarks/linked-repair.json), resolving the duplicate ID in `usvg-people-03` made 24 further paint edits possible. Full-page RGB error fell about 2.89% in both renderers. Edge error rose slightly.
+
+**Can a perfect PNG hide a missing label?** Yes. In [seven synthetic controls](benchmarks/visibility-controls.json), both versions matched the supplied PNGs exactly. v0.5 accepted all four hidden or low-contrast cases. v0.6 held all four for review. Both versions accepted all three visible cases. These controls are separate from the real files.
 
 ## 60 image pairs
 
@@ -139,15 +186,15 @@ The solver received a modified SVG and a PNG of the intact drawing, with no hint
 
 ## Connect an editor
 
-If your package mirror is still updating, install the [release wheel](https://github.com/alphadl/svg-verify-mcp/releases/download/v0.5.0/svg_verify_mcp-0.5.0-py3-none-any.whl) and follow [the installed launcher instructions](#use-with-an-agent). The one-click launchers use the pinned release on PyPI.
+If your package mirror is still updating, install the [release wheel](https://github.com/alphadl/svg-verify-mcp/releases/download/v0.6.0/svg_verify_mcp-0.6.0-py3-none-any.whl) and follow [the installed launcher instructions](#use-with-an-agent). The one-click launchers use the pinned release on PyPI.
 
-[Open in Cursor](https://cursor.com/install-mcp?name=svg-verify&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyItLWZyb20iLCJzdmctdmVyaWZ5LW1jcD09MC41LjAiLCJzdmctdmVyaWZ5LW1jcCJdfQ%3D%3D) · [Open in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522svg-verify%2522%252C%2522type%2522%253A%2522stdio%2522%252C%2522command%2522%253A%2522uvx%2522%252C%2522args%2522%253A%255B%2522--from%2522%252C%2522svg-verify-mcp%253D%253D0.5.0%2522%252C%2522svg-verify-mcp%2522%255D%257D) · [Claude Desktop](https://github.com/alphadl/svg-verify-mcp/releases/download/v0.5.0/svg-verify-mcp.mcpb) · [Install guide](integrations/install/README.md) · [ComfyUI nodes](integrations/comfyui/README.md) · [Examples](https://github.com/alphadl/svg-verify-mcp/releases/download/v0.5.0/svg-verify-examples.zip)
+[Open in Cursor](https://cursor.com/install-mcp?name=svg-verify&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyItLWZyb20iLCJzdmctdmVyaWZ5LW1jcD09MC42LjAiLCJzdmctdmVyaWZ5LW1jcCJdfQ%3D%3D) · [Open in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522svg-verify%2522%252C%2522type%2522%253A%2522stdio%2522%252C%2522command%2522%253A%2522uvx%2522%252C%2522args%2522%253A%255B%2522--from%2522%252C%2522svg-verify-mcp%253D%253D0.6.0%2522%252C%2522svg-verify-mcp%2522%255D%257D) · [Claude Desktop](https://github.com/alphadl/svg-verify-mcp/releases/download/v0.6.0/svg-verify-mcp.mcpb) · [Install guide](integrations/install/README.md) · [ComfyUI nodes](integrations/comfyui/README.md) · [Examples](https://github.com/alphadl/svg-verify-mcp/releases/download/v0.6.0/svg-verify-examples.zip)
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/) in addition to the renderers above. The editor links open a confirmation prompt. For Codex or Claude Code, run **one** command inside a trusted project. Setup runs an MCP self-test and preserves existing settings.
 
 ```sh
-uvx --from svg-verify-mcp==0.5.0 svg-verify setup codex
-uvx --from svg-verify-mcp==0.5.0 svg-verify setup claude
+uvx --from svg-verify-mcp==0.6.0 svg-verify setup codex
+uvx --from svg-verify-mcp==0.6.0 svg-verify setup claude
 ```
 
 The default server starts with a drawing in `~/svg-verify-workspace`. For a different folder, pass `--workspace ./assets` to setup. The Claude Desktop extension asks you to select a folder. [Try a prompt](#use-with-an-agent).
@@ -230,7 +277,7 @@ svg-verify-generated --source qwen-svg lilac.svg --out qwen-check --cross
 
 - **[Baidu Unlimited-SVG](integrations/generators/README.md#baidu-unlimited-svg)** — In the [v0.1.0 benchmark](https://github.com/alphadl/svg-verify-mcp/tree/v0.1.0/benchmarks), 51 of 60 published gallery files passed the two-renderer round trip. Four failed input checks. Five changed during export. These are the same 60 files included in the benchmark below.
 - **[Qwen-SVG](integrations/generators/README.md#qwen-svg)** — Verify static artwork. Add `--require-text` to reject files without nonempty native SVG text. [Both pinned illustrations](https://github.com/alphadl/svg-verify-mcp/actions/runs/53157754093/job/164611129297) survived export. Neither contains native text, so a text replacement task would need a different source.
-- **[ComfyUI](integrations/comfyui/README.md)** — [Download five nodes](https://github.com/alphadl/svg-verify-mcp/releases/download/v0.5.0/ComfyUI-SVGVerify.zip), try the [canvas demo](integrations/comfyui/probe-demo.json), or connect the [Unlimited-SVG API workflow](integrations/comfyui/baidu-api.json). The [ComfyUI 0.50.0 CPU queue](https://github.com/alphadl/svg-verify-mcp/actions/runs/53157515063) passed three published model outputs, caught an outside change and blocked a failed edit downstream.
+- **[ComfyUI](integrations/comfyui/README.md)** — [Download five nodes](https://github.com/alphadl/svg-verify-mcp/releases/download/v0.6.0/ComfyUI-SVGVerify.zip), try the [canvas demo](integrations/comfyui/probe-demo.json), or connect the [Unlimited-SVG API workflow](integrations/comfyui/baidu-api.json). The [ComfyUI 0.50.0 CPU queue](https://github.com/alphadl/svg-verify-mcp/actions/runs/53157515063) passed three published model outputs, caught an outside change and blocked a failed edit downstream.
 
 To install the nodes, use ComfyUI’s Python for the package installation above, then run the following from outside the source tree. Restart ComfyUI and drag `probe-demo.json` from the installed folder onto the canvas.
 

@@ -54,10 +54,12 @@ def _proof(doc, changes, initial, ref, staged, candidate, mask, result, reports,
         _, found = prepare(candidate, cross=True)
         if found["status"] != "ready":
             raise SVGError("Cannot remeasure chart objects after repair.")
-        after = charts.analyze(candidate, found["targets"], contract)
+        after = charts.analyze(candidate, found["targets"], contract, frames=staged)
         errors = charts.regressions(chart, after)
         if errors:
-            raise SVGError("Chart consistency check failed. " + " ".join(errors[:3]))
+            reasons = after.get("visibility", {}).get("reasons", [])
+            detail = ". " + reasons[0] if reasons else ""
+            raise SVGError("Chart consistency check failed. " + " ".join(errors[:3]) + detail)
         proof["chart_after"] = after
     proof.update(guard.verify(doc.data, candidate, changes, initial, staged, ref, reports))
     proof["followup"] = recheck.verify_followup(candidate, changes, staged, mask)

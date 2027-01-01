@@ -144,7 +144,7 @@ def _chart(r):
     out = (f'<h2>Chart consistency</h2><article><dl>{facts}</dl>'
            f'<p class="note">{_t(scope)} Unchecked values still require comparison with the source data.</p>')
     stages = [("Original", chart)]
-    if after and after.get("checks") != chart.get("checks"):
+    if after and (after.get("checks") != chart.get("checks") or after.get("visibility")):
         stages.append(("Repaired", after))
     for title, stage in stages:
         checks = stage.get("checks") or []
@@ -167,6 +167,11 @@ def _chart(r):
         out += "</ul>"
         if len(checks) > 12:
             out += '<p class="note">See the JSON for all checks.</p>'
+        for item in (stage.get("visibility") or {}).get("measurements", []):
+            for engine, data in item["engines"].items():
+                out += (f'<p class="note"><code>{_t(item["id"])}</code> · {_t(engine)} · '
+                        f'{_t(data["visible_pixels"])} of {_t(data["ink_pixels"])} isolated ink pixels '
+                        f'contributed on white.</p>')
     return out + "</article>"
 
 

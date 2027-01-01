@@ -1,5 +1,13 @@
 # SVG Verify MCP
 
+## v0.6.0 · 2027-01-02
+
+- Check visible ink, coverage, contrast and page bounds for required chart objects. Hold delivery when a required label is hidden, even at zero reference error.
+- Audit supplied optimizer outputs for changes to native text, identifiers, local bindings and accessibility hooks. Compare exact pixels in Inkscape and librsvg, optionally also in resvg and sandboxed Chromium.
+- Audit local references and offer reversible, typed duplicate-ID repairs only after both renderers verify the copy, a second rename and a plain SVG export.
+- Add three CLI, Python and MCP operations. Keep all ten existing tools and the five ComfyUI nodes.
+- Publish [SVG 1000](benchmarks/SCALE.md), [seven visibility controls](benchmarks/visibility-controls.json) and a separate [repair after reference recovery](benchmarks/linked-repair.json). Direct repair on the existing 60 pairs matches v0.5.
+
 ## v0.5.0 · 2027-01-02
 
 - Recover isolated open strokes as cubic Bézier chains or oblique lines. Keep each new path editable under its own ID.

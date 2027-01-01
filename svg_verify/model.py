@@ -101,6 +101,15 @@ class Document:
 
 
 def parse(data: bytes) -> Document:
+    return _parse(data)
+
+
+def _parse(data: bytes, *, link_issues=None) -> Document:
+    """For the link audit only, collect duplicate and missing IDs.
+
+    Keep every other profile check. Callers must withhold unresolved files and
+    reject ambiguous use targets before rendering a source with duplicate IDs.
+    """
     if not isinstance(data, bytes) or not 0 < len(data) <= MAX:
         raise SVGError("Expected nonempty SVG bytes up to 8 MiB.")
     if b'\x00' in data or re.search(br'<!\s*(DOCTYPE|ENTITY)|<\?(?!xml\s)', data, re.I):
@@ -130,9 +139,12 @@ def parse(data: bytes) -> Document:
             raise SVGError("Only top-level, plain text metadata is supported.")
         if "id" in el.attrib:
             key = el.get("id")
-            if not ID.fullmatch(key) or key in ids:
+            if not ID.fullmatch(key) or (key in ids and link_issues is None):
                 raise SVGError(f"Invalid or duplicate id: {key[:80]}")
-            ids[key] = el
+            if key in ids:
+                link_issues["duplicates"].add(key)
+            else:
+                ids[key] = el
         if el.get("href") is not None and el.get(XLINK) is not None:
             raise SVGError("Ambiguous href and xlink:href.")
         ref = reference(el)
@@ -160,7 +172,9 @@ def parse(data: bytes) -> Document:
                 refs.update(m[1][1:] for m in URL.finditer(value))
                 if re.search(r"url\s*\(", URL.sub("", value), re.I):
                     raise SVGError("Non-local or unsupported CSS URL.")
-    if refs - ids.keys():
+    if link_issues is not None:
+        link_issues["missing"].update(refs - ids.keys())
+    elif refs - ids.keys():
         raise SVGError(f"Broken local reference: {sorted(refs - ids.keys())[0][:80]}")
     # Bound transitive <use> expansion, including mutually recursive symbols.
     costs = {}
@@ -171,7 +185,9 @@ def parse(data: bytes) -> Document:
             stack.add(node)
             cost = 1 + sum(visit(child, stack, depth+1) for child in node)
             if node.tag == SVG+"use":
-                cost += visit(ids[reference(node)[1:]], stack, depth+1)
+                target = reference(node)[1:]
+                if target in ids:
+                    cost += visit(ids[target], stack, depth+1)
             stack.remove(node)
             if cost > 200000:
                 raise SVGError("Excessive use expansion.")

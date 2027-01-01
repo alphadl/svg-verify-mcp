@@ -1,4 +1,4 @@
-"""Materialize the 100 upstream SVG fixtures, or verify a local copy offline."""
+"""Materialize 100 or 1,000 upstream SVG fixtures, or verify a local copy offline."""
 
 from __future__ import annotations
 
@@ -26,11 +26,15 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def manifest():
+def manifest(scale=False):
     entries = json.loads((HERE / "manifest.json").read_text(encoding="utf-8"))
+    count = 1000 if scale else 100
+    if scale:
+        for kind in ("plot", "emoji", "icon", "flag"):
+            entries.extend(json.loads((HERE / f"selected-{kind}.json").read_text(encoding="utf-8")))
     for key in ("id", "url", "sha256"):
-        if len(entries) != 100 or len({e[key] for e in entries}) != 100:
-            raise ValueError(f"Expected 100 distinct {key} values")
+        if len(entries) != count or len({e[key] for e in entries}) != count:
+            raise ValueError(f"Expected {count} distinct {key} values")
     for e in entries:
         match = RAW.fullmatch(e["url"])
         if not (
@@ -72,11 +76,12 @@ def main():
     parser.add_argument("directory", nargs="?", type=Path)
     parser.add_argument("--out", type=Path, help="Output directory (default: ./corpus)")
     parser.add_argument("--check", action="store_true", help="Check all files without network access")
+    parser.add_argument("--scale", action="store_true", help="Use all 1,000 pinned inputs")
     args = parser.parse_args()
     if args.out and args.directory:
         parser.error("Specify either a positional directory or --out")
     directory = args.out or args.directory or Path("corpus")
-    fixtures = manifest()
+    fixtures = manifest(args.scale)
     if not args.check:
         directory.mkdir(parents=True, exist_ok=True)
 

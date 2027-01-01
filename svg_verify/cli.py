@@ -7,6 +7,7 @@ import sys
 from . import (__version__, svg_check, svg_targets, svg_test_editability,
                svg_verify_edit, svg_verify_export)
 from .core import run
+from .audit import svg_visibility, svg_repair_links, svg_verify_optimization
 from .repair import svg_compare, svg_diagnose, svg_repair, svg_deliver
 from .picker import svg_pick
 from .workflow import svg_edit, load_plan
@@ -51,6 +52,18 @@ def main(argv=None):
     config.add_argument("--dry-run",action="store_true",help="Preview configuration without writing files")
     config.add_argument("--launcher",choices=("uvx","installed"),default="uvx",
                         help="Pin a uvx command or use svg-verify-mcp already on PATH")
+    audits = {"visibility": svg_visibility, "links": svg_repair_links,
+              "optimize-check": svg_verify_optimization}
+    for key, function in audits.items():
+        p = commands.add_parser(key, help=function.__doc__, description=function.__doc__)
+        p.add_argument("source", type=Path)
+        p.add_argument("--out", type=Path, help="New local evidence folder")
+        if key == "visibility":
+            p.add_argument("--id", action="append", dest="ids", required=True,
+                           help="Original ID without #. Repeat for multiple objects.")
+        if key == "optimize-check":
+            p.add_argument("after", type=Path)
+            p.add_argument("--four", action="store_true", help="Also require resvg and Chromium")
     reference_commands = {"compare":svg_compare, "diagnose":svg_diagnose,
                           "repair":svg_repair, "deliver":svg_deliver}
     for key, function in reference_commands.items():
@@ -117,6 +130,8 @@ def main(argv=None):
     try:
         if action=="setup":
             result=setup(**a)
+        elif action in audits:
+            result = audits[action](a.pop("source"), **a)
         elif action in reference_commands:
             if action in ("repair","deliver"):
                 a.pop("cross")

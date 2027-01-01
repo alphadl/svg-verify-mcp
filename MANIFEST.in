@@ -1,7 +1,8 @@
 include LICENSE README.md CONTRIBUTING.md
 recursive-include examples *.svg *.png *.json
 recursive-include tests *.py
-recursive-include benchmarks *.py *.json *.md
+recursive-include benchmarks *.py *.json *.md *.mjs
+recursive-include docs/audit *.json
 include PYPI.md server.json
 recursive-include integrations *.py *.md *.json *.txt
 recursive-include desktop *.py *.toml *.json

@@ -1,0 +1,2402 @@
+[
+  {
+    "id": "extra-plot-001",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/projectionDomainRatioME.svg",
+    "sha256": "01b7b59dd5e412b451cd8806d6cfb5bcc6e5c8b15fd541d35e881dd239ac4b66",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-002",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/arrowTestDifferenceY.svg",
+    "sha256": "c002b9cfd21a63d5551cf1c83e832902b5f89425c4aad4bc237bb3520f02df3b",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-003",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/tipBinStack.svg",
+    "sha256": "f19cdfd3b7f4d37ecd5ca95ea3583bcfa0cfb294db13cf0cc7c1907431ffc4ba",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-004",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/volcano.svg",
+    "sha256": "acf776806e5f96425c36a8c7f1de221f7119ec10580518d06a050a0a8ea3102c",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-005",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/travelersYearOverYear.svg",
+    "sha256": "9e7c63fa8b5f7c68edd7b4a8041d9dbbb431381cd686cbe941a7c95c6018cd59",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-006",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/morleyBoxplot.svg",
+    "sha256": "f2df4ea6f9ecef425c70c463a84b09e1a4a316e5ce8a23892d2d82978e38b6d0",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-007",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/gistempAnomalyMoving.svg",
+    "sha256": "6e67eadb5d91beffd532c24e8564e3d6b3303b5b4b4ecdd08024ac6d6dcebd2f",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-008",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/faithfulDensity.svg",
+    "sha256": "a0a815e19c969eb4e801755e241616bf0c57d41bc24413cac445838629024a90",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-009",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/roundedBarYR.svg",
+    "sha256": "2200bc05c6f0380a92d5bacaee96217a1d16f0e77574f3ad56e52acc998bf11b",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-010",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/penguinFacetDodgeIdentity.svg",
+    "sha256": "483b9b52220ec01b78fdea4ef1dd738fbed885bb30e232aa267ff112a649a7f3",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-011",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/timeAxisRight.svg",
+    "sha256": "d59a2a7af773afbfd03a76d9928517bf52fa01dca6dfca31be33fe2ea688a292",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-012",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/differenceFilterX.svg",
+    "sha256": "7cae5014896ca2205763231d0898f793c9f097a4a291ff7377bc370ae5db82c4",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-013",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/boundingBoxes.svg",
+    "sha256": "58a4a72323f1d77845f193da8dc95867999fabf1674811a9cb7e914cb10c0a47",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-014",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/markovChain.svg",
+    "sha256": "9e80e569b2570379b9ff6f780601f335200c7d274a0ae9b78cc5b7ebea7989c5",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-015",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/metroUnemploymentHighlight.svg",
+    "sha256": "99e7b4c857c17e41e54d741425a6e0cb7c51b0deb44dee981665cf8d09421431",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-016",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/athletesHeightWeightBin.svg",
+    "sha256": "d927fbcf9cc46863cc2e5e65c918fdc38e8daf78154368385a5ea162be7cad6a",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-017",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/usPopulationStateAgeDots.svg",
+    "sha256": "f0f07a2117863489b509046afd2cfc66a90c05da14aad6cf462d7ab20e981d43",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-018",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/sfTemperatureBandArea.svg",
+    "sha256": "b96e629f4f38794be156972b687bd4e1b7dd88acc6dadc9c5c76e7f4513682e1",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-019",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/autoHeightEmpty.svg",
+    "sha256": "17b5e7a852dc63879871e03a69524b7e07b08ca65eb54caf1b09346cb056e8e5",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-020",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/hexbinOranges.svg",
+    "sha256": "a37ec94ba8abb83f42b08c683ee2a40d0458c3b67db459ceb1dc27d17e8dfce8",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-021",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/curves.svg",
+    "sha256": "89835a9feb569b4d72f3675975897db4e48d37c90b13d0633cce354c079b2e9f",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-022",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/rasterCa55None.svg",
+    "sha256": "d6af3db2c124d2d2f4dd86312bcd58f72fed64cbba5ce4ff3789847f6e54b990",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-023",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/tipLineY.svg",
+    "sha256": "c79429993ed41ae1abd0779ce632386097a50d4faa5cfd7f91f906f852489db8",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-024",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/randomBins.svg",
+    "sha256": "326a5767f184ef220f018cda9d060175c25513012d049b20df3ab0b9183151f5",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-025",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/penguinCulmenMarkFacet.svg",
+    "sha256": "b92fa85b06f5743a55f025c5d00a7204a64ba8b7766621bca31bf5d5cf428e47",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-026",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/projectionHeightEqualEarth.svg",
+    "sha256": "94b96a43b31024eb00a6f68551eacf8cf958e1cce2829a860a32251b8dd297e6",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-027",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/penguinSpeciesIslandSex.svg",
+    "sha256": "715dd1fb97502693620f42ee320e242346e8dafdccee91ebac14bb128444d50a",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-028",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/rectBand.svg",
+    "sha256": "c6ebd93d6495a077df5e018f17d8b92361a63763fb3421b52f420dadec7df515",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-029",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/rectBandY.svg",
+    "sha256": "fbc51749cee34d84ce4438b29c301c017b67c484274a8785905269c8a820aca6",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-030",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/interpolateBarycentric4k.svg",
+    "sha256": "802287f63f51508c390e4b54b530a2fa1efa32b09daa9426677683a8cd708d3e",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-031",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/untypedDateBin.svg",
+    "sha256": "0346e9f07d75317020f3dccfbffdff3308134d93234ea7c4fa70a58c761bdc43",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-032",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/imagePixelated.svg",
+    "sha256": "a375223074e2d52a38f6442538c3f8c3d4e49d300e8340b86e42222743e13d98",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-033",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/gistempAnomalyTransform.svg",
+    "sha256": "b83c1207e47ff9451b9482f19ee53638d0662e2a5b88b484b4a4ae5a655d570c",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-034",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/rasterCa55RandomWalk.svg",
+    "sha256": "c80922750e5cd604ddd79c2cdc0b5aa8b227dc600abbab682543d4706506fb2b",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-035",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/channelDomainDescendingReverse.svg",
+    "sha256": "a7ba09ebf6829a7b8fea7ce754d7e532678b04a7e8d079acf50b2087ba4858af",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-036",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/projectionHeightGeometryDomain.svg",
+    "sha256": "fd65c957bf0a1302589dd8b811e54ae42468b8ed556e7c0908286a4e21abfa68",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-037",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/projectionFitUsAlbers.svg",
+    "sha256": "5290a19cdb231aa587c77b101fe6c0d17628f9a1a3013f979ca481fbb709ffc9",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-038",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/travelersCovidDrop.svg",
+    "sha256": "10bc329ba6fe7a32ebe211c6238c8072393267be1847debd90d8fd301548c82a",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-039",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/tipRule.svg",
+    "sha256": "f3a77ed1eb7c3ff7d8561a393c7dc417ebba649d3c348e32873881856ff8bd88",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-040",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/colorLegendLinear.svg",
+    "sha256": "9e2e61b9df3606801350e7f7ac14649100446e91c33be976e6d42e0062245c49",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-041",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/functionContourFaceted.svg",
+    "sha256": "9d6f6c2ee4310e4d98a123a8c571dba5885cab3961564e14e564b06887590c90",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-042",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/autoLineMeanColor.svg",
+    "sha256": "d94e0f60736c96584d1ab3567285e422769e4dbbb50f83b70d4999e8e4d7f38a",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-043",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/roundedRectBand.svg",
+    "sha256": "062de7e83f3ad893361c7143337a23aaebb6545fb3c304595a3a3e8d381c2e7a",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-044",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/errorBarY.svg",
+    "sha256": "10a5022ecab5ae517598f928592b430ce2dace7fadbc50bba19108b92374a511",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-045",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/faithfulDensity1d.svg",
+    "sha256": "d3b693ac7614bc155a2ee3fa49094df86829288c1f38aa4a23bb56a22e443d58",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-046",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/kittenVariableRotate.svg",
+    "sha256": "769f1a5778ead844279daed593af771bab57fbf9f890e916f312c3ef983fa67d",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-047",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/fruitSalesSingleDate.svg",
+    "sha256": "caff1331dab8dab32cb48c472156adc89ccc53bff2368f0ec5e7a10349cac312",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-048",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/usCountyVoronoiMesh.svg",
+    "sha256": "2cb8268f09ddf4fdbe185e460f52d1f9dc5698ac474b35aa07ab3724f85e99ff",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-049",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/stargazersBinned.svg",
+    "sha256": "23e128d3d0c45ab9cebbed798652c82b967029e7b1ec50206ef0da7fb8b84a4e",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-050",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/multiplicationTable.svg",
+    "sha256": "a98dfa91f4ef88c681e6715a19f7300cb6fa6780460a571d41848625b7522e69",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-051",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/channelDomainAscending.svg",
+    "sha256": "64cbe2be77963887ac30e7d2ec22b137d67afd2cc105024e036f6acb9c62c9ac",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-052",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/arrowTestAccessor.svg",
+    "sha256": "8cc056894b2832622fbc1dca5bce7d6db7ef017b489938c982ba3304270d4dca",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-053",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/aaplCloseUntyped.svg",
+    "sha256": "59be5b8a83fbb2628322c100cdae131b97e41e9a761e586f8bc7d31956759f33",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-054",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/dodgeTextRadius.svg",
+    "sha256": "b0bb7a8a1aaeeee874366ee6efd864f63feffa54d72d8e7e0e87dcdc044f75e7",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-055",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/geoTip.svg",
+    "sha256": "561a2ed21449586f33d887806343acb02b81951b38aa254cd97e3ea9bd0e6d9c",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-056",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/binStrings.svg",
+    "sha256": "8efb4ce0ead1ef1dc5d0403e8a7aea32a9e3d357625d834dc5c0229ff8b08c49",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-057",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/projectionFitIdentity.svg",
+    "sha256": "6c645af7cecbe8ab12304039c6b8c2d6c4da7318a4c7b7ddebd340638cd0e26a",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-058",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/varColor.svg",
+    "sha256": "5342d950e8087e156772b499e87b19a944dc99c001a405eb43651a2869c9f8a9",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-059",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/stackedRect.svg",
+    "sha256": "d35035076dfaf4617d042f1888c85089217dd649c15eb209d627b175f815f071",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-060",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/tipFormatFacetFormatDefaultYear.svg",
+    "sha256": "8d4d675c8ae99559ef6a006fab03afb9025d7f72933063861d139606fb9f3ab3",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-061",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/shorthandAreaY.svg",
+    "sha256": "e99aacde689efa44f769769d207b0977f64192d56197a19bbfe06a70712ceefa",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-062",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/aaplCloseGridIntervalName.svg",
+    "sha256": "85955bfb2025d7cff6dd0397538300b004cfeff88abec8c6555640c18d9d82c5",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-063",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/rasterFacet.svg",
+    "sha256": "fef1fcc229988b877a846c24c015c8811450eb0c25378c9de3767b33c5442002",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-064",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/groupMarkerMid.svg",
+    "sha256": "e3a4ac55b930ef9d66fc7b0a7902e8cc5a94477859b234067986704fcd26e70e",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-065",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/mobyDickLetterFrequency.svg",
+    "sha256": "f8b44a549e4f183ba385432f6ebb00a41e8d9f73d01c705b283addbf62b5e1d9",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-066",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/colorLegendQuantize.svg",
+    "sha256": "6b3286bd7d0f9a4ee98841b0a153a03aaad30d22587b47d1e11b44ab7afa6cce",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-067",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/intervalAwareBin.svg",
+    "sha256": "037283df5ed81e846a5d63215f49d6c9ad15c67fa9e0169c3df6a54f62525752",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-068",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/frameSidesXY.svg",
+    "sha256": "5ed936d98a52d4557bfe71a4300bd5a0327a95bd7cdcda8b85ad12ef7eced976",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-069",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/heatmapConstantOpacity.svg",
+    "sha256": "9cc3b52dd88621ae254ccb76cb02fbdfb0e14f23895586bee4d17949344389aa",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-070",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/axisLabelBoth.svg",
+    "sha256": "68bc23ea64192c36c5e7109cd80107e68b2b8fe0ab29a2c19144bb4dd9dd50e9",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-071",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/markerRuleY.svg",
+    "sha256": "d0367493e239851bd6950789c0e0509970c8dffb60d4471722d448df17263af5",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-072",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/rasterMixedOpacity.svg",
+    "sha256": "b8c1b531683ced7a39e076c63ac1726a9bc9746be5ae9250418e1f95e69b4236",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-073",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/timeAxisExplicitNonstandardIntervalTicks.svg",
+    "sha256": "bb2e0e2d73a10023697755f0851ae2b7041065bdbd0de5059cb4b7fd4c2d0844",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-074",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/tipDispatch.svg",
+    "sha256": "e99d57f4655680bffdf538dbdc3f2fcd5115d8a81dd0df4aadbd774ba2c6f3f0",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-075",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/yearlyRequestsDot.svg",
+    "sha256": "53986851bfa87fcccf6af15c5fbe70b25c99d7884c4c4ba21b437d8903e6f218",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-076",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/heatmapFaceted.svg",
+    "sha256": "71c82806239cf6623a893853f455ec07a431afc872bd844b6be4271c7612ec1c",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-077",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/differenceYRandom.svg",
+    "sha256": "03e9ff9b5814e0b7aa11f81834dc90748c2512a93e0f0cbb5a2aeb66d5eec58b",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-078",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/metroInequality.svg",
+    "sha256": "6999bc61b7472a6b40bdda152d93b0d399c715853399f97dea04573da1f8ce29",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-079",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/athletesWeightCumulative.svg",
+    "sha256": "01279c5be9ad3085abba053cf1fde69a894a841a7a123b6c7e5d2672b9fa585b",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-080",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/errorBarX.svg",
+    "sha256": "dde33ec891a99668742eaf075586bdc9affc9cd00d72cffef13d91d117925dd9",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-081",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/autoDotSize.svg",
+    "sha256": "628b2fc1be99ad732731787554c01909eea93cb40a1126e5dd5ce968bd16037c",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-082",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/usPresidentGalleryAlt.svg",
+    "sha256": "b2efb638099e94f3effe747f04c2671a10299d2644fb2d97621ed71b5bb43b9f",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-083",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/colorLegendImplicitLabel.svg",
+    "sha256": "1d5d9c590ec217dc4d0390581a76f2bcd153f100dc3849291996e1c121e56b28",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-084",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/projectionFitBertin1953.svg",
+    "sha256": "b81af77ec5c55e8800cad76f4e12c618a19d9169ecb3a170bcda2cacf935ad94",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-085",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/reducerScaleOverrideName.svg",
+    "sha256": "6124f7eb992a02bb9aac41f28a811f64c74fa22cb317a84c33c84bc668cbc4ee",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-086",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/autoLineColor.svg",
+    "sha256": "f81c5d911101fa65281e492cf7381d089919a5a6b034d4c7de3c4c66b55a470e",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-087",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/timeAxisLeft.svg",
+    "sha256": "a9b589870576b418555fe48e082e70f98092591e2cf1e3575667885f608c0a55",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-088",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/penguinNA3.svg",
+    "sha256": "5a4d784f14293fe07c0b6f5a0bd4b6f79691ccc10e111ce633955baf0a41c7a5",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-089",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/opacityLegendLog.svg",
+    "sha256": "afd984b970af93ab5509a808504b3620576e75fb316aed5473ace639f65173f1",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-090",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/rasterPenguinsCSS4.svg",
+    "sha256": "938881250579253a9e68a03508e4573684ce2821228a84decb54d04cd5950148",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-091",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/colorLegendQuantile.svg",
+    "sha256": "f1e1ffd48db9a0a4955312a454c9784c929db6438f0739017dc5e5b111b48f33",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-092",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/tipFormatChannels.svg",
+    "sha256": "6b9cf92c45111ec2c28e34b4e732ed3e817f0585b8c0230b8539ca890fc4bdfc",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-093",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/empty.svg",
+    "sha256": "df6906b344f7607ecfcc118d6762fe07fedf903403bfb4af7a33579f998cf3ed",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-094",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/channelDomainComparator.svg",
+    "sha256": "f80cc3a7d7082455181ef728d24d64920da3abfe21a2eab48495f0f64210e373",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-095",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/arrowTestCustomOrder.svg",
+    "sha256": "2bdf5fd3c8962cbd7c3c8c16ad9dec602ec771efcaf7fbbfbf2d6ccdd2319965",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-096",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/rasterPenguinsRandomWalk.svg",
+    "sha256": "29eefa0616a4836bc23c027df4aec652065d36fb6d6442da31f7fbc8cd5f18db",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-097",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/athletesSexWeight.svg",
+    "sha256": "ced70b7a033bda0d2bcea4178e15fa122acf8d41827dea88f3d14c4d2a929fb0",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-098",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/tipDot.svg",
+    "sha256": "5edba93dcd46f1d55dc1bd20ab36cb1adad2788a18792b03a969174300294344",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-099",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/usPopulationStateAge.svg",
+    "sha256": "ac3fc82b5b5e76cdc39c602d0a49faf1151904f8c333e95aff4114615cebae85",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-100",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/autoLineMeanZero.svg",
+    "sha256": "2dcbe81d8caecb7fa5b38e29f3a881c9b2cc828c5216e76d613ea31473e59619",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-101",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/aaplCloseGridColor.svg",
+    "sha256": "5b89884cb29b10d6723a0878600b7ef433e673984c4a022b3bd81c12eb01e581",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-102",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/tipBar.svg",
+    "sha256": "f6e3946531af99c79ffdcb658d4d345b2425f8e35b68a94380ea5de3afb13463",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-103",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/randomWalkCustomMap1.svg",
+    "sha256": "c2ac8ed09551d12b9a4d5328557d5959115c9a7c4bb6163c5a7f4850f63dc5da",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-104",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/linearRegressionMtcars.svg",
+    "sha256": "69334a6b7211a8590ceb61d619d97988d57c44b349b328d86f8cf3ed934a4b5a",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-105",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/tipCellFacet.svg",
+    "sha256": "4247121b4174ed2891af66b7013cc4789d27f0c0332782ab40d76537dc9f35a7",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-106",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/shorthandArea.svg",
+    "sha256": "c4e10657e500401b0a2c15b34d5241ba71bb90497fdf33e3e2366c42dc133586",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-107",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/sparseTitle.svg",
+    "sha256": "46e4e0c3267019b63c3cbedccaac53dfd5c5cb13b151474387601fe26bf606f0",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-108",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/rasterVaporEqualEarthBarycentric.svg",
+    "sha256": "d9e1ac9b204fc9af52d906ddd9f138a02e0fa0a58b3cefe3480c2cd02194ca42",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-109",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/availability.svg",
+    "sha256": "ef9d472c42f1f51bc985b6e34587f1097174351e21f05ae3149a5219701bc534",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-110",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/heatmapFillOpacity.svg",
+    "sha256": "4c32d311aaec400828a02f39575fa9bab94fa6a37ea5952d1832fd61eba46ae2",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-111",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/shorthandRectY.svg",
+    "sha256": "76f12ad2363c234fdaac0d5cf1bb66c95849237e0229082db14fb6119c57377a",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-112",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/autoDotZero.svg",
+    "sha256": "52ebb7e20cda9f8fabec7b621b1b8a356e94620048d575aea73db4ac8c6c9cbf",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-113",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/boxplotFacetNegativeInterval.svg",
+    "sha256": "a914e4ee67eca0b46b6c12d7a275380b587d09739cf8d2ff5a4a7f35fe2d7d45",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-114",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/letterFrequencyDot.svg",
+    "sha256": "67801359e01a8807e4ca38abc3c13702d33b95fdf3266b35a0dcbbd1c7b9878d",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-115",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/arcMiserables.svg",
+    "sha256": "e49263166daa102d991f9997443b70a1ed3c2e533ee9e88f71ba3815c49d85bf",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-116",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/contourVapor.svg",
+    "sha256": "c8e9eab90b99e4336c1b844387845599ce81be60d145837aaa11cba888a36d14",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-117",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/firstLadies.svg",
+    "sha256": "17f67cc1a02841ba0dc15fba7191b573c9a47d39c9be7013e7758a66a6ddc954",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-118",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/binTimestamps.svg",
+    "sha256": "82de0f133df64215028d036381be2ea1e30a251c21a31e04c3ce9a97074aef1b",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-119",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/timeAxisOrdinal.svg",
+    "sha256": "cd91634a7d1fd3eca54d46b19ff4cedcfaa73a5547f0c0baa9de699f010c721d",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-120",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/crosshairDotFacet.svg",
+    "sha256": "ba07a80caad22117e3466736e9b2a8be948be7ab1bf8079036d93bee2315ab7b",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-121",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/waffleTipUnitX.svg",
+    "sha256": "e05c8f7d74d997456481d935aa6678a3dda0c66ca0551dffaecf044315b5cd87",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-122",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/driving.svg",
+    "sha256": "e37a91f509a0e815a55d65d110bba265013ac5f75e553e0beac11d49967a0fdb",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-123",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/mobyDickLetterRelativeFrequency.svg",
+    "sha256": "98cde6eb892edccc23680c9a480e2e0123362f916a8304b78a646738790807d1",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-124",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/penguinAnnotated.svg",
+    "sha256": "59a4480066419e0f005f7cb5697000e7d02975b7d34ac498de2944a583707ec4",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-125",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/denseIntervalLineX.svg",
+    "sha256": "03450e1b47ef42aecdcef13d408e39ce4915e64eb18626c84ead92575a399fa4",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-126",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/colorLegendLinearTruncatedScheme.svg",
+    "sha256": "5a1c8f70a89be0f83d80d40cbd36393915d7d2c585713ef3aeb3c31bb9152dff",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-127",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/autoNullReduceOrdinal.svg",
+    "sha256": "5e89a74e0f37ec207a638d2ea35486ae4b6b77e87be8eb2927da3945bca3d902",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-128",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/autoAreaColorName.svg",
+    "sha256": "4cbc3325194484d3810471d3e8f62af2ebb7e9affedac323b426dce2244accf7",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-129",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/projectionHeightGeometry.svg",
+    "sha256": "d6acd7e6a81a536fbf8d643b70d347348552e3978136a6195a0826b6d5de8720",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-130",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/tipFormatFacetFormatDefaultDay.svg",
+    "sha256": "68698af1337ccb8495b344e2c290515a9bfb1e8fdc0ecbd0b60ea3dde82381f4",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-131",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/athletesSample.svg",
+    "sha256": "0b9f5f8d315513f6c537f597a0ef1fea7436bd635c58e509733ec954747efd9c",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-132",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/waffleStroke.svg",
+    "sha256": "aff9ed210c70cc34f297948dc2b8e454b51f59dde33e3415669e09ecc867bde3",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-133",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/symbolSetFill.svg",
+    "sha256": "219a7affd55c63bef4a0cf67332c5aa5b1fc007d3491be9a0a3c5a4d99b29a50",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-134",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/tipNull.svg",
+    "sha256": "9c4d5df487a0a4a51cc8f685f118385abdb79736da240dd28c580af285f00f66",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-135",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/populationByLongitude.svg",
+    "sha256": "2851dcdfbf53edec0c60c3a7eb6cd22c9df04c7103e9274595340d5436076cff",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-136",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/timeAxisOrdinalTicks.svg",
+    "sha256": "9f55bf70cbfc04b0e18bc821d65ee2171ba7af50b78d998edf2ba67fd3a6f1d5",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-137",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/colorLegendOrdinalTicks.svg",
+    "sha256": "9eb429ecdca48b20eb6569d0453b53bc06e3b6ce2943744bf24e81a401cf3b5b",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-138",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/autoAreaStackColor.svg",
+    "sha256": "a6032fb02b36b5ea341c5f0d17a7440e90e3f67a8208444a9a1898a895688bca",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-139",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/colorLegendSqrt.svg",
+    "sha256": "57012c9c6ba9231792147a3524fadf23146c7013aaa2c69b476cac1036e6acb1",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-140",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/aaplCloseClip.svg",
+    "sha256": "7a42e70693faa1d1a883a8ecaed2b931e9fbb4314e25812c8fc27ba328ffed08",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-141",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/tipFormatPairedLabel.svg",
+    "sha256": "d1d988a32e68b1ac8272418590e736b6d54ee7a4be494e8c7c65a3b629e632fe",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-142",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/yearlyRequestsDate.svg",
+    "sha256": "dc46c2c5c67337cd5bf3755f28246c0df320e6cbc8cccd0136d7331bdef522b7",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-143",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/aspectRatioSqrt.svg",
+    "sha256": "61d092459433fa4424baa98d7a3ae5d904ecd3f8fb5aca5a7dbc0c127f86dc16",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-144",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/gridChoroplethDx.svg",
+    "sha256": "186ad68c70bb7135b02ee01823d9fd3a4e2e4810e0f4570d222f2cd18c4b4680",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-145",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/tipBoxX.svg",
+    "sha256": "6602ee999c1d8c39e692e9e40d0f8c7090cc950f19b991de11c712c03c9216a1",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-146",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/autoHistogramGroup.svg",
+    "sha256": "e536aaa0fa1d44409001a49dc573394c1ef501bd377ada337f9f9b4e8922c0c2",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-147",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/opacityDotsStrokeUnscaled.svg",
+    "sha256": "7908459d8a22a99764dd97609a2990c3e330875cd88385d80c5a708117ed2ce5",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-148",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/ordinalBar.svg",
+    "sha256": "e314b269060d155f634a15275f01afb5ad8b18430de5a0ab90d2f886f278e3f6",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-149",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/aspectRatioLinear.svg",
+    "sha256": "4396bf431d9ddefa59c3ba392dba5aa2a7d43af7a7ec4236be2a2729a514bd76",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-150",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/contourCa55.svg",
+    "sha256": "517b69a201ef2c2d411300c365a4b48ee8ba1b83facdd312be25f8c1c33f7a01",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-151",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/opacityLegendSqrt.svg",
+    "sha256": "c875f7d5235a2564b2ea4b628fdd5e17aaed15873924e55d8dd817dac35f7780",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-152",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/logTickFormatFunctionSv.svg",
+    "sha256": "6732685a6f049a41fd7bfd7d170b5b19a6ed13f352a50c00d378dd8ee663ff93",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-153",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/projectionHeightAlbers.svg",
+    "sha256": "9bf740403464bbbe322a262507a04e99afe05800700d8101747caae06473527a",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-154",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/populationByLatitude.svg",
+    "sha256": "0a4509f06c3d51d3dfaa0582a3935a8533d46fab1e400363226573b403aad15c",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-155",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/usCongressAgeColorExplicit.svg",
+    "sha256": "04900be5f4f993503eb0a462554510538b0669ddd1e2d934129c7a9b9c9a7ddd",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-156",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/tipFormatTitleFormatFunction.svg",
+    "sha256": "9ed5ec174ccf6a6eff3b591b7f747fa9f57dfaae8e66310c6433b763ac760237",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-157",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/groupedRects.svg",
+    "sha256": "9264dc2cd178aaf80e283d37c24f711eb2c56f80e7f49061e262f6e4dfa4746a",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-158",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/aaplCloseVaryingColor.svg",
+    "sha256": "6b75f6eca84394d08e207150fb27956d5cdf1254b7a942e2697523d55c0d5d23",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-159",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/penguinCulmen.svg",
+    "sha256": "17a22d32439a83b439e85787576f54d0e3bbda41f170d8a5ebbd724f016c6c4c",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-160",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/penguinCulmenVoronoiExclude.svg",
+    "sha256": "5f30e0263ff30dfe0b490bd2e9a6bf457736f7432c026ce7ea0e52fbc654795d",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-161",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/tipFormatTitleFormat.svg",
+    "sha256": "7d07eaa387b8296be38cb4d2d465a420ff78636eafe6f08a7b7c9445edbff151",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-162",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/fruitSales.svg",
+    "sha256": "f7e9ff831e323d4464b222706ea3de947591e3e0f7087c294c30b26213bf329f",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-163",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/intervalAwareStack.svg",
+    "sha256": "4864bcd48fda2f6b7163177477d5489869e59148abfbdbad5eb938d9cb3d09df",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-164",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/googleTrendsRidgeline.svg",
+    "sha256": "68bb9077d153170e3d095c854884354fb16ab67c230f4eb35af919936f610a4f",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-165",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/zeroPositiveY.svg",
+    "sha256": "121f2361c79233bdc019bff9c4aa9b2ed09d4236d176e3231cdb5efb02bb0155",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-166",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/infinityLog.svg",
+    "sha256": "5f40819a9cb7eea9c1c88966daa1d139984f78eee0f70608cdcb5914665b898c",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-167",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/shiftY.svg",
+    "sha256": "855882ef6a4737eefb83154301e948c3d3cc81bc3e935ee80c6ae26983e29588",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-168",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/mixedFacets.svg",
+    "sha256": "d4a58bdfc573bc69da8ae15760703e96c37f0fa39b759afb1bbef9ba8a30a1bd",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-169",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/shorthandBoxX.svg",
+    "sha256": "6804ab5a7dfe8d99a8c95ee42422331f6c591feb46c9a56537c59fe2886439d6",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-170",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/opacityDotsUnscaled.svg",
+    "sha256": "5e7aa2c409489189a76d0cc0de51ce5f560eb8611b2e8c2da9841e87004427b2",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-171",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/colorLegendOpacityOrdinalRamp.svg",
+    "sha256": "529ac70f3dfb5c023e794f8a0a1fb66efca59707b30990b2264e6b22ce3b706b",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-172",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/geoLink.svg",
+    "sha256": "cd0426faa890f77f8a97cb41435f3daf5c86bef52e4c0c47856666ab06ae0470",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-173",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/geoLine.svg",
+    "sha256": "8c35a71242ae270e9cefdcb19700132455cad513c6daa99e80b2481ec5085dea",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-174",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/autoChannels.svg",
+    "sha256": "4cd9dc9fc9d4b171d1a19243f2b880e62470f9cf3082b941fc4a9ffc91963127",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-175",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/autoRectStackColor.svg",
+    "sha256": "307ea27e9e6d432112b8819c7968d85c0be2234b61633332e7d3eab749db3ba4",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-176",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/shorthandGroupBarY.svg",
+    "sha256": "103b6343696953b3edfec7c68297ebd0552d0b8b1734269d58fd81d5e0cfdbda",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-177",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/carsMpg.svg",
+    "sha256": "10c9be64daa972493e2640cd62815929980f4d88b754af049fbf9c5110319210",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-178",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/channelDomainNull.svg",
+    "sha256": "d06ed972467ef7ecf24034c1957adee2a352e0f083a692d1d3ab3447f6f1a3b5",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-179",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/liborProjections.svg",
+    "sha256": "f9715a37158391596e020317d701d8cf51becfb385bfa5a345c082991b6361be",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-180",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/autoHistogramDate.svg",
+    "sha256": "8a5d5a6bd3b3290ea394113818d805756555a4ac36b8761f5d4bb1a6b5d88a68",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-181",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/penguinFacetDodge.svg",
+    "sha256": "5bc53c9609d9f645e352ec389a4edaa7a5d1217b318caaedd5c12a34f7e89733",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-182",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/mandelbrot.svg",
+    "sha256": "3daf5a0e9463cadd9b78b9652f27567097794d1c3ebd9727b8e916c8425c2c91",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-183",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/geoText.svg",
+    "sha256": "c71d42d743cb2229350eb79bcc1e6e64cfe8f415b2025d15cc0bdf0500752b25",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-184",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/singleValueBar.svg",
+    "sha256": "9f9afb7b7baa7f7bef844808361c0783c2932d37001201a80bc8d0c29eb7241b",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-185",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/autoRuleZero.svg",
+    "sha256": "ab6aafe7ee169b18757cf1a67a713c8babecbbb8b78bbc58033c3420687baf68",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-186",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/frameCorners.svg",
+    "sha256": "029273bef05d31e76129da3a509065a53398152371f7ba3cc40e2b4a7b506d0b",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-187",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/moviesProfitByGenre.svg",
+    "sha256": "40fce273ba3fe73d7bdc9ba902dc4f0f734ed1a920c3fedce052c4ca4d63ca46",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-188",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/usCountyVoronoi.svg",
+    "sha256": "7554953e92aa782c6af60be049705619474e8758cf2783c0fbd23646e4816d69",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-189",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/wafflePointerFractional.svg",
+    "sha256": "225ddc4143c9214409b1ddb200c50c31074a48d12fe24382d987dfba5501d839",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-190",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/rasterWalmartBarycentric.svg",
+    "sha256": "0555b5090462c3b7e4e3f6dd1787c31ebf3c2a4bf862b59ee5c4e238c8ac33e3",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-191",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/autoBarColorReducer.svg",
+    "sha256": "8f0ce4c65f6579984ffba54bb2c07b09e86ea1c52fbd9671e3e8e375ee51a10e",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-192",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/groupMarkerEnd.svg",
+    "sha256": "8b07eadac2584030aa63e9860ffad76300769424e8d3d5e7c72227a0a0c6f341",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-193",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/logTickFormatFunction.svg",
+    "sha256": "12cc4b7978cdbc6f590de658b51230188cf3918fa26f2f082a9bfbcef1feca47",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-194",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/athletesSortFacet.svg",
+    "sha256": "58aa465a7b843db9897019b3652278b1f8e7c92302205ef4075df161478e78b5",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-195",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/autoDotBin.svg",
+    "sha256": "d598d67953f3f251d365811528bb886d90a957abcea3e5b197590eb6d962c7d5",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-196",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/emptyLegend.svg",
+    "sha256": "c98c199a77e15bed5374a9538eab76c76a9736daa11d54c9570150abdf304d99",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-197",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/internFacetNaN.svg",
+    "sha256": "2c0f11559fd59aca85860f6cbaf315365feb9dc99afa985b1174055f1363141f",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-198",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/channelDomainMinus.svg",
+    "sha256": "6572eb660dcbf20a474051f0c0fadb9f61746873746ecbb3eaea2426a87a9045",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-199",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/penguinHexbinColorExplicit.svg",
+    "sha256": "4572cda0ebf8eeb737928fb109fa654a64836914b886259cfe7abda34abe0cf6",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-200",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/lightDark.svg",
+    "sha256": "0f53f5d9a58e17b549f0f3aba3a375046f49990c8cf4c1eb730dfa68d8e6b96f",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-201",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/crosshairDot.svg",
+    "sha256": "b324f684b9b874848979dc6441d0805758e6a03ed4b747c38e1d643fdeebf67f",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-202",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/aaplInterval.svg",
+    "sha256": "ab54eb6a00c499eb5660c33a4e618e3226bae19137958932fb9da9ef1b839287",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-203",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/usStatePopulationChange.svg",
+    "sha256": "7460635e16aea8ecbe059b0973a6a848e904a15f276cca878fbb5ff552bc573c",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-204",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/autoDotColor.svg",
+    "sha256": "4c831b93a647dc669d8daf2125a3e46d40a2c29110c3e34b267a83317e3c38de",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-205",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/waffleTipFacetX.svg",
+    "sha256": "040ec0e5bacc4f7d04640630521857415dc4ac44941c66532b5a9689ca63be24",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-206",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/waffleRound.svg",
+    "sha256": "769d33184fb374fb7a6362cc6d9d085ceb17e2b0c1d97466991879518e102da6",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-207",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/projectionClipBerghaus.svg",
+    "sha256": "1b91b6882782b12b3532be0401eafc6ebdfeaf995aac2cad623e36aae17e2599",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-208",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/groupMarker.svg",
+    "sha256": "aea1c88eaa1888dc6652e68261b19362e6333d61600bf07ecdc35a25c2dc0b62",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-209",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/crosshairDodge.svg",
+    "sha256": "4acf9333edc47269a4648681e5521556d8e740f30bc6fb74b96df525e697433f",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-210",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/axisLabelX.svg",
+    "sha256": "dcdaefcfceeb9389ce8b53a118670fe1e597829dee4eb047c1894df560634927",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-211",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/opacityLegendColor.svg",
+    "sha256": "46323f1b1e80bd9d83eb06c49aaaa488450423a3c6e664203ed3398a048a943e",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-212",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/randomBinsXY.svg",
+    "sha256": "a3e33bd884a7fa2ac11cb646025b7d39805d5bd49954acc385b8bda80af43c3d",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-213",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/rasterVaporEqualEarth.svg",
+    "sha256": "fc500b87ec624953f40496409b796dd0d556df4405b55b81f3517235c3fd48a5",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-214",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/arrowTestBin.svg",
+    "sha256": "1cc0198f06b003f9b49277815411a37e71beced6d64ba57e3f61b595b6ce022c",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-215",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/sfTemperatureWindow.svg",
+    "sha256": "971153e34e34613fd8de475f6c3212b55468b0611622362b1269862b0aeeabdb",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-216",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/shiftX.svg",
+    "sha256": "6a064e4ffb574750e77edbf0c88d4bac3c120c94ba31f187eb2694d7769f5146",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-217",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/stargazersHourly.svg",
+    "sha256": "2ed9d4b2551a2db8d6c2f32150ba9efa4f4b6523788a2b9f8f376475f9f486f6",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-218",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/autoAreaColorValue.svg",
+    "sha256": "5669a71e026ab3a6a01ea31ae9c8725c4dab50cb17f9e8a785d4006dde612c26",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-219",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/waffleYGrouped.svg",
+    "sha256": "0b08784ec704c7ae1784bc9de838806178f46494ca7d7a10a66eae4fa4ca5f0d",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-220",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/rectBandX1.svg",
+    "sha256": "d4bbc939b9af6a228a6840d4d9839f643168dfd7c49d2332bbcfe8e14310b905",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-221",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/mobyDickFaceted.svg",
+    "sha256": "a7249fa667388bdebcfaab808545cb3b93da6d1fa5eaee2fa3473fbc4996a677",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-222",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/industryUnemployment.svg",
+    "sha256": "f627036ae5883b7906ad461ac2a6fc7561f5c4aad99c922dc4f10215d751e756",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-223",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/colorLegendQuantizeDescendingReversed.svg",
+    "sha256": "ebfbb8b88588a9d79fd833c78c084c5989721d22193b3ab74cee9dce592d4c83",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-224",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/aaplBollingerCandlestick.svg",
+    "sha256": "0fb8f2ffc8c42bc47e1af92cef4a3e46ae5ab7028fd5b8f35fd298e9d728bc5f",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-225",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/metroInequalityChange.svg",
+    "sha256": "284beeb25b64f19590ce4586fc2d88dfcb6af4500884861ee1161439ebdb3ed0",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-226",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/projectionNull.svg",
+    "sha256": "71a0d51ef23c7f58ddacc779a5c62495af8b0082b8abd1bd3bac89cf35eca25a",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-227",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/aaplVolume.svg",
+    "sha256": "5f2bedcd66c3a62aafe23fbad19b0e90c5c84f18a27cd945192361ae5a5dc456",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-228",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/markerRuleX.svg",
+    "sha256": "10d9f4d7d7d39ac455708932a570a6113b23e109cf59d4fa081882ad01a66050",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-229",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/crimeanWarLine.svg",
+    "sha256": "eaa77b3a801e7b82a2b22c731b6313316a4add4664260004f81e37c97e5a7e73",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-230",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/roundedRectCorners.svg",
+    "sha256": "daa141b301139a478b7dcf1fbdea01127cc9b77a3519530d0df9a1219ef1dd38",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-231",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/tipCrosshairFacet.svg",
+    "sha256": "ca5e368b94ed4457532d4d8e782bb3dcf996569a57f5f2d75ac9b5ccf686dcc1",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-232",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/tipPoolFacet.svg",
+    "sha256": "3379a74ad28ac377324d06454ff4aea236ff155dff09d6be0811aec9b7f11c26",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-233",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/ibmTrading.svg",
+    "sha256": "2f33cda68dd188cd0eb117783bbb7204ff0b1d2f4fe822ede934bd0ddc9eb1a4",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-234",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/usPresidentialElectionMap2020.svg",
+    "sha256": "fc61bff4c94386fab0d37cb3cf180fccd6df7cbd1781434813c1a57c6d855661",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-235",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/bigint1.svg",
+    "sha256": "8f2607ae5062474fef052843d76c599fedeac5e5c48cb45776b8a0e64f99171f",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-236",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/kittenConstant.svg",
+    "sha256": "40873d8da43f2b82a624bd3013316bafdcceaa893d2272e80135018ebd3c2d06",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-237",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/roundedRectAsymmetricX.svg",
+    "sha256": "54e8e4f45b22d05d9b54d999ffd74fbc6f541cce617642cf82626a4c35b1422a",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-238",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/darkerDodge.svg",
+    "sha256": "b23a5dc70fbfa04125b7d3ce2c22d1090fa25b7f7a9f3ba3d1765786034852db",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-239",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/zeroPositiveDegenerateY.svg",
+    "sha256": "ef34c4e301b57e27ba8756a506742422396e34e2b8cea88f26925ee827038268",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-240",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/opacityLegendCSS4.svg",
+    "sha256": "c43120c5559f0e8ef7402abf6017fc6613c5470eb4dd860eaa1fa9e20ac80918",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-241",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/channelDomainNullReverse.svg",
+    "sha256": "b37a761452b37730e5ffa07074fe3d9001185ee9127253484f8e5945170326dd",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-242",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/aspectRatioBand.svg",
+    "sha256": "310a058b1e9ed281a5bc06e294e0ae8d6242406b38cb07b3e0b5c01be76defa9",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-243",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/crimeanWarOverlapped.svg",
+    "sha256": "437297d043eab8af475d357b891c77376bc84910dd58691d28ab8ef3e23f4baf",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-244",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/projectionClipAngleFrame.svg",
+    "sha256": "2926f21397f2a04b92b3aa4d1cd4a10b9fe0d2f42b2ad8a397a7939f0ac989d2",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-245",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/usPresidentFavorabilityDots.svg",
+    "sha256": "cc5c77ef4c7608e464287f3e98c325af9a7842f1e89a64bd9eedfd5d036eab34",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-246",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/hexbinText.svg",
+    "sha256": "a2bca6d1aae771497d521acd18f327e797acbf1448f79543f11bc43521d308a0",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-247",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/rasterWalmartRandomWalk.svg",
+    "sha256": "69b78a718172bb75112a681535c32967b6115efde02f50c1a2a8a0455fe6d844",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-248",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/rasterPenguinsBarycentricBlur.svg",
+    "sha256": "3cb7fae98ce9e1a30e610f852ba95ddeea5e4fe97b79e8322284963e2250cc53",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-249",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/npmVersions.svg",
+    "sha256": "1d1f6dcffbfbb0bd09f9a07c8a381833773deefc551bd4dd832a71fc19a2ffd0",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-250",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/rasterCa55Nearest.svg",
+    "sha256": "ee345ee9b7725f079b1cde21f25d7107dc1107bd3a8d7e2c4ff497fedaf0ebbb",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-251",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/walmartsDensity.svg",
+    "sha256": "6f46f441d921b2ed68cdfb65aef0807e3571aa05ce0cfda4712b557d2a82409b",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-252",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/penguinNA2.svg",
+    "sha256": "f71eb876e5775bbe4c91bfd9b058fd21c1511285df7b7d94d20b07b303b51d17",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-253",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/colorLegendOrdinalRamp.svg",
+    "sha256": "85df8deb3a47e97fe8f3dcfccfa3f9807e6aa0c1fd242ffec50a25026590f6fe",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-254",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/intradayHistogram.svg",
+    "sha256": "1486b5ed0c454cd3385b06666724c6134f8430295f4b84e3e37a5ee4ca8bfeb7",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-255",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/learningPoverty.svg",
+    "sha256": "25895891854e4039ddbbf845f2ccd071b6ae9159b273d8842dda31918d3d25cc",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-256",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/waffleShapes.svg",
+    "sha256": "276347212c51bd9dc7c495676b468ae4af2e2d332cf30fac663a0ae6003fe6f9",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-257",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/letterFrequencyWheel.svg",
+    "sha256": "cc2e2804acfc09500da8a45f30fffc96d1770df259a689d4d344f1dc2dca0756",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-258",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/markerTickX.svg",
+    "sha256": "884aac466977169154b957a2005cdd2dcd4c56e8fe5a234a875109b109731d60",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-259",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/autoLineMeanThresholds.svg",
+    "sha256": "6348e90db018631d6da1a4617a5df111757f7048137e85ef713ee5ea8f91c4cb",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-260",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/beagle.svg",
+    "sha256": "3527765280f17da52d1292834f5029204104aa375b14b7e6ec17e5fdd1765e3b",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-261",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/autoDotUnsortedDate.svg",
+    "sha256": "481f3c9f255565b63463b3ff4ec46a8c7725535469f8399cc2d7c0724fe98af2",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-262",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/usCongressAgeSymbolExplicit.svg",
+    "sha256": "fb4c5b38452c276c9df8f5db2f111b632275068b496d0ef8e38e8221a7057814",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-263",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/penguinCulmenDelaunay.svg",
+    "sha256": "42f2c7b4d50b5af1a71f9938baf94e792aaeb51f42537096aab3906e717c1a0a",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-264",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/shorthandCellX.svg",
+    "sha256": "77bb938ee0cafb3b84f6e5223fd0877ba4b66d9ff218c895e01a0d0ea19a214e",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-265",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/tipDotFacets.svg",
+    "sha256": "d7523581141841357d006e1f9955cbfe9edc696483609beb654589af32fe2b72",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-266",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/autoLineHistogram.svg",
+    "sha256": "68c8ef08d92a3e4bb55d8e06569986bdfe5519a82223f058fcba61546b1a31a2",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-267",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/differenceFilterY2.svg",
+    "sha256": "88b0b31538e65899034311290200b89917854c73c655f7f6567dae613dab8f48",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-268",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/flareIndent.svg",
+    "sha256": "0f0486a4c0ede37c63254b5a4825be9043a151c01baa26599a7f36d93fac2bed",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-269",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/seattleTemperatureCell.svg",
+    "sha256": "525c4986b1fe2bb3b6a1e38d82b4096306164e2de61dd8ebe1370a6e6607db6d",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-270",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/metroUnemploymentNormalize.svg",
+    "sha256": "a6617cb2e6bf7ef9bba0c39c48a1b7df9a756316bbf8e192e4e786f04726c553",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-271",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/penguinFacetAnnotatedX.svg",
+    "sha256": "64c9bae2dc504fed4198bc6270f071ebc528130bb9d7d9022badac9f8a519e75",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-272",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/waffleTipFacetXY.svg",
+    "sha256": "54da4f3241e7d3fa3f241f64a1ffe43961139e6fdb45c61ae16697f2f3d85eab",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-273",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/roundedBarYRx.svg",
+    "sha256": "e8825809c3865579d37690561db8f99058e1228d0b5f844374f665c3eefce009",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-274",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/rasterWalmartWalkOpacity.svg",
+    "sha256": "2d92da42f1e0b4e04288d7a9640bec3bec94f390b172ead17934173a559b9857",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-275",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/differenceYZero.svg",
+    "sha256": "f7533880544d0088962a47ee5e53c088dcb877cd6ee7a11bb888783da3928fb9",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-276",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/waffleHref.svg",
+    "sha256": "718d3c015f3ed85cc7ac4385e3ec862664779c01153bdd476ede752926d1efef",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-277",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/internFacetDate.svg",
+    "sha256": "fce931ca9893e9ef46076b27b8be563063a79ce5e7bbc0ac4d7b8f3ce04ab8dd",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-278",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/shorthandLineYWindow.svg",
+    "sha256": "51417ae7504ab5cbfd6f5db03aa72947f4d72f0af8a8e77f76c6aaa65d4101b8",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-279",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/autoBarTimeSeries.svg",
+    "sha256": "58c69b238327846f1a471d4c871e42b614e63be1a505718d5f3b6cd3d907ff4e",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-280",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/penguinSpeciesGradient.svg",
+    "sha256": "3662c5ff080e543cb392774ea00ce70be4d0a64aabaa69dd6906517db36d6b00",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-281",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/penguinSpeciesImageFilter.svg",
+    "sha256": "527432a18f4d7b06f362cbb9055694c6002694b4687a4bad31eb01adcda552a5",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-282",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/differenceYOrdinal.svg",
+    "sha256": "24eb90e09eb0319f1c987ef589713211ecf733d67b0bd9f7584d7c7121d7c0c6",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-283",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/opacityLegendRange.svg",
+    "sha256": "8b3e8a105a2771f03ae55e2346372c29a9b9519ac120698532a4ce0ff452a173",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-284",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/usPopulationStateAgeGrouped.svg",
+    "sha256": "0072a902f8e8eead0a0df0acd2ba5fb90b0228b74941bc7eaf0f7fcedbc77f58",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-285",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/autoAutoHistogram.svg",
+    "sha256": "4da548ec495e99649232c397832338c72a9ef9f51a864db4ed4b5a76eaf911b4",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-286",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/footballCoverage.svg",
+    "sha256": "00a8f416976d404efe4273710b748ba60052db7c85a583e03b11fbafa407d658",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-287",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/tipGroupPrimitives.svg",
+    "sha256": "d083da9e4c986ca991d0235d35d101322cd041d88a5962bd3f76be2c0bce331e",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-288",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/penguinDensity.svg",
+    "sha256": "9a45736fe2a677b001e170bd3b18040cb9b445db206bab1f521c3ee41142c74d",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-289",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/axisFilter.svg",
+    "sha256": "09d9b94d6e02f278630c013322ce29d87cfaf4cf0ebbe0973c8ac60b7c72c1e3",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-290",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/hexbinIdentityReduce.svg",
+    "sha256": "d37b20b2c38e7afffbb0653ccecd80156efcc020dcb244ee3b58c82e4ed475e8",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-291",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/metroUnemploymentRidgeline.svg",
+    "sha256": "8f08829b2d6985be5b60de5a1dec29acf85530a96da00b10e651b941ff32d016",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-292",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/warnTimeAxisOrdinalIncompatible.svg",
+    "sha256": "b20677fd8cb634f56b35ca28cd7ca6123ee4000472d651a3b7465baa06122054",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-293",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/rasterPenguinsBlur.svg",
+    "sha256": "8afcc05061df25c81f2283337150f5182347eaa0da9f299ab7d70b19ebc62d38",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-294",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/athletesSportWeight.svg",
+    "sha256": "56563e81850a340d4280cbd16d2dd34afe2d42c054f8847a4268903366ec76a3",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-295",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/projectionFitAntarctica.svg",
+    "sha256": "8379248f38f48357510b5384c07752211b381f68aadb6b2c22f554743040047a",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-296",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/usStateGeoCentroidVoronoi.svg",
+    "sha256": "665e3daf381c14954621ecaac7873d0713577de225b6f7c2466ec09119f6983f",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-297",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/waffleStrokeMixed.svg",
+    "sha256": "4161063beb4e804db308b32c6cde08bdb8ea259a9821a5be3ae937987e2a153c",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-298",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/colorLegendLinearDomainEmpty.svg",
+    "sha256": "a918feccd9d3ebe2b01a75dc94c25264d61ad4ab5948fc54d64310b284561d26",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-299",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/tipRuleAnchored.svg",
+    "sha256": "5c0e3758ff296f85453f43db196787b2456c6b61b5eeecf40c544f0814efa4a7",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  },
+  {
+    "id": "extra-plot-300",
+    "url": "https://raw.githubusercontent.com/observablehq/plot/fddb8ce10b4a7dc459038321178d02ffa53dc2e8/test/output/penguinDodgeNegativeRadius.svg",
+    "sha256": "7670c448f73193c91ce982c2264434b8faafc4f6b3f284c849c75dd721289ce2",
+    "source": "observablehq/plot",
+    "license": "ISC",
+    "category": "plot"
+  }
+]

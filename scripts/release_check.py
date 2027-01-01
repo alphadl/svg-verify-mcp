@@ -30,7 +30,7 @@ def check(dist=False):
     base = f"svg_verify_mcp-{version}"
     with ZipFile(folder / f"{base}-py3-none-any.whl") as wheel:
         assert b"mcp-name: io.github.alphadl/svg-verify-mcp" in wheel.read(f"{base}.dist-info/METADATA")
-        for file in ["bolts.svg", "repair.py", "reference.py", "moves.py", "recheck.py", "layout.py", "geometry.py", "charts.py", "solver.py", "curves.py", "multiline.py", "matching.py", "appearance.py", "paints.py", "repair_report.py", "guard.py",
+        for file in ["bolts.svg", "repair.py", "reference.py", "moves.py", "recheck.py", "layout.py", "geometry.py", "charts.py", "solver.py", "audit.py", "links.py", "visibility.py", "optimization.py", "extra_render.py", "curves.py", "multiline.py", "matching.py", "appearance.py", "paints.py", "repair_report.py", "guard.py",
                      "picker.html", "workflow.py", "proof.py", "picker.py", "intent.py", "installer.py", "generators.py", "comfyui/__init__.py",
                      "comfyui/install.py", "comfyui/probe-demo.json", "comfyui/baidu-api.json"]:
             assert wheel.read("svg_verify/" + file)

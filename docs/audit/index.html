@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#114fcf">
+  <meta name="description" content="Inspect 1,000 SVGs before and after SVGO. Explore exact pixel differences in four renderers and changes to text, IDs, references and accessibility.">
+  <title>SVG Verify MCP · SVGO benchmark</title>
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../repair/explorer.css">
+  <link rel="stylesheet" href="./audit.css">
+  <script defer src="./audit.js"></script>
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" data-local="../" href="../"><img width="34" height="34" src="../mark.svg" alt="">SVG Verify <span>MCP</span></a>
+  <nav>
+    <a href="#files" data-zh="逐份查看">Results</a>
+    <a data-local="../repair/" href="../repair/" data-zh="原图修复">Reference repair</a>
+    <a href="https://github.com/alphadl/svg-verify-mcp">GitHub ↗</a>
+  </nav>
+  <button id="language" type="button" lang="zh-CN">中文</button>
+</header>
+<main>
+  <section class="wrap hero">
+    <div>
+      <div class="eyebrow" data-zh="v0.6 · SVG 优化实测">v0.6 · Optimization benchmark</div>
+      <h1 data-zh="SVGO 改了什么？">What changed after SVGO?</h1>
+      <p data-zh="用 SVGO 默认配置优化 1,000 份真实 SVG。在同一引擎中对比优化前后的像素，检查文字、ID 和引用是否保留。">We ran SVGO with its default settings on 1,000 SVGs. Compare the pixels before and after in each renderer, then check what happened to text, IDs and references.</p>
+      <a class="link" href="https://github.com/alphadl/svg-verify-mcp/tree/v0.6.0/benchmarks" data-zh="复现方法与数据 ↗">Reproduce the benchmark ↗</a>
+    </div>
+    <div class="card overview">
+      <div class="summary-heading">
+        <strong data-zh="全量样本 · 逐像素对比">All files · Exact RGBA</strong>
+        <span data-zh="有变化 / 已测量">Changed / measured</span>
+      </div>
+      <div id="bars"></div>
+      <div class="legend">
+        <span data-zh="像素一致">Identical</span>
+        <span data-zh="像素有变化">Changed</span>
+        <span data-zh="未测量">Unavailable</span>
+      </div>
+    </div>
+  </section>
+  <div class="band">
+    <details class="wrap">
+      <summary data-zh="如何解读结果和 v0.5 基线？">How to read the results and the v0.5 baseline</summary>
+      <p data-zh="优化前后的文件须通过静态 SVG 检查。v0.6 还会检查画布、文字、ID、类名、引用和无障碍属性。只有结构检查通过、四个引擎都测得零像素差异才算通过。任何差异或渲染缺失都需复核，不能直接认定是 SVGO 的缺陷。">The input and output must pass the static SVG checks. v0.6 also checks the page, text, IDs, classes, references and accessibility attributes. A file passes when the structural checks pass and all four renderers report zero changed pixels. Differences and missing renders warrant review. A difference alone doesn’t establish a bug in SVGO.</p>
+      <p data-zh="每个数字表示同一引擎按原图尺寸渲染两份文件时，至少一个 RGBA 通道发生变化的像素数。白底模式只统计合成到白底后任一 RGB 通道绝对差大于 16 的像素，用于查看差异幅度，不影响验收。横线表示没有测量值。">Each count covers pixels where any RGBA channel changed at the original page size. The white background view counts pixels where any RGB channel differs by more than 16 after compositing onto white. This helps gauge the size of a change. It doesn’t affect the verdict. A dash means no measurement.</p>
+      <p data-zh="基线使用 v0.5.0 的渲染和像素对比函数，对相同文件运行 Inkscape 和 librsvg。v0.5 没有优化验收工具。原图引用检查独立运行，修复副本不参与优化对比。">For the baseline, we used v0.5.0’s render and pixel comparison functions on the same pairs in Inkscape and librsvg. The optimization audit arrived in v0.6. The separate reference check runs on the source file. Repaired copies never enter this comparison.</p>
+    </details>
+  </div>
+  <section id="files" class="wrap">
+    <h2 data-zh="逐份查看">File results</h2>
+    <p id="loading" role="status" data-zh="正在读取实测记录…">Loading measurements…</p>
+    <noscript>Enable JavaScript to explore the results. 请启用 JavaScript 查看实测记录。</noscript>
+    <div id="explorer" hidden>
+      <div id="outcomes" role="group"></div>
+      <div class="filters">
+        <label><span data-zh="搜索文件">Find a file</span><input id="query" type="search" autocomplete="off"></label>
+        <label><span data-zh="来源">Collection</span><select id="family"></select></label>
+        <label><span data-zh="筛选条件">Evidence</span><select id="signal"></select></label>
+        <label><span data-zh="原图引用检查">Source references</span><select id="links"></select></label>
+      </div>
+      <div class="controls">
+        <label><span data-zh="显示像素数">Pixel counts</span><select id="metric"></select></label>
+        <label><span data-zh="排序">Sort by</span><select id="sort"></select></label>
+        <button id="direction" type="button"></button>
+        <button id="reset" type="button" data-zh="清除筛选">Clear filters</button>
+      </div>
+      <div class="table-title">
+        <b id="range" tabindex="-1" role="status"></b>
+        <span id="hint" data-zh="展开文件查看证据。横线表示未测量。">Expand a file for details. A dash means unavailable.</span>
+      </div>
+      <table aria-describedby="hint">
+        <thead><tr id="headings"></tr></thead>
+        <tbody id="results"></tbody>
+      </table>
+      <p class="notice" id="empty" hidden data-zh="没有符合条件的文件。请尝试清除筛选。">No files match. Try clearing the filters.</p>
+      <div id="pager">
+        <button type="button" id="prev" data-zh="← 上一页">← Previous</button>
+        <span id="page"></span>
+        <button type="button" id="next" data-zh="下一页 →">Next →</button>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <a data-local="../" href="../">← SVG Verify MCP</a>
+  <a href="https://github.com/alphadl/svg-verify-mcp">GitHub ↗</a>
+</footer>
+</body>
+</html>

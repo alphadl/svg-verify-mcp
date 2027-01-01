@@ -19,7 +19,7 @@ CLIENTS = {
     "vscode": ".vscode/mcp.json",
 }
 BOLTS = Path(__file__).with_name("bolts.svg")
-TOOLS = {"svg_compare", "svg_diagnose", "svg_repair", "svg_deliver", "svg_edit", "svg_check", "svg_targets", "svg_test_editability",
+TOOLS = {"svg_visibility", "svg_repair_links", "svg_verify_optimization", "svg_compare", "svg_diagnose", "svg_repair", "svg_deliver", "svg_edit", "svg_check", "svg_targets", "svg_test_editability",
          "svg_verify_edit", "svg_verify_export"}
 
 

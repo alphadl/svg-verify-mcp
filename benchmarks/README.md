@@ -1,4 +1,24 @@
-# SVG Verify MCP v0.5 · Repair against the source image
+# SVG Verify MCP benchmarks
+
+## SVG 1000
+
+We ran the default SVGO preset on [1,000 real SVGs](https://liamding.cc/svg-verify-mcp/audit/). The v0.5.0 wheel and v0.6.0 agreed on all 1,000 static input checks and on exact pixel counts in both shared renderers for all 960 comparable pairs. The other 40 originals included 36 charts outside the static profile, three duplicate-ID documents and one unresolved reference. All remain in the results.
+
+| Check on the same 960 pairs | Pairs passing |
+|---|---:|
+| v0.5 and v0.6 · exact Inkscape and librsvg pixels | 549 |
+| v0.6 · also exact in resvg and Chromium | 284 |
+| v0.6 · also retain the checked editing and accessibility hooks | 50 |
+
+The extra renderers flagged **265** differences that the first two missed. None of those extra differences crossed the 1% screen described in the method. In **[234 more cases](https://liamding.cc/svg-verify-mcp/audit/?signal=invisible#files)**, all four renders matched, yet the document structure changed. A removed ID might break your editor or be an intentional optimization. Check the affected hooks before accepting the result. The 910 reviews include tiny raster differences and intentional edits. Do not use the review count to estimate SVGO defects.
+
+We used v0.5's render and diff functions as a baseline. The dedicated optimization command is new in v0.6. [Method, licenses and replay](SCALE.md) · [Summary JSON](scale.json) · [Raw records](../docs/audit/)
+
+**Reference repair held steady.** The direct rerun on the same 60 Unlimited-SVG pairs matched the v0.5 result file byte for byte. Both runs improved 43 files, left 13 unchanged and blocked 4. The 473 accepted edits changed zero pixels outside their approved boxes in either renderer. In a [separate two-step run](linked-repair.json), resolving the duplicate ID in `usvg-people-03` made 24 further paint edits possible. Full-page RGB error fell about 2.89% in both renderers. Edge error rose slightly.
+
+**Can a perfect PNG hide a missing label?** Yes. In [seven synthetic controls](visibility-controls.json), both versions matched the supplied PNGs exactly. v0.5 accepted all four hidden or low-contrast cases. v0.6 held all four for review. Both versions accepted all three visible cases. These controls are separate from the real files.
+
+## v0.5 · Repair against the source image
 
 We ran **v0.4.0 and v0.5.0 on the same 60 Unlimited-SVG pairs**. In both renderers, 33 pages scored better than v0.4, 20 tied and 3 scored worse. Against the original SVGs, 43 improved (up from 38), 13 stayed unchanged and 4 invalid inputs had no score.
 
