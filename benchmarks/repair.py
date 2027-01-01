@@ -69,6 +69,11 @@ def run_one(job):
             assert sha(candidate.read_bytes())==row["candidate_sha256"]
             assert parse(candidate.read_bytes()).texts()==parse(original.read_bytes()).texts()
             assert row["status"]=="ready" and row["reversible"] and row["export_verified"]
+            probe = row["followup"]
+            assert probe["restored"] and not probe["outside"] and not probe["text_touched"]
+            assert set(probe["changed_per_box"]) == {"inkscape", "librsvg"}
+            for counts in probe["changed_per_box"].values():
+                assert len(counts) == len(row["edits"]) and all(n > 0 for n in counts)
             for d in row["engines"].values():
                 assert d["before"]["abs_error"]>d["after"]["abs_error"]
                 assert d["outside"]==d["export_drift"]==d["reedit_drift"]==0
@@ -76,7 +81,7 @@ def run_one(job):
         # Keep exact patch details and all per-engine aggregate measurements.
         entry={k:row[k] for k in ("source_sha256","reference_sha256","candidate_sha256","status",
                 "outcome","reasons","size","alignment","engines","export_verified","reversible",
-                "object_count","proposed","attempts","reedit_sha256","export_sha256") if k in row}
+                "followup","object_count","proposed","attempts","reedit_sha256","export_sha256") if k in row}
         entry.update(id=name,category=svg["category"],edits=len(row["edits"]),
                      hotspots=len(row["regions"]),
                      patches=[{k:q[k] for k in ("index","attr","old","value","box")}

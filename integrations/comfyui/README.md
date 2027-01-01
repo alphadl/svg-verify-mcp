@@ -1,21 +1,21 @@
 # SVG Verify for ComfyUI
 
-The v0.3.0 pack includes five nodes. Try a local edit, compare two drawings or check an SVG produced by a model before saving it. This independent node pack handles static SVG strings. It uses Inkscape on CPU. No model or API key is required for the included local example.
+The v0.3.1 pack includes five nodes. Try a local edit, compare two drawings or check an SVG produced by a model before saving it. This independent node pack handles static SVG strings. It uses Inkscape on CPU. No model or API key is required for the included local example.
 
 ## Install
 
 Install Inkscape and check that `inkscape --version` works in the terminal that launches ComfyUI. Run these commands **with ComfyUI's Python** outside a checkout of the source repository. On a portable Windows install, replace `python` with the path to `python_embeded\python.exe`.
 
 ```sh
-python -m pip install svg-verify-mcp==0.3.0
+python -m pip install svg-verify-mcp==0.3.1
 python -m svg_verify.comfyui.install --custom-nodes /path/to/ComfyUI/custom_nodes
 ```
 
-If your package mirror is still updating, install the [release wheel](https://github.com/alphadl/svg-verify-mcp/releases/download/v0.3.0/svg_verify_mcp-0.3.0-py3-none-any.whl).
+If your package mirror is still updating, install the [release wheel](https://github.com/alphadl/svg-verify-mcp/releases/download/v0.3.1/svg_verify_mcp-0.3.1-py3-none-any.whl).
 
 Restart ComfyUI. Drag `ComfyUI/custom_nodes/ComfyUI-SVG-Verify/probe-demo.json` onto the canvas and run it. The bundled diagram loads from `demo:bolts`. The probe isolates the top bolt and the comparison checks that the rest of the page stayed unchanged. The built-in Preview as Text node shows the comparison report. Connect it to another node's `report_json` to inspect that step. Enable `cross` to require librsvg as well.
 
-From a checkout, install the core with `python -m pip install .`, then run `python integrations/comfyui/install.py --custom-nodes /path/to/ComfyUI/custom_nodes`. For a manual install, first install the release wheel above, then copy this directory to `ComfyUI/custom_nodes/ComfyUI-SVG-Verify`. The pinned requirements file alone requires version 0.3.0 on your package index. Only install one copy. The installer refuses to overwrite an existing directory.
+From a checkout, install the core with `python -m pip install .`, then run `python integrations/comfyui/install.py --custom-nodes /path/to/ComfyUI/custom_nodes`. For a manual install, first install the release wheel above, then copy this directory to `ComfyUI/custom_nodes/ComfyUI-SVG-Verify`. The pinned requirements file alone requires version 0.3.1 on your package index. Only install one copy. The installer refuses to overwrite an existing directory.
 
 ## Nodes
 

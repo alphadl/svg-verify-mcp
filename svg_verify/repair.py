@@ -21,6 +21,7 @@ def _read_reference(path):
 
 def _solve(data, doc, ref, initial, targets, result, area, protected, limit, frames):
     from . import guard, moves, paints
+    from .recheck import verify_followup
     from .reference import rgb, heatmap
 
     # Proposals use only the source and reference. No change can widen the
@@ -57,6 +58,7 @@ def _solve(data, doc, ref, initial, targets, result, area, protected, limit, fra
             if threshold is not None and any(v["after"]["mae"]>threshold for v in evidence.values()):
                 result["proposed_mae"]={k:v["after"]["mae"] for k,v in evidence.items()}
                 raise SVGError("The candidate exceeds the requested maximum RGB MAE. Hold delivery.")
+            proof["followup"] = verify_followup(candidate, changes, staged, text_mask)
             result.update(proof, engines=evidence, edits=changes, outcome="improved",
                           candidate_sha256=sha(candidate), deliverable=True)
             if frames is not None:

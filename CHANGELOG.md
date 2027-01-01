@@ -1,5 +1,11 @@
 # SVG Verify MCP
 
+## v0.3.1 · 2027-01-02
+
+- Withhold repairs if bounds are unavailable for text that may be visible inside hidden groups or repeated through linked paint and clipping resources.
+- After export and undo verification, try another value for every repaired attribute on a disposable copy. Require visible changes in every repair box in both renderers, with no changes outside the boxes or on protected text.
+- Show per-box follow-up counts in JSON and on the [benchmark page](https://liamding.cc/svg-verify-mcp/repair/#evidence). Flag higher edge error and increases in pixels exceeding 16 levels of error in local reports and the gallery.
+
 ## v0.3.0 · 2027-01-02
 
 - Compare a static SVG with a PNG, JPEG or WebP. Measure RGB error, inspect a heatmap and locate nearby editable objects.

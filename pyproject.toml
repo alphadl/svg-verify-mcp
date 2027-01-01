@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "svg-verify-mcp"
-version = "0.3.0"
+version = "0.3.1"
 description = "Compare SVGs with source images, locate differences and verify reversible local repairs."
 readme = "PYPI.md"
 license = "MIT"

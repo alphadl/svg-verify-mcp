@@ -26,8 +26,10 @@ def build():
             values = {k: engine[k] for k in ("outside", "changed") if k in engine}
             for stage in ("before", "after"):
                 if stage in engine:
-                    values[stage] = {k: engine[stage][k] for k in ("abs_error", "mae")}
+                    values[stage] = {k: engine[stage][k] for k in ("abs_error", "mae", "edge_mae", "significant_pixels")}
             item["engines"][name] = values
+        if "followup" in row:
+            item["second_edit"] = row["followup"]["changed_per_box"]
         gallery.append(item)
     data = {"summary": run["summary"], "rows": gallery}
     return "window.REPAIR_RESULTS = " + json.dumps(data, separators=(",", ":"), allow_nan=False) + ";\n"

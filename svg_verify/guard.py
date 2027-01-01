@@ -10,10 +10,10 @@ import numpy as np
 from PIL import Image, ImageChops, ImageDraw
 
 from .core import _box, _retention, _start, _structural, difference
-from .model import HEX, NUMBER, SHAPES, SVG, SVGError, name, parse, reference, sha
+from .model import HEX, NUMBER, SHAPES, SVG, URL, SVGError, name, parse, reference, sha
 from .reference import metrics, rgb
 from .render import export_plain, render
-from .targets import _hidden
+from .targets import _NON_DRAWING
 
 _STEP = re.compile(rf"translate\(\s*({NUMBER})[\s,]+({NUMBER})\s*\)")
 
@@ -43,10 +43,20 @@ def text_boxes(doc, targets):
                 seen[node]=name(node) in ("text","tspan","textPath") or any(has_text(c) for c in node)
         return seen[node]
 
+    # Discovery skips hidden ancestors, but a descendant can explicitly
+    # restore visibility. Only definitions are safe to ignore here. Each
+    # rendered use must have its own bounds, including nested text instances.
     measured = {t["index"] for t in targets}
+    linked = {reference(n)[1:] for n in nodes if reference(n)}
+    linked.update(m[1][1:] for n in nodes for v in n.attrib.values() for m in URL.finditer(v))
     for i, n in enumerate(nodes):
-        if (i not in measured and name(n) in ("text", "use") and not _hidden(n)
-                and has_text(n)):
+        # A pattern or marker may repeat a label at many locations. The
+        # bounds of its definition cannot protect those rendered copies.
+        if (name(n) in {"pattern", "marker", "mask", "clipPath", "filter"}
+                and n.get("id") in linked and has_text(n)):
+            raise SVGError("Cannot establish bounds for all text instances. No file released.")
+        if (i not in measured and name(n) in ("text", "use") and has_text(n)
+                and not any(name(a) in _NON_DRAWING for a in n.iterancestors())):
             raise SVGError("Cannot establish bounds for all text instances. No file released.")
     return [t["box"] for t in targets if has_text(nodes[t["index"]])]
 

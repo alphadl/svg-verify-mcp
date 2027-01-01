@@ -2,7 +2,7 @@
   "manifest_version": "0.4",
   "name": "svg-verify-mcp",
   "display_name": "SVG Verify MCP",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Compare SVGs with source images, locate differences and verify reversible local repairs.",
   "author": {
     "name": "SVG Verify MCP contributors"

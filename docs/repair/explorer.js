@@ -109,6 +109,12 @@
                         asset(t("Input SVG","原始 SVG"),row.svg)]) {
       if (item) links.append(item);
     }
+    const direct = new URL(location.href);
+    direct.searchParams.set("sample", row.id);
+    direct.hash = "files";
+    const permalink = node("a", t("Link to this pair", "本组链接"));
+    permalink.href = direct.href;
+    links.append(permalink);
     td.append(links);
     for (const [id, label] of [["inkscape","Inkscape"],["librsvg","librsvg"]]) {
       const e = row.engines?.[id];
@@ -116,14 +122,34 @@
       const local = num(e.before.abs_error) + " → " + num(e.after?.abs_error);
       td.append(node("p",label + t(" · RGB error sum "," · RGB 绝对误差总和 ") + local
                      + t(" · Outside "," · 框外变化 ") + num(e.outside) + " px"));
+      if (e.after && Number.isFinite(e.after.edge_mae)) {
+        td.append(node("p", label + t(" · Edge MAE ", " · 边缘误差 ")
+          + metric(e.before.edge_mae) + " → " + metric(e.after.edge_mae)
+          + t(" · Pixels above 16 levels ", " · 误差超过 16 的像素 ")
+          + num(e.before.significant_pixels) + " → " + num(e.after.significant_pixels)));
+        if (e.after.edge_mae > e.before.edge_mae || e.after.significant_pixels > e.before.significant_pixels) {
+          td.append(node("strong", t("Review details. RGB error fell, but a secondary metric increased.",
+            "请复核细节。整体 RGB 误差下降，但有辅助指标变差。")));
+        }
+      }
+    }
+    if (row.second_edit) {
+      td.append(node("p", t(
+        "On a disposable copy, both engines detected a second edit in every repair box. Expand below for changed pixel counts.",
+        "两个渲染器都在临时副本的每个修复框内检测到了二次编辑。展开下方列表可查看变化像素数。"
+      )));
     }
     if (Array.isArray(row.patches) && row.patches.length) {
       const list = node("details");
       list.append(node("summary", t("Changed attributes","修改的属性")));
-      for (const edit of row.patches) {
+      for (const [i, edit] of row.patches.entries()) {
         const entry = node("p");
         entry.append(node("code", "#" + edit.index + " · " + edit.attr + " · " +
           (edit.old ?? "—") + " → " + edit.value + " · [" + edit.box.join(", ") + "]"));
+        if (row.second_edit) {
+          entry.append(node("small", t(" · Second edit, Inkscape / librsvg · ", " · 二次编辑，Inkscape / librsvg · ")
+            + num(row.second_edit.inkscape[i]) + " / " + num(row.second_edit.librsvg[i]) + " px"));
+        }
         list.append(entry);
       }
       td.append(list);
@@ -244,12 +270,22 @@
     if (url.protocol.startsWith("http")) history.replaceState(null,"",url);
     language();
   };
+  const selectedPair = base.searchParams.get("sample");
+  if (rows.some(row => row.id === selectedPair)) {
+    byId("search").value = selectedPair;
+    expanded.add(selectedPair);
+  }
   byId("search").oninput = display;
   for (const id of ["category","outcome","order"]) byId(id).onchange = display;
   byId("reset").onclick = () => {
     byId("search").value = "";
     for (const id of ["category","outcome","order"]) byId(id).selectedIndex = 0;
     expanded.clear();
+    const url = new URL(location.href);
+    if (url.protocol.startsWith("http") && url.searchParams.has("sample")) {
+      url.searchParams.delete("sample");
+      history.replaceState(null, "", url);
+    }
     display();
   };
   let reset;

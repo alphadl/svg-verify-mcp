@@ -71,6 +71,7 @@
     <h2 data-zh="从原图和生成的 SVG 开始">From image to generated SVG</h2>
     <p data-zh="每组从原图与原始 SVG 开始。按原比例将参考图居中放入 SVG 画布，留白处补白。无法解析和未确认安全改善的样本也保留在结果中。">Each pair starts with the source image and original SVG. The reference is centered on white at its original aspect ratio. Invalid inputs and cases without a verified gain remain in the results.</p>
     <div id="totals"></div>
+    <p class="small" data-zh="每份通过的副本都要再试改一次。临时改变颜色或将位移减半，两个渲染器都须在每个修复框内测到变化，框外及受保护文字区域不得有变化。展开文件可以查看逐框证据。">We test another color or halve the translation on a disposable copy. Both renderers must see a change in each repair box and none outside or in protected text. Expand a file for the per-box results.</p>
     <div id="aggregate" hidden>
       <div class="summaries" id="scores"></div>
       <p class="small" data-zh="全图按所有可比较样本的像素数加权，未发布的修复记为原值。局部只统计通过验收的修改区域。">Page values weight comparable pairs by pixel count. Unreleased changes retain their original scores. Local reductions cover accepted edit regions only.</p>
@@ -79,8 +80,10 @@
       <summary data-zh="如何解读这些数字">How to read these numbers</summary>
       <p data-zh="在 SVG 画布尺寸和白色背景下，比较参考图与渲染图，RGB 平均绝对误差越低越接近参考图。降幅按各自渲染器的 RGB 绝对误差总和计算。两个渲染器各自与原图比较。">RGB mean absolute error (MAE) compares each channel on a white background at the SVG page size. Lower is closer. Reduction uses the sum of absolute RGB errors within each renderer. Each renderer compares its output to the same reference independently.</p>
       <p data-zh="未发布修复的项目用横线表示修复后数据缺失。框外变化记录原始 SVG 与修复副本之间发生变化的区域外像素数。数值改善不能证明文字、尺寸、连线或设计意图正确。这批样本来自公开图库，未运行模型推理。">A dash indicates no measurement, including when a repair was withheld. Outside counts pixels changed by the repair beyond its proposed regions. A lower error cannot confirm correct labels, dimensions, connections or design intent. This gallery replay uses existing outputs without new model inference.</p>
-      <a class="link" href="https://github.com/alphadl/svg-verify-mcp/tree/v0.3.0/benchmarks" data-zh="查看复现方法与原始数据 ↗">Reproduction notes and data ↗</a>
+      <a class="link" href="https://github.com/alphadl/svg-verify-mcp/tree/v0.3.1/benchmarks" data-zh="查看复现方法与原始数据 ↗">Reproduction notes and data ↗</a>
     </details>
+    <p class="small" data-zh="38 份改善中有 9 份边缘误差上升。比如图表 03 的全图误差下降超过 8%，但原图中的坐标轴线仍有缺失。请对照原图检查关键细节。">Edge error rose in 9 of the 38 improved files. In chart 03, page error fell by over 8% but some axis lines are still missing. Check critical details against the reference.</p>
+    <div id="files"></div>
     <div class="filters">
       <label><span data-zh="搜索文件">Find a file</span><input id="search" type="search" placeholder="usvg-charts-02" autocomplete="off"></label>
       <label><span data-zh="类别">Category</span><select id="category"></select></label>

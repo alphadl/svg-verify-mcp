@@ -37,7 +37,17 @@ class PublishedRepairTests(unittest.TestCase):
                 self.assertNotEqual(row["source_sha256"], row["candidate_sha256"])
                 for key in ("candidate_sha256", "reedit_sha256", "export_sha256"):
                     self.assertRegex(row[key], "^[a-f0-9]{64}$")
-                for edit in row["patches"]:
+                probe = row["followup"]
+                self.assertNotIn(probe["sha256"], [row["source_sha256"], row["candidate_sha256"]])
+                self.assertTrue(probe["restored"])
+                self.assertEqual(0, probe["outside"])
+                self.assertFalse(probe["text_touched"])
+                self.assertEqual(set(row["engines"]), set(probe["changed_per_box"]))
+                for counts in probe["changed_per_box"].values():
+                    self.assertEqual(row["edits"], len(counts))
+                    self.assertTrue(all(n > 0 for n in counts))
+                for edit, trial in zip(row["patches"], probe["values"], strict=True):
+                    self.assertNotIn(trial, (edit["old"], edit["value"]))
                     self.assertIn(edit["attr"], ("transform", "fill", "stroke"))
                     self.assertNotEqual(edit["old"], edit["value"])
                 for engine in row["engines"].values():

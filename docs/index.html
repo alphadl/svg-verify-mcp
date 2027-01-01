@@ -33,9 +33,9 @@
 <main>
   <section class="wrap hero" id="repair">
     <div class="intro">
-      <div class="kicker"><a href="https://github.com/alphadl/svg-verify-mcp/releases/tag/v0.3.0">v0.3.0</a> <span data-zh="参考图对比与局部修复">Compare &amp; Repair</span></div>
+      <div class="kicker"><a href="https://github.com/alphadl/svg-verify-mcp/releases/tag/v0.3.1">v0.3.1</a> <span data-zh="参考图对比与局部修复">Compare &amp; Repair</span></div>
       <h1><span data-zh="修复 SVG，">Repair SVGs.</span><br><em data-zh="保留可编辑性。">Keep editing.</em></h1>
-      <p data-zh="对照原图，找出错色和错位。只改已有对象，再用两个渲染器检查修复范围以外的像素，并重新打开文件试改。">Find color and position errors against a reference image. Repair existing objects, check surrounding pixels in two renderers and reopen the file for another edit.</p>
+      <p data-zh="对照原图定位错色和错位，只改已有对象。两个渲染器分别复验导出结果，再逐框确认仍能编辑、框外没有误改。">Find color and position errors in a generated SVG. Repair existing objects, verify the export and try another edit in every repaired region with two renderers.</p>
       <div class="actions">
         <a class="primary" data-repair href="./repair/"><span data-zh="放大查看修复">Inspect the repair</span><span aria-hidden="true" class="arrow-out">→</span></a>
         <a class="text-link" href="#install"><span data-zh="安装与自检">Get started</span> <span aria-hidden="true" class="arrow-down">→</span></a>
@@ -55,7 +55,7 @@
   </section>
   <section id="demo" class="wrap hero">
     <div class="intro">
-      <div class="kicker"><a href="https://github.com/alphadl/svg-verify-mcp/releases/tag/v0.3.0">v0.3.0</a> <span data-zh="2D · SVG 编辑验收">2D · SVG verification</span></div>
+      <div class="kicker"><a href="https://github.com/alphadl/svg-verify-mcp/releases/tag/v0.3.1">v0.3.1</a> <span data-zh="2D · SVG 编辑验收">2D · SVG verification</span></div>
       <h2><span data-zh="改一颗螺栓，">Edit one bolt.</span><br><em data-zh="验证全部 21 颗。">Verify all 21.</em></h2>
       <p data-zh="点选对象，或用一句话改文字、填充和描边。检查有没有误改、文字是否被挡住，再打开导出的 SVG 试改一次。">Pick an object or describe one edit. Check what else moved, catch clipped text, then try a second edit on the saved SVG.</p>
       <div class="actions">
@@ -197,7 +197,7 @@
         <p class="count">9.66<small>%</small></p>
         <p data-zh="Inkscape 为 9.66%，librsvg 为 9.54%。共修改 277 处，两个引擎均未发现框外像素变化。">9.66% in Inkscape and 9.54% in librsvg. Across 277 edits, both engines measured zero changes outside the boxes.</p></article>
     </div>
-    <p data-zh="按白底 RGB 绝对误差总和计算。仍须复核文字、尺寸和连线。">Reductions use total absolute RGB error on white. Check labels, dimensions and connections separately.</p>
+    <p data-zh="按白底 RGB 绝对误差总和计算。277 个修复框都通过了二次编辑测试，仍须复核文字、尺寸和连线。">Reductions use total absolute RGB error on white. Both engines confirmed a second edit in all 277 boxes. Check labels, dimensions and connections separately.</p>
   </section>
   <section id="benchmark" class="band">
     <div class="wrap section">
@@ -263,23 +263,23 @@
       <h2 data-zh="连接你的编辑器">Connect your editor</h2>
       <p data-zh="先安装 uv 和 Inkscape，确保编辑器能找到 uvx 和 inkscape。选择一个客户端，查看启动命令后确认安装。">Install uv and Inkscape so your editor can find uvx and inkscape. Choose a client and review the command before accepting.</p>
       <div class="connect">
-        <a href="https://cursor.com/install-mcp?name=svg-verify&amp;config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyItLWZyb20iLCJzdmctdmVyaWZ5LW1jcD09MC4zLjAiLCJzdmctdmVyaWZ5LW1jcCJdfQ%3D%3D">Cursor <span aria-hidden="true" class="arrow-out">→</span></a>
-        <a href="https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522svg-verify%2522%252C%2522type%2522%253A%2522stdio%2522%252C%2522command%2522%253A%2522uvx%2522%252C%2522args%2522%253A%255B%2522--from%2522%252C%2522svg-verify-mcp%253D%253D0.3.0%2522%252C%2522svg-verify-mcp%2522%255D%257D">VS Code <span aria-hidden="true" class="arrow-out">→</span></a>
+        <a href="https://cursor.com/install-mcp?name=svg-verify&amp;config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyItLWZyb20iLCJzdmctdmVyaWZ5LW1jcD09MC4zLjEiLCJzdmctdmVyaWZ5LW1jcCJdfQ%3D%3D">Cursor <span aria-hidden="true" class="arrow-out">→</span></a>
+        <a href="https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522svg-verify%2522%252C%2522type%2522%253A%2522stdio%2522%252C%2522command%2522%253A%2522uvx%2522%252C%2522args%2522%253A%255B%2522--from%2522%252C%2522svg-verify-mcp%253D%253D0.3.1%2522%252C%2522svg-verify-mcp%2522%255D%257D">VS Code <span aria-hidden="true" class="arrow-out">→</span></a>
       </div>
-      <a class="desktop-download text-link" href="https://github.com/alphadl/svg-verify-mcp/releases/download/v0.3.0/svg-verify-mcp.mcpb"><span data-zh="下载 Claude Desktop 扩展">Download for Claude Desktop</span> · .mcpb ↓</a>
+      <a class="desktop-download text-link" href="https://github.com/alphadl/svg-verify-mcp/releases/download/v0.3.1/svg-verify-mcp.mcpb"><span data-zh="下载 Claude Desktop 扩展">Download for Claude Desktop</span> · .mcpb ↓</a>
       <p class="scope" data-zh="默认工作区为 ~/svg-verify-workspace，首次启动会放入 bolts.svg 示例。Claude Desktop 扩展使用你指定的文件夹。">The default server creates ~/svg-verify-workspace with a sample bolts.svg. The Claude Desktop extension uses a folder you select.</p>
       <a class="text-link" href="https://github.com/alphadl/svg-verify-mcp/tree/main/integrations/install"><span data-zh="安装指南与测试提示词">Setup guide and first prompt</span> <span aria-hidden="true" class="arrow-out">→</span></a>
       <div class="prereqs">
         <a href="https://inkscape.org/release/">Inkscape →</a>
         <a href="https://docs.astral.sh/uv/getting-started/installation/">uv →</a>
-        <a href="https://pypi.org/project/svg-verify-mcp/0.3.0/">PyPI →</a>
-        <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.alphadl%2Fsvg-verify-mcp/versions/0.3.0">MCP Registry →</a>
+        <a href="https://pypi.org/project/svg-verify-mcp/0.3.1/">PyPI →</a>
+        <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.alphadl%2Fsvg-verify-mcp/versions/0.3.1">MCP Registry →</a>
       </div>
     </div>
     <div class="commands">
       <section class="command">
           <div><b data-zh="Python 3.10+ · 安装并自检">Python 3.10+ · install and test</b><button type="button" data-zh="复制">Copy</button></div>
-          <pre><code>python -m pip install svg-verify-mcp==0.3.0
+          <pre><code>python -m pip install svg-verify-mcp==0.3.1
 svg-verify doctor
 svg-verify demo --out review</code></pre>
         </section>
@@ -300,11 +300,11 @@ svg-verify demo --out review</code></pre>
         <p data-zh="在受信任的项目目录中选择一条命令运行。已有配置文件会保留，按提示手动合并即可。">Run one command in a trusted project folder. Setup leaves existing files intact and prints an entry you can merge.</p>
         <section class="command">
           <div><b>Codex</b><button type="button" data-zh="复制">Copy</button></div>
-          <pre><code>uvx --from svg-verify-mcp==0.3.0 svg-verify setup codex</code></pre>
+          <pre><code>uvx --from svg-verify-mcp==0.3.1 svg-verify setup codex</code></pre>
         </section>
         <section class="command">
           <div><b>Claude Code</b><button type="button" data-zh="复制">Copy</button></div>
-          <pre><code>uvx --from svg-verify-mcp==0.3.0 svg-verify setup claude</code></pre>
+          <pre><code>uvx --from svg-verify-mcp==0.3.1 svg-verify setup claude</code></pre>
         </section>
       </details>
       <details>
@@ -370,7 +370,7 @@ svg-verify export file.svg --out export-review</code></pre>
           <p data-zh="使用 ComfyUI 的 Python 安装本项目，再替换下方命令中的路径。重启后拖入 probe-demo.json，即可在 CPU 上试改一颗螺栓。">Install the package with ComfyUI’s Python, then adjust the path in the command. Restart and drop probe-demo.json onto the canvas to try one edit on CPU.</p>
           <div class="workflow-links">
             <a class="text-link" href="https://github.com/alphadl/svg-verify-mcp/tree/main/integrations/comfyui"><span data-zh="节点与工作流">Node guide</span> →</a>
-            <a class="text-link" href="https://github.com/alphadl/svg-verify-mcp/releases/download/v0.3.0/ComfyUI-SVGVerify.zip"><span data-zh="下载节点包">Node pack</span> · .zip ↓</a>
+            <a class="text-link" href="https://github.com/alphadl/svg-verify-mcp/releases/download/v0.3.1/ComfyUI-SVGVerify.zip"><span data-zh="下载节点包">Node pack</span> · .zip ↓</a>
           </div>
         </div>
         <section class="command">

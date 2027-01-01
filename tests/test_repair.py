@@ -53,6 +53,34 @@ class GuardTests(unittest.TestCase):
         with self.assertRaisesRegex(SVGError, "bounds for all text"):
             guard.text_boxes(parse(src), [])
 
+    def test_visible_descendants_need_measured_bounds(self):
+        cases = (
+            b'<text visibility="hidden"><tspan visibility="visible">ABC</tspan></text>',
+            b'<defs><text id="s">ABC</text></defs><g visibility="hidden">'
+            b'<use style="visibility:visible" href="#s"/></g>',
+        )
+        for child in cases:
+            with self.subTest(child=child), self.assertRaisesRegex(SVGError, "bounds for all text"):
+                guard.text_boxes(parse(BASE.replace(b"</svg>", child+b"</svg>")), [])
+
+    def test_text_in_rendered_resources_needs_instance_bounds(self):
+        for kind, attr in (("marker","marker-end"), ("mask","mask"), ("clipPath","clip-path"),
+                           ("pattern","fill")):
+            resource = (f'<defs><text id="s">ABC</text><{kind} id="p">'
+                        f'<use href="#s"/></{kind}></defs>').encode()
+            ref = f'<path d="M0 0H100" style="{attr}:url(#p)"/>'.encode()
+            unused = BASE.replace(b"</svg>", resource+b"</svg>")
+            with self.subTest(kind=kind):
+                self.assertEqual(guard.text_boxes(parse(unused), []), [])
+                with self.assertRaisesRegex(SVGError, "bounds for all text"):
+                    guard.text_boxes(parse(unused.replace(b"</svg>", ref+b"</svg>")), [])
+
+    def test_measured_text_use_includes_its_box(self):
+        data = BASE.replace(b"</svg>", b'<defs><text id="s">ABC</text></defs><use href="#s"/></svg>')
+        doc = parse(data)
+        target = dict(index=len(list(doc.root.iter()))-1, box=[1,2,10,20])
+        self.assertEqual(guard.text_boxes(doc, [target]), [target["box"]])
+
     def test_explicit_alignment(self):
         ref=png(Image.new("RGB",(80,40),"red"))
         with self.assertRaises(SVGError):
@@ -171,6 +199,26 @@ class IntegrationTests(unittest.TestCase):
         im.paste("black",(10,10,85,45))
         r=run_reference(data,png(im),operation="deliver",max_mae=0)
         self.assertFalse(r["deliverable"],r)
+
+    def test_repair_must_not_hide_visible_text_on_a_matching_background(self):
+        start = (b'<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100">'
+                 b'<rect x="10" y="10" width="75" height="35" fill="#ff0000"/>')
+        text = b'<text visibility="visible" x="20" y="34" fill="#000000" font-size="20">ABC</text>'
+        cases = {
+            "inherited": b'<g visibility="hidden">'+text+b'</g>',
+            "repeated": (b'<defs><pattern id="p" patternUnits="userSpaceOnUse" width="100" '
+                         b'height="100">'+text+b'</pattern></defs>'
+                         b'<rect x="10" y="10" width="75" height="35" fill="url(#p)"/>'),
+        }
+        im = Image.new("RGB",(200,100),"white")
+        im.paste("black",(10,10,85,45))
+        for key, child in cases.items():
+            with self.subTest(key=key):
+                out = self.folder/key
+                r = run_reference(start+child+b'</svg>',png(im),operation="deliver",max_mae=0,out=out)
+                self.assertEqual(r["status"], "needs_review", r)
+                self.assertFalse(r["deliverable"])
+                self.assertFalse((out/"candidate.svg").exists())
 
     def test_moving_a_shape_onto_a_matching_pin_is_blocked(self):
         data=b'''<svg xmlns="http://www.w3.org/2000/svg" width="100" height="50">

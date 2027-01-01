@@ -75,12 +75,18 @@ def _engine(name, d):
                          ("changed_pixels","Different pixels"), ("significant_pixels","Over 16 levels")):
             fields += _field(label, numbers.get(k))
         out += f"<dl>{fields}</dl>"
+    if "after" in d and "before" in d:
+        warnings = [label for key, label in (("edge_mae", "Edge MAE increased."),
+                    ("significant_pixels", "More pixels exceed 16 levels of error."))
+                    if d["after"].get(key, 0) > d["before"].get(key, 0)]
+        if warnings:
+            out += '<p class="banner"><b>Review details.</b> ' + " ".join(warnings) + "</p>"
     more = "".join(_field(label, d[k]) for k, label in (
         ("changed", "Changed by edit"), ("outside", "Outside regions"),
         ("matched_regressions", "Exact match losses"), ("near_regressions", "Near match losses"),
         ("local_before", "Local error before"),
         ("local_after", "Local error after"), ("export_drift", "Export drift"),
-        ("reedit_drift", "Re-edit drift")) if k in d)
+        ("reedit_drift", "Undo drift")) if k in d)
     return out + (f"<dl>{more}</dl>" if more else "") + "</article>"
 
 
@@ -177,6 +183,8 @@ def write(out: Path, r: dict, frames: dict[str, Image.Image], saved: bytes | Non
     if r.get("operation") in ("repair","deliver"):
         facts += _field("Verified export", r.get("export_verified"))
         facts += _field("Accepted edits", len(r.get("edits") or []))
+        if r.get("followup"):
+            facts += _field("Regions changed in a second edit", len(r["followup"]["values"]))
     if "max_mae" in r:
         facts += _field("Maximum RGB MAE", r["max_mae"])
     facts += _field("Candidate file", "candidate.svg" if saved is not None else "None")
@@ -196,6 +204,10 @@ def write(out: Path, r: dict, frames: dict[str, Image.Image], saved: bytes | Non
 <p>{scope}</p><dl>{facts}</dl></section>"""]
     if reasons:
         parts.append(f"<h2>Findings</h2><ul>{reasons}</ul>")
+    if r.get("followup"):
+        parts.append('<p class="note">A temporary copy received a different color or a half-step translation '
+                     'for each repaired object. Both renderers saw a change in every repair box and none '
+                     'outside the boxes or in protected text. The test edits were discarded.</p>')
     if previews:
         parts.append(f'<h2 id="renders">Render comparison</h2><p class="note">Inkscape on white. Select a preview to enlarge it. '
                      f'Use the PNG links for exact pixels.</p><div class="grid">{previews}</div>')
