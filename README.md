@@ -12,7 +12,7 @@
 
 **Repair a generated SVG against its reference image. Keep it editable.** Restore missing strokes, reposition text rows and find misplaced objects by appearance and SVG role. Check that the labels are visible, repair duplicate IDs when the target is clear and [compare optimized files in four renderers](#check-a-file-before-and-after-optimization).
 
-[Try the route map](https://liamding.cc/svg-verify-mcp/repair/#map) · [中文](https://liamding.cc/svg-verify-mcp/?lang=zh) · [Install](#install) · [1,000 real files · v0.6 vs v0.5](#svg-1000) · [Agents](#use-with-an-agent) · [ComfyUI](#generated-svg-and-comfyui)
+[Replay an edit](https://liamding.cc/svg-verify-mcp/edits/) · [Try the route map](https://liamding.cc/svg-verify-mcp/repair/#map) · [中文](https://liamding.cc/svg-verify-mcp/?lang=zh) · [Install](#install) · [1,000 real files · v0.6 vs v0.5](#svg-1000) · [Agents](#use-with-an-agent) · [ComfyUI](#generated-svg-and-comfyui)
 
 | Before · a missing curve and shifted objects | After · four independent edits |
 |:---:|:---:|
@@ -150,6 +150,16 @@ We ran the default SVGO preset on [1,000 real SVGs](https://liamding.cc/svg-veri
 | v0.6 · also retain the checked editing and accessibility hooks | 50 |
 
 The extra renderers flagged **265** differences that the first two missed. None of those extra differences crossed the 1% screen described in the method. In **[234 more cases](https://liamding.cc/svg-verify-mcp/audit/?signal=invisible#files)**, all four renders matched, yet the document structure changed. A removed ID might break your editor or be an intentional optimization. Check the affected hooks before accepting the result. The 910 reviews include tiny raster differences and intentional edits. Do not use the review count to estimate SVGO defects.
+
+### I only wanted to highlight the apples
+
+[![The same edit highlights apples in the source SVG and all four bars after default optimization](docs/edits/apples.png)](https://liamding.cc/svg-verify-mcp/edits/)
+
+The charts matched pixel for pixel in four renderers. Then we set the fill on the first child of the bar group. SVGO had combined four rectangles into a single path, so all four bars changed color. Keeping the paths separate cost 192 bytes.
+
+We replayed one edit on each of **234** flagged, pixel-identical pairs. **11** edits still matched a single element but changed the wrong pixels. Seven recolored extra marks and four overwrote another tick. Each of those eleven worked with one preset override. We counted missing selectors separately.
+
+[Try the three comparisons](https://liamding.cc/svg-verify-mcp/edits/) · [Method and results](benchmarks/EDITS.md) · [Chart credit](docs/edits/NOTICE.txt)
 
 We used v0.5's render and diff functions as a baseline. The dedicated optimization command is new in v0.6. [Method, licenses and replay](benchmarks/SCALE.md) · [Summary JSON](benchmarks/scale.json) · [Raw records](docs/audit/)
 

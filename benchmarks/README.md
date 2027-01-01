@@ -12,6 +12,16 @@ We ran the default SVGO preset on [1,000 real SVGs](https://liamding.cc/svg-veri
 
 The extra renderers flagged **265** differences that the first two missed. None of those extra differences crossed the 1% screen described in the method. In **[234 more cases](https://liamding.cc/svg-verify-mcp/audit/?signal=invisible#files)**, all four renders matched, yet the document structure changed. A removed ID might break your editor or be an intentional optimization. Check the affected hooks before accepting the result. The 910 reviews include tiny raster differences and intentional edits. Do not use the review count to estimate SVGO defects.
 
+### I only wanted to highlight the apples
+
+[![The same edit highlights apples in the source SVG and all four bars after default optimization](../docs/edits/apples.png)](https://liamding.cc/svg-verify-mcp/edits/)
+
+The charts matched pixel for pixel in four renderers. Then we set the fill on the first child of the bar group. SVGO had combined four rectangles into a single path, so all four bars changed color. Keeping the paths separate cost 192 bytes.
+
+We replayed one edit on each of **234** flagged, pixel-identical pairs. **11** edits still matched a single element but changed the wrong pixels. Seven recolored extra marks and four overwrote another tick. Each of those eleven worked with one preset override. We counted missing selectors separately.
+
+[Try the three comparisons](https://liamding.cc/svg-verify-mcp/edits/) · [Method and results](EDITS.md) · [Chart credit](../docs/edits/NOTICE.txt)
+
 We used v0.5's render and diff functions as a baseline. The dedicated optimization command is new in v0.6. [Method, licenses and replay](SCALE.md) · [Summary JSON](scale.json) · [Raw records](../docs/audit/)
 
 **Reference repair held steady.** The direct rerun on the same 60 Unlimited-SVG pairs matched the v0.5 result file byte for byte. Both runs improved 43 files, left 13 unchanged and blocked 4. The 473 accepted edits changed zero pixels outside their approved boxes in either renderer. In a [separate two-step run](linked-repair.json), resolving the duplicate ID in `usvg-people-03` made 24 further paint edits possible. Full-page RGB error fell about 2.89% in both renderers. Edge error rose slightly.

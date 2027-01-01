@@ -1,0 +1,310 @@
+[
+  {
+    "id": "extra-plot-016",
+    "disabled": "mergePaths",
+    "bytes": [
+      74325,
+      34490,
+      40382
+    ],
+    "sha256": "e43541ffaafdecf712e3f94e9aec2a85e05e54d9465bac69b9f892cfcbe31c29",
+    "beforeAfterDifferences": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "extra-plot-078",
+    "disabled": "removeEmptyText",
+    "bytes": [
+      17791,
+      11050,
+      11697
+    ],
+    "sha256": "f4ca4817afeda8b15cbc26e78e540bdb8e0bd4b95b46ebbc0bb643387a46ba6c",
+    "beforeAfterDifferences": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "extra-plot-148",
+    "disabled": "mergePaths",
+    "bytes": [
+      3472,
+      1915,
+      2179
+    ],
+    "sha256": "48811d7f1f25b8b554b2bbceaffd1f0fff2e1906f0f5a183599e4375871e95e8",
+    "beforeAfterDifferences": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "extra-plot-152",
+    "disabled": "removeEmptyText",
+    "bytes": [
+      4681,
+      1371,
+      2585
+    ],
+    "sha256": "129954918dd93d0313d6d6a8fcaf1c7eb08f543f265d29da0f232e7808338455",
+    "beforeAfterDifferences": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "extra-plot-157",
+    "disabled": "mergePaths",
+    "bytes": [
+      4278,
+      2434,
+      2770
+    ],
+    "sha256": "b644ace17360e15d86c0270385e5b7dc91e9a1ab9b36a15407bd728ae8e7352e",
+    "beforeAfterDifferences": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "extra-plot-162",
+    "disabled": "mergePaths",
+    "bytes": [
+      3323,
+      1975,
+      2167
+    ],
+    "sha256": "2cf2230aca6aec419f55edc80ab071c724b72b1ac4765d25ace5826171d5321f",
+    "beforeAfterDifferences": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "extra-plot-166",
+    "disabled": "removeEmptyText",
+    "bytes": [
+      2247,
+      1304,
+      1410
+    ],
+    "sha256": "d107f5b8b53a49a525afd49d111861fff98c1f647f05961dc9f0ec252c9a98a2",
+    "beforeAfterDifferences": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "extra-plot-176",
+    "disabled": "mergePaths",
+    "bytes": [
+      2823,
+      1701,
+      1857
+    ],
+    "sha256": "de1e0c698fd8b91a0048830b14355e414c9118d6fc9b176bbb1c3fc56100a667",
+    "beforeAfterDifferences": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "extra-plot-193",
+    "disabled": "removeEmptyText",
+    "bytes": [
+      4679,
+      1369,
+      2583
+    ],
+    "sha256": "654bb677932778faa334eb7e3d9f710d6eef64af269cc61a4e7ef507827cbc20",
+    "beforeAfterDifferences": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "extra-plot-203",
+    "disabled": "mergePaths",
+    "bytes": [
+      16931,
+      7510,
+      10006
+    ],
+    "sha256": "10597e5746028a8add36cbd07a0ce4942aa9059254bf9cf351ff108a05fad4c3",
+    "beforeAfterDifferences": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "extra-plot-287",
+    "disabled": "mergePaths",
+    "bytes": [
+      3278,
+      1751,
+      1979
+    ],
+    "sha256": "588f8d5defd792079a48eb3acd5ddede89941d37b17a9e1b02b9ec4b26e6783f",
+    "beforeAfterDifferences": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  }
+]

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One bar or all four? · SVG Verify MCP</title>
+  <meta name="description" content="Two SVGs looked identical in four renderers. Then I tried to highlight the apples. Replay three edits and inspect the results for 234 files.">
+  <meta property="og:title" content="I only wanted to highlight the apples">
+  <meta property="og:description" content="The SVGs looked identical in four renderers. One edit changed all four bars.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://liamding.cc/svg-verify-mcp/edits/">
+  <meta property="og:image" content="https://liamding.cc/svg-verify-mcp/edits/apples.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image:alt" content="On the original chart only apples turn orange. On the optimized chart all four bars turn orange.">
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./edits.css">
+  <script defer src="./edits.js"></script>
+</head>
+<body>
+  <header><a class="brand" href="../" data-local><img src="../mark.svg" alt="" width="33" height="33"> SVG Verify <span>MCP</span></a>
+    <nav><a href="../audit/" data-local data-zh="千份实测">SVG 1000</a><a href="https://github.com/alphadl/svg-verify-mcp">GitHub ↗</a><button id="lang">中文</button></nav>
+  </header>
+  <main>
+    <div class="kicker" data-zh="编辑回放　/　234 份 SVG">Edit replay　/　234 SVGs</div>
+    <h1 id="title">I only wanted to highlight the apples.</h1>
+    <p id="deck">Four renderers agreed the charts looked identical. Then I changed the first bar’s fill.</p>
+    <div class="controls">
+      <div id="examples">
+        <button data-case="bars" data-zh="01　柱状图" aria-pressed="true">01　Bar chart</button>
+        <button data-case="ticks" data-zh="02　横轴刻度">02　Tick labels</button>
+        <button data-case="flags" data-zh="03　内联图标">03　Inline icons</button>
+      </div>
+      <div id="states">
+        <button data-mode="before" data-zh="操作前">Before</button>
+        <button data-mode="edit" data-zh="同一操作" aria-pressed="true">Same action</button>
+        <button data-mode="fix" data-zh="调整配置后">With fix</button>
+      </div>
+    </div>
+    <section class="proof" aria-live="polite">
+      <div class="panels">
+        <figure>
+          <figcaption><strong id="left">Source SVG</strong><span id="noteL">1 bar</span></figcaption>
+          <div class="window"><img id="a" src="bars-3.png" alt="Only the apples bar is orange."></div>
+        </figure>
+        <figure>
+          <figcaption><strong id="right">SVGO default</strong><span id="noteR">4 bars</span></figcaption>
+          <div class="window"><img id="b" src="bars-4.png" alt="All four bars are orange."></div>
+        </figure>
+      </div>
+      <div class="verdict"><b id="score">12,407 extra pixels</b><span id="why">Four rectangles became one path. The selector still finds a single element.</span></div>
+    </section>
+    <div class="how">
+      <div><h2 data-zh="实际操作">What ran</h2><pre id="code"></pre><p class="caption" id="credit"></p></div>
+      <div><h2 data-zh="怎样保留编辑能力">Keep the edit working</h2><p id="tip"></p>
+        <a class="go" id="next" href="?mode=fix" data-zh="查看调整后的结果 →">Show the fix →</a>
+      </div>
+    </div>
+    <section class="study">
+      <div class="kicker" data-zh="逐份复核　/　可下载数据">File by file　/　Open data</div>
+      <h2 data-zh="有 11 份改错了地方">11 edits hit the wrong pixels</h2>
+      <p data-zh="在 1,000 份实测中，234 对文件在四个引擎里都逐像素一致，但结构检查提示复核。每份选一项编辑，在原图、默认优化版和调整配置版上重放。7 份改色波及其他图形，4 份写错刻度。这 11 份都来自 Observable Plot，选择器仍然只命中一个元素。">We picked 234 pairs from the 1,000-file audit where all four renderers matched but a structure check raised a question. We ran one edit per file on the source and on two SVGO exports. Seven edits spilled onto other marks. Four replaced the wrong tick. All eleven were Observable Plot charts. In each one, the selector still matched a single element.</p>
+      <p data-zh="其余 223 份中，63 份的原选择器找不到内部目标，118 份只是整张旗帜的根 ID 失效。31 份仍能正确执行，9 份的原图操作在不同引擎中表现不一，2 份原图就没有可见变化。测试针对特定选择器，不代表整个文件无法编辑，也不能据此推算 SVGO 的缺陷率。">Of the remaining 223, 63 selectors could no longer find their target inside the SVG. In 118 files, the test only looked up the whole flag by its root ID and that lookup failed. The edit still worked in 31. In nine, engines disagreed on whether the source edit was visible. Two had no visible source edit. These tests depend on specific selectors. A missing selector says little about manual editing or SVGO’s overall reliability.</p>
+      <div class="tools">
+        <select id="result" aria-label="Filter by outcome"></select>
+        <select id="engine" aria-label="Renderer"><option>Inkscape</option><option>librsvg</option><option>resvg</option><option>Chromium</option></select>
+        <input id="search" type="search" aria-label="Sample ID or selector" placeholder="Find an ID or selector">
+        <span id="count" aria-live="polite"></span>
+      </div>
+      <div class="scroll" tabindex="0">
+        <table>
+          <thead><tr><th data-zh="样本 / 结果">File / result</th><th data-zh="选择器 / 操作">Selector / edit</th><th data-zh="原图变化">Source Δ</th><th data-zh="默认版变化">Default Δ</th><th data-zh="越界像素">Spill</th><th data-zh="调整后差异">Custom Δ</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p class="caption" data-zh="前两列像素数是各自编辑前后的差异。越界指默认版多改的像素。最后一列对比调整五项配置后与原图的编辑结果。点击样本查看初次检查。">Source and default count pixels changed by the edit. Spill counts default changes outside the source edit. The final column compares the five-override result with the edited source. Open a file for its initial audit.</p>
+      <p data-zh="另做了一项有官方成品可对照的测试。对这批样本中的 10 个 OpenMoji 图标，按其导出脚本移除指定图层。默认优化版找不到对应图层，10 个图标都保留了颜色。原图和调整五项配置后的版本均与 10 份官方线稿逐像素一致。此项用 librsvg 和 resvg 复测，单独统计。">We also tried OpenMoji’s outline export step on the ten icons in this sample. The layer selector found nothing after default optimization, so all ten stayed in color. The originals and the five-override exports matched all ten official outlines in both librsvg and resvg. We counted this test separately.</p>
+      <div class="actions">
+        <a href="https://github.com/alphadl/svg-verify-mcp/blob/main/benchmarks/EDITS.md" data-zh="方法和复现脚本 ↗">Method and scripts ↗</a>
+        <a href="results.json" data-zh="234 份记录">234 records</a>
+        <a href="minimal.json" data-zh="单项配置对照">Single overrides</a>
+        <a href="flags.json" data-zh="39 组拼图">39 icon pairs</a>
+        <a href="outlines.json" data-zh="10 份线稿对照">10 outline checks</a>
+        <a href="./apples.png" data-zh="分享对比图">Share image</a>
+      </div>
+    </section>
+  </main>
+  <footer><span>AlphaDL Verify　/　SVG Verify MCP</span><a href="NOTICE.txt" data-zh="图表与图标来源及许可">Chart and icon credits</a></footer>
+</body>
+</html>

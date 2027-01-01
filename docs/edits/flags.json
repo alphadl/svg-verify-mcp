@@ -1,0 +1,836 @@
+{
+  "engine": "resvg 0.51.0 (resvg-py 0.6.0)",
+  "size": [
+    1280,
+    480
+  ],
+  "summary": {
+    "pairs": 39,
+    "alone_default": 0,
+    "inline_default": 25,
+    "alone_kept": 0,
+    "inline_kept": 0,
+    "inline_renamed": 0
+  },
+  "pairs": [
+    {
+      "left": "extra-flag-057",
+      "right": "extra-flag-002",
+      "url": "https://raw.githubusercontent.com/lipis/flag-icons/800b69b1fdc022f14592d15ee4335d1db3b0f723/flags/4x3/mm.svg",
+      "alone": {
+        "default": 0,
+        "kept": 0
+      },
+      "default": [
+        0,
+        24366
+      ],
+      "kept": [
+        0,
+        0
+      ],
+      "renamed": [
+        0,
+        0
+      ]
+    },
+    {
+      "left": "extra-flag-002",
+      "right": "extra-flag-008",
+      "url": "https://raw.githubusercontent.com/lipis/flag-icons/800b69b1fdc022f14592d15ee4335d1db3b0f723/flags/4x3/cc.svg",
+      "alone": {
+        "default": 0,
+        "kept": 0
+      },
+      "default": [
+        0,
+        3211
+      ],
+      "kept": [
+        0,
+        0
+      ],
+      "renamed": [
+        0,
+        0
+      ]
+    },
+    {
+      "left": "extra-flag-002",
+      "right": "extra-flag-011",
+      "url": "https://raw.githubusercontent.com/lipis/flag-icons/800b69b1fdc022f14592d15ee4335d1db3b0f723/flags/4x3/af.svg",
+      "alone": {
+        "default": 0,
+        "kept": 0
+      },
+      "default": [
+        0,
+        6122
+      ],
+      "kept": [
+        0,
+        0
+      ],
+      "renamed": [
+        0,
+        0
+      ]
+    },
+    {
+      "left": "extra-flag-002",
+      "right": "extra-flag-020",
+      "url": "https://raw.githubusercontent.com/lipis/flag-icons/800b69b1fdc022f14592d15ee4335d1db3b0f723/flags/4x3/fk.svg",
+      "alone": {
+        "default": 0,
+        "kept": 0
+      },
+      "default": [
+        0,
+        0
+      ],
+      "kept": [
+        0,
+        0
+      ],
+      "renamed": [
+        0,
+        0
+      ]
+    },
+    {
+      "left": "extra-flag-002",
+      "right": "extra-flag-024",
+      "url": "https://raw.githubusercontent.com/lipis/flag-icons/800b69b1fdc022f14592d15ee4335d1db3b0f723/flags/4x3/vu.svg",
+      "alone": {
+        "default": 0,
+        "kept": 0
+      },
+      "default": [
+        0,
+        561
+      ],
+      "kept": [
+        0,
+        0
+      ],
+      "renamed": [
+        0,
+        0
+      ]
+    },
+    {
+      "left": "extra-flag-002",
+      "right": "extra-flag-026",
+      "url": "https://raw.githubusercontent.com/lipis/flag-icons/800b69b1fdc022f14592d15ee4335d1db3b0f723/flags/4x3/jo.svg",
+      "alone": {
+        "default": 0,
+        "kept": 0
+      },
+      "default": [
+        0,
+        0
+      ],
+      "kept": [
+        0,
+        0
+      ],
+      "renamed": [
+        0,
+        0
+      ]
+    },
+    {
+      "left": "extra-flag-002",
+      "right": "extra-flag-031",
+      "url": "https://raw.githubusercontent.com/lipis/flag-icons/800b69b1fdc022f14592d15ee4335d1db3b0f723/flags/4x3/dg.svg",
+      "alone": {
+        "default": 0,
+        "kept": 0
+      },
+      "default": [
+        0,
+        0
+      ],
+      "kept": [
+        0,
+        0
+      ],
+      "renamed": [
+        0,
+        0
+      ]
+    },
+    {
+      "left": "extra-flag-002",
+      "right": "extra-flag-032",
+      "url": "https://raw.githubusercontent.com/lipis/flag-icons/800b69b1fdc022f14592d15ee4335d1db3b0f723/flags/4x3/by.svg",
+      "alone": {
+        "default": 0,
+        "kept": 0
+      },
+      "default": [
+        0,
+        0
+      ],
+      "kept": [
+        0,
+        0
+      ],
+      "renamed": [
+        0,
+        0
+      ]
+    },
+    {
+      "left": "extra-flag-002",
+      "right": "extra-flag-037",
+      "url": "https://raw.githubusercontent.com/lipis/flag-icons/800b69b1fdc022f14592d15ee4335d1db3b0f723/flags/4x3/sd.svg",
+      "alone": {
+        "default": 0,
+        "kept": 0
+      },
+      "default": [
+        0,
+        0
+      ],
+      "kept": [
+        0,
+        0
+      ],
+      "renamed": [
+        0,
+        0
+      ]
+    },
+    {
+      "left": "extra-flag-002",
+      "right": "extra-flag-041",
+      "url": "https://raw.githubusercontent.com/lipis/flag-icons/800b69b1fdc022f14592d15ee4335d1db3b0f723/flags/4x3/tc.svg",
+      "alone": {
+        "default": 0,
+        "kept": 0
+      },
+      "default": [
+        0,
+        273
+      ],
+      "kept": [
+        0,
+        0
+      ],
+      "renamed": [
+        0,
+        0
+      ]
+    },
+    {
+      "left": "extra-flag-002",
+      "right": "extra-flag-044",
+      "url": "https://raw.githubusercontent.com/lipis/flag-icons/800b69b1fdc022f14592d15ee4335d1db3b0f723/flags/4x3/kr.svg",
+      "alone": {
+        "default": 0,
+        "kept": 0
+      },
+      "default": [
+        0,
+        0
+      ],
+      "kept": [
+        0,
+        0
+      ],
+      "renamed": [
+        0,
+        0
+      ]
+    },
+    {
+      "left": "extra-flag-002",
+      "right": "extra-flag-045",
+      "url": "https://raw.githubusercontent.com/lipis/flag-icons/800b69b1fdc022f14592d15ee4335d1db3b0f723/flags/4x3/hr.svg",
+      "alone": {
+        "default": 0,
+        "kept": 0
+      },
+      "default": [
+        0,
+        512
+      ],
+      "kept": [
+        0,
+        0
+      ],
+      "renamed": [
+        0,
+        0
+      ]
+    },
+    {
+      "left": "extra-flag-002",
+      "right": "extra-flag-048",
+      "url": "https://raw.githubusercontent.com/lipis/flag-icons/800b69b1fdc022f14592d15ee4335d1db3b0f723/flags/4x3/ar.svg",
+      "alone": {
+        "default": 0,
+        "kept": 0
+      },
+      "default": [
+        0,
+        5000
+      ],
+      "kept": [
+        0,
+        0
+      ],
+      "renamed": [
+        0,
+        0
+      ]
+    },
+    {
+      "left": "extra-flag-002",
+      "right": "extra-flag-055",
+      "url": "https://raw.githubusercontent.com/lipis/flag-icons/800b69b1fdc022f14592d15ee4335d1db3b0f723/flags/4x3/gt.svg",
+      "alone": {
+        "default": 0,
+        "kept": 0
+      },
+      "default": [
+        0,
+        0
+      ],
+      "kept": [
+        0,
+        0
+      ],
+      "renamed": [
+        0,
+        0
+      ]
+    },
+    {
+      "left": "extra-flag-002",
+      "right": "extra-flag-057",
+      "url": "https://raw.githubusercontent.com/lipis/flag-icons/800b69b1fdc022f14592d15ee4335d1db3b0f723/flags/4x3/hk.svg",
+      "alone": {
+        "default": 0,
+        "kept": 0
+      },
+      "default": [
+        0,
+        24913
+      ],
+      "kept": [
+        0,
+        0
+      ],
+      "renamed": [
+        0,
+        0
+      ]
+    },
+    {
+      "left": "extra-flag-002",
+      "right": "extra-flag-062",
+      "url": "https://raw.githubusercontent.com/lipis/flag-icons/800b69b1fdc022f14592d15ee4335d1db3b0f723/flags/4x3/sv.svg",
+      "alone": {
+        "default": 0,
+        "kept": 0
+      },
+      "default": [
+        0,
+        1598
+      ],
+      "kept": [
+        0,
+        0
+      ],
+      "renamed": [
+        0,
+        0
+      ]
+    },
+    {
+      "left": "extra-flag-002",
+      "right": "extra-flag-063",
+      "url": "https://raw.githubusercontent.com/lipis/flag-icons/800b69b1fdc022f14592d15ee4335d1db3b0f723/flags/4x3/kh.svg",
+      "alone": {
+        "default": 0,
+        "kept": 0
+      },
+      "default": [
+        0,
+        4356
+      ],
+      "kept": [
+        0,
+        0
+      ],
+      "renamed": [
+        0,
+        0
+      ]
+    },
+    {
+      "left": "extra-flag-002",
+      "right": "extra-flag-065",
+      "url": "https://raw.githubusercontent.com/lipis/flag-icons/800b69b1fdc022f14592d15ee4335d1db3b0f723/flags/4x3/ky.svg",
+      "alone": {
+        "default": 0,
+        "kept": 0
+      },
+      "default": [
+        0,
+        1665
+      ],
+      "kept": [
+        0,
+        0
+      ],
+      "renamed": [
+        0,
+        0
+      ]
+    },
+    {
+      "left": "extra-flag-002",
+      "right": "extra-flag-068",
+      "url": "https://raw.githubusercontent.com/lipis/flag-icons/800b69b1fdc022f14592d15ee4335d1db3b0f723/flags/4x3/vg.svg",
+      "alone": {
+        "default": 0,
+        "kept": 0
+      },
+      "default": [
+        0,
+        0
+      ],
+      "kept": [
+        0,
+        0
+      ],
+      "renamed": [
+        0,
+        0
+      ]
+    },
+    {
+      "left": "extra-flag-002",
+      "right": "extra-flag-077",
+      "url": "https://raw.githubusercontent.com/lipis/flag-icons/800b69b1fdc022f14592d15ee4335d1db3b0f723/flags/4x3/bb.svg",
+      "alone": {
+        "default": 0,
+        "kept": 0
+      },
+      "default": [
+        0,
+        5259
+      ],
+      "kept": [
+        0,
+        0
+      ],
+      "renamed": [
+        0,
+        0
+      ]
+    },
+    {
+      "left": "extra-flag-002",
+      "right": "extra-flag-082",
+      "url": "https://raw.githubusercontent.com/lipis/flag-icons/800b69b1fdc022f14592d15ee4335d1db3b0f723/flags/4x3/io.svg",
+      "alone": {
+        "default": 0,
+        "kept": 0
+      },
+      "default": [
+        0,
+        0
+      ],
+      "kept": [
+        0,
+        0
+      ],
+      "renamed": [
+        0,
+        0
+      ]
+    },
+    {
+      "left": "extra-flag-002",
+      "right": "extra-flag-084",
+      "url": "https://raw.githubusercontent.com/lipis/flag-icons/800b69b1fdc022f14592d15ee4335d1db3b0f723/flags/4x3/bj.svg",
+      "alone": {
+        "default": 0,
+        "kept": 0
+      },
+      "default": [
+        0,
+        0
+      ],
+      "kept": [
+        0,
+        0
+      ],
+      "renamed": [
+        0,
+        0
+      ]
+    },
+    {
+      "left": "extra-flag-002",
+      "right": "extra-flag-085",
+      "url": "https://raw.githubusercontent.com/lipis/flag-icons/800b69b1fdc022f14592d15ee4335d1db3b0f723/flags/4x3/gb-nir.svg",
+      "alone": {
+        "default": 0,
+        "kept": 0
+      },
+      "default": [
+        0,
+        25439
+      ],
+      "kept": [
+        0,
+        0
+      ],
+      "renamed": [
+        0,
+        0
+      ]
+    },
+    {
+      "left": "extra-flag-002",
+      "right": "extra-flag-086",
+      "url": "https://raw.githubusercontent.com/lipis/flag-icons/800b69b1fdc022f14592d15ee4335d1db3b0f723/flags/4x3/ht.svg",
+      "alone": {
+        "default": 0,
+        "kept": 0
+      },
+      "default": [
+        0,
+        6731
+      ],
+      "kept": [
+        0,
+        0
+      ],
+      "renamed": [
+        0,
+        0
+      ]
+    },
+    {
+      "left": "extra-flag-002",
+      "right": "extra-flag-090",
+      "url": "https://raw.githubusercontent.com/lipis/flag-icons/800b69b1fdc022f14592d15ee4335d1db3b0f723/flags/4x3/sz.svg",
+      "alone": {
+        "default": 0,
+        "kept": 0
+      },
+      "default": [
+        0,
+        1702
+      ],
+      "kept": [
+        0,
+        0
+      ],
+      "renamed": [
+        0,
+        0
+      ]
+    },
+    {
+      "left": "extra-flag-002",
+      "right": "extra-flag-096",
+      "url": "https://raw.githubusercontent.com/lipis/flag-icons/800b69b1fdc022f14592d15ee4335d1db3b0f723/flags/4x3/ke.svg",
+      "alone": {
+        "default": 0,
+        "kept": 0
+      },
+      "default": [
+        0,
+        3839
+      ],
+      "kept": [
+        0,
+        0
+      ],
+      "renamed": [
+        0,
+        0
+      ]
+    },
+    {
+      "left": "extra-flag-002",
+      "right": "extra-flag-099",
+      "url": "https://raw.githubusercontent.com/lipis/flag-icons/800b69b1fdc022f14592d15ee4335d1db3b0f723/flags/4x3/et.svg",
+      "alone": {
+        "default": 0,
+        "kept": 0
+      },
+      "default": [
+        0,
+        10630
+      ],
+      "kept": [
+        0,
+        0
+      ],
+      "renamed": [
+        0,
+        0
+      ]
+    },
+    {
+      "left": "extra-flag-002",
+      "right": "extra-flag-107",
+      "url": "https://raw.githubusercontent.com/lipis/flag-icons/800b69b1fdc022f14592d15ee4335d1db3b0f723/flags/4x3/pt-20.svg",
+      "alone": {
+        "default": 0,
+        "kept": 0
+      },
+      "default": [
+        0,
+        2455
+      ],
+      "kept": [
+        0,
+        0
+      ],
+      "renamed": [
+        0,
+        0
+      ]
+    },
+    {
+      "left": "extra-flag-002",
+      "right": "extra-flag-108",
+      "url": "https://raw.githubusercontent.com/lipis/flag-icons/800b69b1fdc022f14592d15ee4335d1db3b0f723/flags/4x3/ni.svg",
+      "alone": {
+        "default": 0,
+        "kept": 0
+      },
+      "default": [
+        0,
+        0
+      ],
+      "kept": [
+        0,
+        0
+      ],
+      "renamed": [
+        0,
+        0
+      ]
+    },
+    {
+      "left": "extra-flag-002",
+      "right": "extra-flag-109",
+      "url": "https://raw.githubusercontent.com/lipis/flag-icons/800b69b1fdc022f14592d15ee4335d1db3b0f723/flags/4x3/kz.svg",
+      "alone": {
+        "default": 0,
+        "kept": 0
+      },
+      "default": [
+        0,
+        4925
+      ],
+      "kept": [
+        0,
+        0
+      ],
+      "renamed": [
+        0,
+        0
+      ]
+    },
+    {
+      "left": "extra-flag-002",
+      "right": "extra-flag-111",
+      "url": "https://raw.githubusercontent.com/lipis/flag-icons/800b69b1fdc022f14592d15ee4335d1db3b0f723/flags/4x3/gs.svg",
+      "alone": {
+        "default": 0,
+        "kept": 0
+      },
+      "default": [
+        0,
+        0
+      ],
+      "kept": [
+        0,
+        0
+      ],
+      "renamed": [
+        0,
+        0
+      ]
+    },
+    {
+      "left": "extra-flag-002",
+      "right": "extra-flag-112",
+      "url": "https://raw.githubusercontent.com/lipis/flag-icons/800b69b1fdc022f14592d15ee4335d1db3b0f723/flags/4x3/pt.svg",
+      "alone": {
+        "default": 0,
+        "kept": 0
+      },
+      "default": [
+        0,
+        251
+      ],
+      "kept": [
+        0,
+        0
+      ],
+      "renamed": [
+        0,
+        0
+      ]
+    },
+    {
+      "left": "extra-flag-002",
+      "right": "extra-flag-119",
+      "url": "https://raw.githubusercontent.com/lipis/flag-icons/800b69b1fdc022f14592d15ee4335d1db3b0f723/flags/4x3/mt.svg",
+      "alone": {
+        "default": 0,
+        "kept": 0
+      },
+      "default": [
+        0,
+        330
+      ],
+      "kept": [
+        0,
+        0
+      ],
+      "renamed": [
+        0,
+        0
+      ]
+    },
+    {
+      "left": "extra-flag-002",
+      "right": "extra-flag-120",
+      "url": "https://raw.githubusercontent.com/lipis/flag-icons/800b69b1fdc022f14592d15ee4335d1db3b0f723/flags/4x3/er.svg",
+      "alone": {
+        "default": 0,
+        "kept": 0
+      },
+      "default": [
+        0,
+        10374
+      ],
+      "kept": [
+        0,
+        0
+      ],
+      "renamed": [
+        0,
+        0
+      ]
+    },
+    {
+      "left": "extra-flag-002",
+      "right": "extra-flag-124",
+      "url": "https://raw.githubusercontent.com/lipis/flag-icons/800b69b1fdc022f14592d15ee4335d1db3b0f723/flags/4x3/rs.svg",
+      "alone": {
+        "default": 0,
+        "kept": 0
+      },
+      "default": [
+        0,
+        0
+      ],
+      "kept": [
+        0,
+        0
+      ],
+      "renamed": [
+        0,
+        0
+      ]
+    },
+    {
+      "left": "extra-flag-002",
+      "right": "extra-flag-127",
+      "url": "https://raw.githubusercontent.com/lipis/flag-icons/800b69b1fdc022f14592d15ee4335d1db3b0f723/flags/4x3/al.svg",
+      "alone": {
+        "default": 0,
+        "kept": 0
+      },
+      "default": [
+        0,
+        18444
+      ],
+      "kept": [
+        0,
+        0
+      ],
+      "renamed": [
+        0,
+        0
+      ]
+    },
+    {
+      "left": "extra-flag-002",
+      "right": "extra-flag-129",
+      "url": "https://raw.githubusercontent.com/lipis/flag-icons/800b69b1fdc022f14592d15ee4335d1db3b0f723/flags/4x3/rw.svg",
+      "alone": {
+        "default": 0,
+        "kept": 0
+      },
+      "default": [
+        0,
+        2674
+      ],
+      "kept": [
+        0,
+        0
+      ],
+      "renamed": [
+        0,
+        0
+      ]
+    },
+    {
+      "left": "extra-flag-002",
+      "right": "extra-flag-141",
+      "url": "https://raw.githubusercontent.com/lipis/flag-icons/800b69b1fdc022f14592d15ee4335d1db3b0f723/flags/4x3/lk.svg",
+      "alone": {
+        "default": 0,
+        "kept": 0
+      },
+      "default": [
+        0,
+        9603
+      ],
+      "kept": [
+        0,
+        0
+      ],
+      "renamed": [
+        0,
+        0
+      ]
+    },
+    {
+      "left": "extra-flag-002",
+      "right": "extra-flag-147",
+      "url": "https://raw.githubusercontent.com/lipis/flag-icons/800b69b1fdc022f14592d15ee4335d1db3b0f723/flags/4x3/pf.svg",
+      "alone": {
+        "default": 0,
+        "kept": 0
+      },
+      "default": [
+        0,
+        0
+      ],
+      "kept": [
+        0,
+        0
+      ],
+      "renamed": [
+        0,
+        0
+      ]
+    }
+  ]
+}

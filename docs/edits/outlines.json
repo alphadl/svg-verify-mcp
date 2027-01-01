@@ -1,0 +1,342 @@
+[
+  {
+    "id": "extra-emoji-020",
+    "reference": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/122132b88b586f31f75e50794908a81c9718314e/black/svg/1F1E7-1F1F8.svg",
+    "refSHA256": "0f5b34af26c629c895daf8bf994ccb517f44463017cd7603053d79248e2e027c",
+    "hits": [
+      1,
+      0,
+      1
+    ],
+    "resvg": {
+      "before": [
+        0,
+        0,
+        0
+      ],
+      "after": [
+        0,
+        2160,
+        0
+      ]
+    },
+    "librsvg": {
+      "before": [
+        0,
+        0,
+        0
+      ],
+      "after": [
+        0,
+        2160,
+        0
+      ]
+    }
+  },
+  {
+    "id": "extra-emoji-031",
+    "reference": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/122132b88b586f31f75e50794908a81c9718314e/black/svg/1F1EC-1F1E6.svg",
+    "refSHA256": "0f5b34af26c629c895daf8bf994ccb517f44463017cd7603053d79248e2e027c",
+    "hits": [
+      1,
+      0,
+      1
+    ],
+    "resvg": {
+      "before": [
+        0,
+        0,
+        0
+      ],
+      "after": [
+        0,
+        2160,
+        0
+      ]
+    },
+    "librsvg": {
+      "before": [
+        0,
+        0,
+        0
+      ],
+      "after": [
+        0,
+        2160,
+        0
+      ]
+    }
+  },
+  {
+    "id": "extra-emoji-070",
+    "reference": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/122132b88b586f31f75e50794908a81c9718314e/black/svg/1F1F3-1F1F4.svg",
+    "refSHA256": "0f5b34af26c629c895daf8bf994ccb517f44463017cd7603053d79248e2e027c",
+    "hits": [
+      1,
+      0,
+      1
+    ],
+    "resvg": {
+      "before": [
+        0,
+        0,
+        0
+      ],
+      "after": [
+        0,
+        2160,
+        0
+      ]
+    },
+    "librsvg": {
+      "before": [
+        0,
+        0,
+        0
+      ],
+      "after": [
+        0,
+        2160,
+        0
+      ]
+    }
+  },
+  {
+    "id": "extra-emoji-076",
+    "reference": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/122132b88b586f31f75e50794908a81c9718314e/black/svg/0037-FE0F-20E3.svg",
+    "refSHA256": "8d11923dc3b0075bb603a12f6649beaecf1df99f0af2a462d95dc675c18ccc66",
+    "hits": [
+      1,
+      0,
+      1
+    ],
+    "resvg": {
+      "before": [
+        0,
+        0,
+        0
+      ],
+      "after": [
+        0,
+        1989,
+        0
+      ]
+    },
+    "librsvg": {
+      "before": [
+        0,
+        0,
+        0
+      ],
+      "after": [
+        0,
+        1992,
+        0
+      ]
+    }
+  },
+  {
+    "id": "extra-emoji-120",
+    "reference": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/122132b88b586f31f75e50794908a81c9718314e/black/svg/1F1F3-1F1E6.svg",
+    "refSHA256": "0f5b34af26c629c895daf8bf994ccb517f44463017cd7603053d79248e2e027c",
+    "hits": [
+      1,
+      0,
+      1
+    ],
+    "resvg": {
+      "before": [
+        0,
+        0,
+        0
+      ],
+      "after": [
+        0,
+        2162,
+        0
+      ]
+    },
+    "librsvg": {
+      "before": [
+        0,
+        0,
+        0
+      ],
+      "after": [
+        0,
+        2162,
+        0
+      ]
+    }
+  },
+  {
+    "id": "extra-emoji-127",
+    "reference": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/122132b88b586f31f75e50794908a81c9718314e/black/svg/1F7E4.svg",
+    "refSHA256": "fd49f8bdb752a5a1a4ce4d605bbb07b3ebaff09ea40e1d45a416ed6e8582ced1",
+    "hits": [
+      1,
+      0,
+      1
+    ],
+    "resvg": {
+      "before": [
+        0,
+        0,
+        0
+      ],
+      "after": [
+        0,
+        2364,
+        0
+      ]
+    },
+    "librsvg": {
+      "before": [
+        0,
+        0,
+        0
+      ],
+      "after": [
+        0,
+        2392,
+        0
+      ]
+    }
+  },
+  {
+    "id": "extra-emoji-132",
+    "reference": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/122132b88b586f31f75e50794908a81c9718314e/black/svg/1F532.svg",
+    "refSHA256": "b4c0a1cafa25efac74f79327a671de7ef2b7d73e13014d9a75cac6e5169cfcc4",
+    "hits": [
+      1,
+      0,
+      1
+    ],
+    "resvg": {
+      "before": [
+        0,
+        0,
+        0
+      ],
+      "after": [
+        0,
+        1280,
+        0
+      ]
+    },
+    "librsvg": {
+      "before": [
+        0,
+        0,
+        0
+      ],
+      "after": [
+        0,
+        1280,
+        0
+      ]
+    }
+  },
+  {
+    "id": "extra-emoji-146",
+    "reference": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/122132b88b586f31f75e50794908a81c9718314e/black/svg/1F1EF-1F1F5.svg",
+    "refSHA256": "0f5b34af26c629c895daf8bf994ccb517f44463017cd7603053d79248e2e027c",
+    "hits": [
+      1,
+      0,
+      1
+    ],
+    "resvg": {
+      "before": [
+        0,
+        0,
+        0
+      ],
+      "after": [
+        0,
+        2160,
+        0
+      ]
+    },
+    "librsvg": {
+      "before": [
+        0,
+        0,
+        0
+      ],
+      "after": [
+        0,
+        2160,
+        0
+      ]
+    }
+  },
+  {
+    "id": "extra-emoji-166",
+    "reference": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/122132b88b586f31f75e50794908a81c9718314e/black/svg/2716.svg",
+    "refSHA256": "a61d242bd4c0965c650359da57f2a0044a7e413dd816b51075e2ba3f07304719",
+    "hits": [
+      4,
+      0,
+      1
+    ],
+    "resvg": {
+      "before": [
+        0,
+        0,
+        0
+      ],
+      "after": [
+        0,
+        588,
+        0
+      ]
+    },
+    "librsvg": {
+      "before": [
+        0,
+        0,
+        0
+      ],
+      "after": [
+        0,
+        588,
+        0
+      ]
+    }
+  },
+  {
+    "id": "extra-emoji-185",
+    "reference": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/122132b88b586f31f75e50794908a81c9718314e/black/svg/1F468-1F3FD-200D-1F91D-200D-1F468-1F3FB.svg",
+    "refSHA256": "cb1b052d0fe95ee3667c37184a63faad018c54e216895bf9442909a7f636d99c",
+    "hits": [
+      4,
+      0,
+      1
+    ],
+    "resvg": {
+      "before": [
+        0,
+        0,
+        0
+      ],
+      "after": [
+        0,
+        862,
+        0
+      ]
+    },
+    "librsvg": {
+      "before": [
+        0,
+        0,
+        0
+      ],
+      "after": [
+        0,
+        894,
+        0
+      ]
+    }
+  }
+]

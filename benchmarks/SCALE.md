@@ -16,7 +16,7 @@ As a negative control, the [first two originals per family](identity.json) each 
 
 ## Inputs and reuse
 
-Each [chart](selected-plot.json), [emoji](selected-emoji.json), [icon](selected-icon.json) and [flag](selected-flag.json) record pins the same project commit and license as [SVG 100](SOURCES.md). Only manifests and numeric observations are distributed. Review upstream terms before reusing any graphics. There is no asserted license for the 60 gallery files.
+Each [chart](selected-plot.json), [emoji](selected-emoji.json), [icon](selected-icon.json) and [flag](selected-flag.json) record pins the same project commit and license as [SVG 100](SOURCES.md). This audit distributes manifests and numeric observations. The separate [edit replay](EDITS.md) includes credited renders of two charts and two flags. Review upstream terms before reusing any graphics. There is no asserted license for the 60 gallery files.
 
 The [selector](select_scale.py) orders paths by the SHA-256 of the UTF-8 repository-relative path. Within each pinned directory it considers direct children with simple ASCII names ending in .svg, between 1 and 2,000,000 bytes. It skips source hashes already in the set. Selection precedes parsing, optimization and rendering. Unsupported documents stay in the denominator. To reconstruct the extra manifests, place the four pinned GitHub source tarballs in a scratch directory as plot.tgz, emoji.tgz, icon.tgz and flag.tgz, create its corpus subdirectory and run `python -m benchmarks.select_scale /path/to/scratch`. For a normal replay just download the pinned inputs below.
 
